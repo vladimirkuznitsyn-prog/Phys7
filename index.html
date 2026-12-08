@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>КОНСПЕКТ.ЛАБ — интерактивные конспекты по физике · 7 класс</title>
-<meta name="description" content="Самостоятельный сайт учителя физики: интерактивные конспекты уроков для 7 класса. Глава «Движение и взаимодействие» собрана полностью.">
+<meta name="description" content="Самостоятельный сайт учителя физики: интерактивные конспекты уроков для 7 класса. Библиотека главы «Движение и взаимодействие» повторяет журнал уроков: пары с 10.10 по 19.12.">
 <script>(function(){try{if(localStorage.getItem("phys7-theme")==="coffee")document.documentElement.setAttribute("data-theme","coffee")}catch(e){}})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -736,7 +736,7 @@ html[data-theme="coffee"] #btnTheme .ic-cup{display:none}
         <span class="kicker rv">Самостоятельный сайт учителя физики</span>
         <h1 class="rv" style="--d:.06s">Интерактивные конспекты<span class="tg">по физике · 7 класс</span></h1>
         <div class="h1bar rv" style="--d:.1s"></div>
-        <p class="lead rv" style="--d:.14s">Теория, определения «под запись», <b>живые тренажёры</b> и задачи со скрытыми решениями — каждый урок на одной странице. Глава <b>«Движение и взаимодействие»</b> собрана полностью: от траектории до обобщающего теста.</p>
+        <p class="lead rv" style="--d:.14s">Теория, определения «под запись», <b>живые тренажёры</b> и задачи со скрытыми решениями — каждый урок на одной странице. Библиотека главы <b>«Движение и взаимодействие»</b> повторяет журнал: 10 пар с 10.10 по 19.12, готовые интерактивные конспекты и итоговый тест.</p>
         <div class="cta rv" style="--d:.18s">
           <button class="btn btn-primary" data-goto="library"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5v13zM4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>Открыть библиотеку</button>
           <button class="btn btn-green" id="heroReview">Обобщающий урок →</button>
@@ -1261,15 +1261,21 @@ LESSONS.review={
 };
 
 /* ================= СИД ================= */
+var _mp=LESSONS.problems.sections.slice(1,3);
+for(var _i=0;_i<_mp.length;_i++){_mp[_i]=Object.assign({},_mp[_i],{id:"s"+(8+_i)});}
+LESSONS.mass.sections=LESSONS.mass.sections.slice(0,-1).concat(_mp).concat(LESSONS.mass.sections.slice(-1));
 function seedRecords(){return [
-  {id:"motion",title:"Механическое движение. Траектория и путь",chapter:"motion",type:"new",status:"ready",date:"2026-11-14",minutes:45,fav:false,terms:["движение","траектория","путь"],goals:["Определения движения, траектории, пути","Равномерное и неравномерное движение"],formulas:["s — путь, [s] = м"]},
-  {id:"speed",title:"Скорость. Единицы скорости. Расчёт пути и времени",chapter:"motion",type:"new",status:"ready",date:"2026-11-21",minutes:45,fav:true,terms:["скорость","м/с","км/ч"],goals:["v = s/t и переводы единиц","Средняя скорость"],formulas:["v = s/t","s = vt","t = s/v"]},
-  {id:"inertia",title:"Инерция. Взаимодействие тел",chapter:"motion",type:"new",status:"ready",date:"2026-11-28",minutes:45,fav:false,terms:["инерция","инертность","взаимодействие"],goals:["Явление инерции","Скорости при взаимодействии"],formulas:["m₁/m₂ = v₂/v₁"]},
-  {id:"mass",title:"Измерение массы. Весы и эталоны массы",chapter:"motion",type:"new",status:"ready",date:"2026-12-05",minutes:45,fav:true,terms:["масса","эталон","разновес","весы"],goals:["Определение массы и единицы","Правила взвешивания"],formulas:["m = m(гирь) ± Δm"]},
-  {id:"problems",title:"Решение задач на взаимодействие тел и массу",chapter:"motion",type:"practice",status:"ready",date:"2026-12-05",minutes:45,fav:false,terms:["взаимодействие","инертность","СИ"],goals:["Алгоритм задачи","Нахождение массы и скорости"],formulas:["m₁/m₂ = v₂/v₁"]},
-  {id:"density",title:"Плотность вещества. Единицы плотности",chapter:"motion",type:"new",status:"ready",date:"2026-12-12",minutes:45,fav:true,terms:["плотность","объём","кг/м³"],goals:["Определение плотности","Переводы единиц"],formulas:["ρ = m/V","m = ρV","V = m/ρ"]},
-  {id:"dcalc",title:"Расчёт массы и объёма тела по его плотности",chapter:"motion",type:"practice",status:"ready",date:"2026-12-12",minutes:45,fav:false,terms:["плотность","расчёт","таблица"],goals:["Задачи на m = ρV и V = m/ρ"],formulas:["m = ρV","V = m/ρ"]},
-  {id:"review",title:"Обобщение по главе «Движение и взаимодействие»",chapter:"motion",type:"practice",status:"ready",date:"2026-12-19",minutes:45,fav:true,terms:["обобщение","тест","контрольная"],goals:["Повторение главы","Итоговый тест 10 вопросов"],formulas:["все формулы главы"]},
+  {id:"motion",title:"Механическое движение. Тело отсчёта. Относительность движения",chapter:"motion",type:"new",status:"ready",date:"2026-10-10",minutes:45,fav:false,terms:["движение", "тело отсчёта", "относительность"],goals:["Определения движения и тела отсчёта", "Относительность движения и покоя"],formulas:["s — путь, [s] = м"]},
+  {id:"speed",title:"Траектория и путь. Прямолинейное движение → Равномерное движение. Скорость",chapter:"motion",type:"new",status:"ready",date:"2026-10-17",minutes:45,fav:true,terms:["траектория", "путь", "скорость"],goals:["Траектория и путь; прямолинейное движение", "Скорость равномерного движения v = s/t"],formulas:["v = s/t"]},
+  {id:"units",title:"Единицы скорости. Перевод единиц скорости → Расчёт пути при равномерном движении",chapter:"motion",type:"new",status:"planned",date:"2026-10-24",minutes:45,fav:false,terms:["м/с", "км/ч", "расчёт пути"],goals:["Переводы м/с ↔ км/ч", "Расчёт пути s = vt"],formulas:["s = vt"]},
+  {id:"time",title:"Расчёт времени движения",chapter:"motion",type:"new",status:"planned",date:"2026-11-07",minutes:45,fav:false,terms:["время", "t = s/v"],goals:["Нахождение времени t = s/v"],formulas:["t = s/v"]},
+  {id:"avgcoord",title:"Средняя скорость → Координата тела. Описание положения тела",chapter:"motion",type:"new",status:"planned",date:"2026-11-14",minutes:45,fav:false,terms:["средняя скорость", "координата"],goals:["Средняя скорость = весь путь / всё время", "Координата и ось отсчёта"],formulas:["v ср = s общ / t общ"]},
+  {id:"graphs",title:"Графики движения и скорости. Контроль основных навыков → Инерция. Изменение скорости тела и действие других тел",chapter:"motion",type:"practice",status:"planned",date:"2026-11-21",minutes:45,fav:false,terms:["графики", "инерция"],goals:["Чтение графиков s(t) и v(t)", "Явление инерции"],formulas:[]},
+  {id:"inertia",title:"Взаимодействие тел. Примеры взаимодействий → Инертность. Масса как мера инертности тела",chapter:"motion",type:"new",status:"ready",date:"2026-11-28",minutes:45,fav:false,terms:["взаимодействие", "инертность", "масса"],goals:["Примеры взаимодействий тел", "Масса — мера инертности"],formulas:["m₁/m₂ = v₂/v₁"]},
+  {id:"mass",title:"Измерение массы. Весы и эталоны массы → Решение задач на взаимодействие тел и массу",chapter:"motion",type:"new",status:"ready",date:"2026-12-05",minutes:45,fav:true,terms:["масса", "эталон", "весы", "задачи"],goals:["Правила взвешивания и эталоны", "Алгоритм задач на взаимодействие и массу"],formulas:["m = m(гирь) ± Δm", "m₁/m₂ = v₂/v₁"]},
+  {id:"density",title:"Плотность вещества → Единицы плотности. Перевод единиц плотности",chapter:"motion",type:"new",status:"ready",date:"2026-12-12",minutes:45,fav:true,terms:["плотность", "кг/м³", "г/см³"],goals:["Определение плотности ρ = m/V", "Переводы г/см³ ↔ кг/м³"],formulas:["ρ = m/V"]},
+  {id:"dcalc",title:"Определение плотности по массе и объёму → Нахождение массы по плотности и объёму",chapter:"motion",type:"practice",status:"ready",date:"2026-12-19",minutes:45,fav:false,terms:["плотность", "расчёт", "таблица"],goals:["Задачи на ρ = m/V и m = ρV", "Нахождение массы и объёма"],formulas:["m = ρV", "V = m/ρ"]},
+  {id:"review",title:"Обобщение по главе «Движение и взаимодействие»",chapter:"motion",type:"practice",status:"ready",date:"2026-12-26",minutes:45,fav:true,terms:["обобщение", "тест", "контрольная"],goals:["Повторение главы", "Итоговый тест 10 вопросов"],formulas:["все формулы главы"]},
   {id:"force",title:"Сила. Графическое изображение силы",chapter:"forces",type:"new",status:"planned",date:"2026-12-26",minutes:45,fav:false,terms:["сила","ньютон","вектор"],goals:["Сила — мера взаимодействия"],formulas:["[F] = Н"]},
   {id:"gravity",title:"Сила тяжести",chapter:"forces",type:"new",status:"planned",date:"2026-12-26",minutes:45,fav:false,terms:["сила тяжести","g"],goals:["Расчёт силы тяжести"],formulas:["F = mg"]},
   {id:"weight",title:"Вес тела. Единицы силы",chapter:"forces",type:"new",status:"planned",date:"2027-01-09",minutes:45,fav:false,terms:["вес","опора"],goals:["Вес — сила давления"],formulas:["P = mg"]},
@@ -1282,7 +1288,7 @@ function seedRecords(){return [
 ]}
 
 /* ================= СОСТОЯНИЕ ================= */
-var KEY="konspektlab.site.v1";
+var KEY="konspektlab.site.v2";
 function load(){
   try{var raw=localStorage.getItem(KEY);if(raw){var s=JSON.parse(raw);if(s&&s.v===1&&Array.isArray(s.records))return s}}catch(e){}
   var recs=seedRecords();return {v:1,records:recs,order:recs.map(function(r){return r.id}),views:[]};
