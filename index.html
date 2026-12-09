@@ -3249,7 +3249,7 @@ function mountInertia(root){
     var wa=((cx-60)/9*180/Math.PI).toFixed(1);
     w1.setAttribute("transform","rotate("+wa+" -26 161)");
     w2.setAttribute("transform","rotate("+wa+" 26 161)");
-    block.setAttribute("transform","translate("+bx.toFixed(1)+","+by.toFixed(1)+") rotate("+rot.toFixed(1)+")");
+    block.setAttribute("transform","translate("+bx.toFixed(1)+","+by.toFixed(1)+")");
     wall.style.display=q("#inWallT").getAttribute("aria-pressed")==="true"?"":"none";
     var vecOn=q("#inVecT").getAttribute("aria-pressed")==="true";
     q("#inVec").style.display=vecOn?"":"none";
@@ -3266,22 +3266,18 @@ function mountInertia(root){
       if(!hit){
         vC=Math.max(0,vC-a*dt);cx+=vC*40*dt;
         if(!fly&&!land)bx=cx;
-        if(q("#inWallT").getAttribute("aria-pressed")==="true"&&cx+40>=WALLX){hit=true;cx=WALLX-40;vC=0;
+        if(q("#inWallT").getAttribute("aria-pressed")==="true"&&cx+40>=WALLX){hit=true;cx=WALLX-40;vC=0;fly=true;vy=0;
           var st=q("#inStatus");st.className="w-status good";st.textContent="Тележка резко остановилась — брусок по инерции сохраняет скорость и вылетает вперёд."}
         if(cx>=430){cx=430;running=false;var st2=q("#inStatus");st2.className="w-status good";st2.textContent="Трение почти не мешает — тело почти сохраняет скорость (инерция!)."}
         if(vC<=0.001&&!hit){running=false;var st3=q("#inStatus");st3.className="w-status";st3.textContent="Трение изменило скорость обоих тел — они остановились вместе."}
       }else{
-        if(!fly&&!land){
-          vB=Math.max(0,vB-0.3*9.8*dt);bx+=vB*40*dt;
-          if(bx-cx>=26){fly=true;vy=0;}
-          if(vB<=0.001){running=false;q("#inRun").textContent="▶ Пуск";var st5=q("#inStatus");st5.className="w-status";st5.textContent="Брусок остановился на тележке: трение погасило его скорость."}
-        }else if(fly){
-          bx+=vB*40*dt;vy+=9.8*dt;by+=vy*40*dt;rot+=120*dt;
-          if(by>=21){by=21;fly=false;land=true;var st6=q("#inStatus");st6.className="w-status good";st6.textContent="Брусок летел по параболе и приземлился — теперь трение гасит его скорость."}
+        if(fly){
+          bx+=vB*40*dt;vy+=9.8*dt;by+=vy*40*dt;
+          if(by>=21){by=21;fly=false;land=true;var st6=q("#inStatus");st6.className="w-status good";st6.textContent="Брусок летел по параболе и упал на землю — теперь трение гасит его скорость."}
         }else{
           vB=Math.max(0,vB-0.4*9.8*dt);bx+=vB*40*dt;
           if(vB<=0.001){running=false;q("#inRun").textContent="▶ Пуск";var st4=q("#inStatus");st4.className="w-status good";
-            st4.textContent="Брусок приземлился и остановился: инерция сохранила его скорость, трение погасило её."}
+            st4.textContent="Брусок упал на землю и остановился: инерция сохранила его скорость, трение погасило её."}
         }
       }
       draw();
