@@ -1270,7 +1270,7 @@ LESSONS.graphs={
     ]},
     {id:"s1",acc:"acc-ind",kicker:"Первая тема пары",title:"График пути s(t)",blocks:[
       {k:"nb",term:"График пути",text:" — зависимость пути s от времени t. При <b>равномерном</b> движении это <b>прямая линия, выходящая из начала координат</b>: путь растёт пропорционально времени."},
-      {k:"widget",w:"graphsv"},
+      {k:"widget",w:"graphread"},
       {k:"co",tone:"cyan",title:"Наклон = скорость",text:"Чем <b>круче</b> прямая на графике s(t), тем <b>больше скорость</b>: за то же время тело проходит больший путь. Наклон графика пути и есть скорость."},
       {k:"widget",w:"slope"},
       {k:"co",tone:"red",title:"График — не траектория!",text:"Наклонная прямая на графике s(t) <b>не означает</b>, что тело движется по наклонной прямой. График показывает, как растёт путь со временем; траектория может быть любой (хоть прямая горизонтальная)."}
@@ -1974,6 +1974,7 @@ function widgetHTML(t){
   if(t==="coord")return coordHTML();
   if(t==="coordcheck")return coordcheckHTML();
   if(t==="graphsv")return graphsvHTML();
+  if(t==="graphread")return graphreadHTML();
   if(t==="slope")return slopeHTML();
   if(t==="inertiademo")return inertiademoHTML();
   if(t==="avgdemo")return avgdemoHTML();
@@ -2001,6 +2002,7 @@ function mountWidget(t,root){
   if(t==="coord")return mountCoord(root);
   if(t==="coordcheck")return mountCoordCheck(root);
   if(t==="graphsv")return mountGraphSV(root);
+  if(t==="graphread")return mountGraphRead(root);
   if(t==="slope")return mountSlope(root);
   if(t==="inertiademo")return mountInertiaDemo(root);
   if(t==="avgdemo")return mountAvg(root);
@@ -2100,6 +2102,57 @@ function speedHTML(){
   +'<div class="dn-out" id="spOut"></div><div class="dn-id" id="spId"></div>'
   +'<div class="w-ctrl"><button class="sbtn sp-ex" data-s="900" data-t="10" data-su="m" data-tu="min">пешеход</button><button class="sbtn sp-ex" data-s="18" data-t="1" data-su="km" data-tu="h">велосипедист</button><button class="sbtn sp-ex" data-s="72" data-t="1" data-su="km" data-tu="h">авто 72 км/ч</button></div>'
   +'<div class="w-hint"><b>Переводы:</b> 1 м/с = 3,6 км/ч. Меняй единицы — значение пересчитается автоматически.</div></div>';
+}
+function graphreadHTML(){
+  return '<div class="widget">'+wHead("ТРЕНАЖЁР · ПРОЧИТАЙ ГРАФИК s(t)")
+  +'<svg class="stage" viewBox="0 0 460 180" role="img" aria-label="График пути с отмеченной точкой; определи скорость">'
+  +'<line x1="40" y1="150" x2="215" y2="150" stroke="#5E6C88" stroke-width="1.2"/><line x1="40" y1="150" x2="40" y2="20" stroke="#5E6C88" stroke-width="1.2"/>'
+  +'<text x="215" y="178" font-size="9" fill="#8B96AD">t, с</text><text x="20" y="25" font-size="9" fill="#8B96AD">s, м</text>'
+  +'<line id="grLine" x1="40" y1="150" x2="120" y2="90" stroke="#7C8CFF" stroke-width="2"/>'
+  +'<line id="grDropT" x1="120" y1="90" x2="120" y2="150" stroke="#8B96AD" stroke-width="1" stroke-dasharray="3 3" opacity=".7"/>'
+  +'<line id="grDropS" x1="40" y1="90" x2="120" y2="90" stroke="#8B96AD" stroke-width="1" stroke-dasharray="3 3" opacity=".7"/>'
+  +'<circle id="grDot" cx="120" cy="90" r="4.5" fill="#7C8CFF"/>'
+  +'<text id="grTval" x="120" y="166" font-size="9" fill="#7C8CFF" text-anchor="middle">4</text>'
+  +'<text id="grSval" x="34" y="93" font-size="9" fill="#7C8CFF" text-anchor="end">12</text>'
+  +'<text x="300" y="60" font-size="11" fill="#8B96AD">Скорость = наклон =</text>'
+  +'<text x="300" y="80" font-size="11" fill="#8B96AD">s точки / t точки</text></svg>'
+  +'<div class="w-controls"><label class="wc"><span>Твоя скорость v, м/с</span><input id="grVal" type="number" step="any" placeholder="например 3"></label>'
+  +'<div class="wc"><span>Действие</span><div class="seg"><button id="grCheck">Проверить</button><button id="grNew">Новый график</button></div></div></div>'
+  +'<div class="readouts"><div class="ro"><small>t точки</small><b id="grT">4 с</b></div><div class="ro br"><small>s точки</small><b id="grS">12 м</b></div><div class="ro gr"><small>Верная скорость</small><b id="grV">—</b></div></div>'
+  +'<div class="w-status" id="grStatus">Прочитай координаты отмеченной точки (s и t) и подели s на t — получишь скорость. Введи её и нажми «Проверить».</div>'
+  +'<div class="w-hint"><b>Смысл:</b> наклон графика пути равен скорости: v = s/t по любой точке прямой из начала.</div></div>';
+}
+function mountGraphRead(root){
+  var q=function(s){return root.querySelector(s)};
+  var v=3,t1=4,s1=12;
+  function fmt(x){return (Math.round(x*10)/10).toString().replace(".",",")}
+  function place(){
+    var vs=[1,2,3,4,5],ts=[2,4,5,8,10];
+    v=vs[Math.floor(Math.random()*vs.length)];t1=ts[Math.floor(Math.random()*ts.length)];s1=v*t1;
+    var lx=40+t1*16, ly=150-s1*2.4;
+    q("#grLine").setAttribute("x2",lx);q("#grLine").setAttribute("y2",ly);
+    q("#grDot").setAttribute("cx",lx);q("#grDot").setAttribute("cy",ly);
+    q("#grDropT").setAttribute("x1",lx);q("#grDropT").setAttribute("x2",lx);q("#grDropT").setAttribute("y1",ly);
+    q("#grDropS").setAttribute("x2",lx);q("#grDropS").setAttribute("y1",ly);q("#grDropS").setAttribute("y2",ly);
+    q("#grTval").setAttribute("x",lx);q("#grTval").textContent=fmt(t1);
+    q("#grSval").setAttribute("y",ly+3);q("#grSval").textContent=fmt(s1);
+    q("#grT").textContent=fmt(t1)+" с";q("#grS").textContent=fmt(s1)+" м";q("#grV").textContent="—";
+    q("#grVal").value="";
+    var st=q("#grStatus");st.className="w-status";st.textContent="Прочитай координаты отмеченной точки (s и t) и подели s на t — получишь скорость. Введи её и нажми «Проверить».";
+  }
+  function check(){
+    var u=parseFloat(q("#grVal").value);var st=q("#grStatus");
+    if(!isFinite(u)){st.className="w-status warn";st.textContent="Введи число — скорость в м/с.";return;}
+    var ok=Math.abs(u-v)<0.01;
+    q("#grV").textContent=fmt(v)+" м/с";
+    st.className="w-status "+(ok?"good":"bad");
+    st.textContent=ok?"Верно! v = s/t = "+fmt(s1)+"/"+fmt(t1)+" = "+fmt(v)+" м/с.":"Неверно: v = s/t = "+fmt(s1)+"/"+fmt(t1)+" = "+fmt(v)+" м/с, а ты ввёл "+fmt(u)+".";
+  }
+  q("#grCheck").addEventListener("click",check);
+  q("#grNew").addEventListener("click",place);
+  q("#grVal").addEventListener("keydown",function(e){if(e.key==="Enter")check();});
+  place();
+  return {destroy:function(){}};
 }
 function graphsvHTML(){
   return '<div class="widget">'+wHead("ТРЕНАЖЁР · ГРАФИКИ s(t) И v(t)")
