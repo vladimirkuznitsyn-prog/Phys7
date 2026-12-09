@@ -1260,6 +1260,73 @@ LESSONS.avgcoord={
   ]
 };
 
+LESSONS.graphs={
+  grad:"графики s(t), v(t) · инерция",heroWidget:"graphsv",
+  goals:["<b>Знать:</b> вид графиков пути и скорости при равномерном движении; определение инерции.","<b>Уметь:</b> читать графики (наклон s(t) = скорость; площадь под v(t) = путь); находить s, v, t по графику; объяснять явления инерции.","<b>Понимать:</b> график — не траектория; скорость меняется только при действии других тел."],
+  sections:[
+    {id:"s0",acc:"acc-cyan",kicker:"Актуализация",title:"Опора: движение можно нарисовать",blocks:[
+      {k:"facts",items:["Равномерное движение: равные пути за равные времена; скорость постоянна.","Положение тела задаёт координата x; путь s накапливается со временем.","Зависимость величины от времени удобно показать <b>графиком</b>: по горизонтали — время t, по вертикали — величина."]},
+      {k:"p",text:"Вопрос классу: как по одной картинке понять, быстро ли идёт тело и сколько оно прошло? Сегодня научимся читать графики движения."}
+    ]},
+    {id:"s1",acc:"acc-ind",kicker:"Первая тема пары",title:"График пути s(t)",blocks:[
+      {k:"nb",term:"График пути",text:" — зависимость пути s от времени t. При <b>равномерном</b> движении это <b>прямая линия, выходящая из начала координат</b>: путь растёт пропорционально времени."},
+      {k:"widget",w:"graphsv"},
+      {k:"co",tone:"cyan",title:"Наклон = скорость",text:"Чем <b>круче</b> прямая на графике s(t), тем <b>больше скорость</b>: за то же время тело проходит больший путь. Наклон графика пути и есть скорость."},
+      {k:"widget",w:"slope"},
+      {k:"co",tone:"red",title:"График — не траектория!",text:"Наклонная прямая на графике s(t) <b>не означает</b>, что тело движется по наклонной прямой. График показывает, как растёт путь со временем; траектория может быть любой (хоть прямая горизонтальная)."}
+    ]},
+    {id:"s2",acc:"acc-cyan",kicker:"График скорости",title:"График скорости v(t)",blocks:[
+      {k:"nb",term:"График скорости",text:" — зависимость скорости v от времени t. При <b>равномерном</b> движении это <b>горизонтальная прямая</b>: скорость не меняется."},
+      {k:"co",tone:"brass",title:"Площадь под графиком = путь",text:"Прямоугольник под горизонтальной прямой v(t) имеет стороны v и t, его площадь = v·t = <b>путь</b>. По графику скорости можно найти путь, не считая вручную."},
+      {k:"facts",items:["Горизонтальная прямая v(t) → равномерное движение.","Наклонная прямая v(t) → скорость меняется (неравномерное движение).","Прямая v(t) на нуле → тело покоится."]},
+      {k:"table",head:["График","Что означает"],rows:[
+        ['<span class="obj">s(t): прямая из O</span>','равномерное движение; наклон = v'],
+        ['<span class="obj">s(t): горизонтальная</span>','тело покоится (путь не растёт)'],
+        ['<span class="obj">v(t): горизонтальная ≠ 0</span>','равномерное движение'],
+        ['<span class="obj">v(t): наклонная</span>','неравномерное движение'],
+        ['<span class="obj">v(t): на нуле</span>','тело покоится']],num:[]}
+    ]},
+    {id:"s3",acc:"acc-vio",kicker:"Вторая тема пары",title:"Инерция",blocks:[
+      {k:"nb",term:"Инерция",text:" — явление <b>сохранения скорости</b> тела, если на него <b>не действуют другие тела</b> (или их действия компенсируются)."},
+      {k:"nb",term:"Изменение скорости",text:" — скорость тела меняется <b>только при действии других тел</b>: толчок, торможение, притяжение и т.п."},
+      {k:"widget",w:"inertiademo"},
+      {k:"facts",items:["Шайба по льду долго скользит почти равномерно: лёд мало мешает — проявляется инерция.","Пассажиров качает при торможении автобуса: тела стремятся сохранить прежнюю скорость.","Пыль выбивают из ковра: ковёр резко движется, а пылинки по инерции остаются на месте.","Мяч катится и останавливается не «сам»: его тормозят трение и сопротивление воздуха (действие других тел)."]},
+      {k:"co",tone:"red",title:"Ловушка «движение само собой»",text:"Тело не обязано останавливаться «само». Если оно замедлилось — значит, на него <b>действовали</b> другие тела (трение, воздух). Без действия скорость сохранялась бы."}
+    ]},
+    {id:"s4",acc:"acc-brass",kicker:"Как читать график",title:"Алгоритм чтения графиков",blocks:[
+      {k:"facts",items:["1) Посмотри подписи осей: что по вертикали (s или v), что по горизонтали (t).","2) Определи вид линии: прямая из O / горизонтальная / наклонная.","3) Для s(t): наклон даёт скорость; возьми две точки и подели Δs на Δt.","4) Для v(t): высота даёт скорость; площадь под линией даёт путь.","5) Проверь единицы на осях (м, с, м/с) прежде чем считать."]},
+      {k:"co",tone:"brass",title:"Пример чтения",text:"На s(t) прямая из O проходит через точку (t = 4 с, s = 12 м). Скорость = 12/4 = 3 м/с. На v(t) горизонтальная на высоте 3 м/с; за 4 с площадь = 3·4 = 12 м — тот же путь."}
+    ]},
+    {id:"s5",acc:"acc-green",kicker:"Закрепление",title:"Задачи и блиц",blocks:[
+      {k:"tasks",items:[
+        {n:"№1",diff:"база",dc:"d-base",q:"На графике s(t) прямая из O проходит через (4 с; 12 м). Найди скорость.",sol:["v = наклон = Δs/Δt."],lines:["v = 12/4 = <b>3 м/с</b>"],ans:"3 м/с"},
+        {n:"№2",diff:"база",dc:"d-base",q:"На графике v(t) горизонтальная на высоте 5 м/с. Найди путь за 6 с.",sol:["Площадь под графиком = v·t."],lines:["s = 5·6 = <b>30 м</b>"],ans:"30 м"},
+        {n:"№3",diff:"база",dc:"d-base",q:"График s(t) — горизонтальная прямая на высоте 8 м. Что делает тело?",sol:["Путь не растёт со временем → тело <b>покоится</b> (на расстоянии 8 м от старта)."]},
+        {n:"№4",diff:"качественная",dc:"d-qual",q:"Два графика s(t): один круче, другой пологий. У какого скорость больше?",sol:["У <b>более крутого</b>: за то же время больший путь."]},
+        {n:"№5",diff:"ловушка",dc:"d-trap",q:"График s(t) — наклонная прямая. Значит, тело движется по наклонной прямой?",sol:["<b>Нет</b>: график — не траектория. Наклонная прямая s(t) означает равномерное движение по любой траектории."]},
+        {n:"№6",diff:"качественная",dc:"d-qual",q:"Почему пассажиров качает вперёд при торможении автобуса?",sol:["По <b>инерции</b> тела пассажиров стремятся сохранить прежнюю скорость, пока автобус замедляется."]},
+        {n:"№7",diff:"качественная",dc:"d-qual",q:"Шайба скользит по льду почти равномерно. Почему она всё же останавливается?",sol:["На неё действуют <b>трение и сопротивление воздуха</b> — другие тела меняют её скорость."]},
+        {n:"№8",diff:"повышенная",dc:"d-hard",q:"На v(t) тело: 0–2 с скорость 2 м/с, 2–5 с скорость 4 м/с. Найди весь путь.",sol:["Площади двух прямоугольников: 2·2 и 4·3."],lines:["s = 4 + 12 = <b>16 м</b>"],ans:"16 м"},
+        {n:"№9",diff:"качественная",dc:"d-qual",q:"Мяч катится по траве и останавливается. Нарушается ли инерция?",sol:["Нет: инерция — сохранение скорости <b>без действия</b> тел. Здесь действует трение, поэтому скорость меняется."]}]},
+      {k:"blitz",items:[
+        {q:"Вид графика s(t) при равномерном движении?",a:"прямая из начала координат."},
+        {q:"Что даёт наклон s(t)?",a:"скорость."},
+        {q:"Вид графика v(t) при равномерном движении?",a:"горизонтальная прямая."},
+        {q:"Что даёт площадь под v(t)?",a:"путь."},
+        {q:"График — это траектория?",a:"нет."},
+        {q:"Что такое инерция?",a:"сохранение скорости без действия других тел."},
+        {q:"Когда меняется скорость тела?",a:"при действии других тел."},
+        {q:"s(t) горизонтальная — что это?",a:"тело покоится."},
+        {q:"Почему пыль выбивают из ковра?",a:"пылинки по инерции остаются на месте при резком движении ковра."}]}
+    ]},
+    {id:"s6",acc:"acc-brass",kicker:"Итоги · ДЗ",title:"Главные выводы урока",blocks:[
+      {k:"fin",check:["График s(t) равномерного движения — прямая из O; наклон = скорость.","График v(t) равномерного движения — горизонтальная прямая; площадь под ней = путь.","График — не траектория.","Инерция — сохранение скорости без действия других тел.","Скорость меняется только при действии других тел.","Читать график: подписи осей → вид линии → наклон/площадь → единицы."],
+       kw:["график","s(t)","v(t)","наклон","площадь","инерция","действие тел"],
+       hw:[{text:"Прочитать параграфы <b>«Графики движения и скорости»</b> и <b>«Инерция»</b>; выучить определения."},{text:"По графику s(t) через (5 с; 20 м) найди скорость и путь за 8 с. <i>(ответ: 4 м/с; 32 м)</i>"},{text:"Привести 2 примера инерции из жизни и объяснить, какие тела действуют."},{opt:true,text:"Нарисовать в тетради графики s(t) и v(t) для движения со скоростью 3 м/с за 6 с."}]}
+    ]}
+  ]
+};
+
 LESSONS.inertia={
   grad:"взаимодействие тел",heroWidget:"inertia",
   goals:["<b>Знать:</b> определения инерции и инертности; что взаимодействие меняет скорости обоих тел.","<b>Уметь:</b> объяснять явления инерции, сравнивать массы по скоростям.","<b>Понимать:</b> инерция — явление, а не сила."],
@@ -1529,7 +1596,7 @@ function seedRecords(){return [
   {id:"units",title:"Единицы скорости. Перевод единиц скорости → Расчёт пути при равномерном движении",chapter:"motion",type:"new",status:"ready",date:"2026-10-24",minutes:45,fav:false,terms:["м/с", "км/ч", "3,6", "расчёт пути"],goals:["Переводы м/с ↔ км/ч (1 м/с = 3,6 км/ч)", "Расчёт пути s = v·t в СИ"],formulas:["s = v·t","1 м/с = 3,6 км/ч"]},
   {id:"time",title:"Расчёт времени движения",chapter:"motion",type:"new",status:"ready",date:"2026-11-07",minutes:45,fav:false,terms:["время", "t = s/v", "с", "мин", "ч"],goals:["Расчёт времени t = s/v в одних единицах", "Переводы с ↔ мин ↔ ч"],formulas:["t = s/v"]},
   {id:"avgcoord",title:"Средняя скорость → Координата тела. Описание положения тела",chapter:"motion",type:"new",status:"ready",date:"2026-11-14",minutes:45,fav:false,terms:["средняя скорость", "координата", "начало отсчёта", "путь"],goals:["Средняя скорость = весь путь / всё время", "Координата, ось O, путь и изменение координаты"],formulas:["v(ср) = s(весь) / t(всё)","x − x₀"]},
-  {id:"graphs",title:"Графики движения и скорости. Контроль основных навыков → Инерция. Изменение скорости тела и действие других тел",chapter:"motion",type:"practice",status:"planned",date:"2026-11-21",minutes:45,fav:false,terms:["графики", "инерция"],goals:["Чтение графиков s(t) и v(t)", "Явление инерции"],formulas:[]},
+  {id:"graphs",title:"Графики движения и скорости. Контроль основных навыков → Инерция. Изменение скорости тела и действие других тел",chapter:"motion",type:"practice",status:"ready",date:"2026-11-21",minutes:45,fav:false,terms:["графики", "s(t)", "v(t)", "инерция"],goals:["Чтение графиков s(t) и v(t): наклон и площадь", "Инерция и изменение скорости при действии тел"],formulas:["v = Δs/Δt","s = площадь под v(t)"]},
   {id:"inertia",title:"Взаимодействие тел. Примеры взаимодействий → Инертность. Масса как мера инертности тела",chapter:"motion",type:"new",status:"ready",date:"2026-11-28",minutes:45,fav:false,terms:["взаимодействие", "инертность", "масса"],goals:["Примеры взаимодействий тел", "Масса — мера инертности"],formulas:["m₁/m₂ = v₂/v₁"]},
   {id:"mass",title:"Измерение массы. Весы и эталоны массы → Решение задач на взаимодействие тел и массу",chapter:"motion",type:"new",status:"ready",date:"2026-12-05",minutes:45,fav:true,terms:["масса", "эталон", "весы", "задачи"],goals:["Правила взвешивания и эталоны", "Алгоритм задач на взаимодействие и массу"],formulas:["m = m(гирь) ± Δm", "m₁/m₂ = v₂/v₁"]},
   {id:"density",title:"Плотность вещества → Единицы плотности. Перевод единиц плотности",chapter:"motion",type:"new",status:"ready",date:"2026-12-12",minutes:45,fav:true,terms:["плотность", "кг/м³", "г/см³"],goals:["Определение плотности ρ = m/V", "Переводы г/см³ ↔ кг/м³"],formulas:["ρ = m/V"]},
@@ -1905,6 +1972,9 @@ function widgetHTML(t){
   if(t==="conv")return convHTML();
   if(t==="timeconv")return timeconvHTML();
   if(t==="coord")return coordHTML();
+  if(t==="graphsv")return graphsvHTML();
+  if(t==="slope")return slopeHTML();
+  if(t==="inertiademo")return inertiademoHTML();
   if(t==="avgdemo")return avgdemoHTML();
   if(t==="coordpath")return coordpathHTML();
   if(t==="timecalc")return timecalcHTML();
@@ -1928,6 +1998,9 @@ function mountWidget(t,root){
   if(t==="conv")return mountConv(root);
   if(t==="timeconv")return mountTimeConv(root);
   if(t==="coord")return mountCoord(root);
+  if(t==="graphsv")return mountGraphSV(root);
+  if(t==="slope")return mountSlope(root);
+  if(t==="inertiademo")return mountInertiaDemo(root);
   if(t==="avgdemo")return mountAvg(root);
   if(t==="coordpath")return mountCoordPath(root);
   if(t==="timecalc")return mountTimeCalc(root);
@@ -2025,6 +2098,101 @@ function speedHTML(){
   +'<div class="dn-out" id="spOut"></div><div class="dn-id" id="spId"></div>'
   +'<div class="w-ctrl"><button class="sbtn sp-ex" data-s="900" data-t="10" data-su="m" data-tu="min">пешеход</button><button class="sbtn sp-ex" data-s="18" data-t="1" data-su="km" data-tu="h">велосипедист</button><button class="sbtn sp-ex" data-s="72" data-t="1" data-su="km" data-tu="h">авто 72 км/ч</button></div>'
   +'<div class="w-hint"><b>Переводы:</b> 1 м/с = 3,6 км/ч. Меняй единицы — значение пересчитается автоматически.</div></div>';
+}
+function graphsvHTML(){
+  return '<div class="widget">'+wHead("ТРЕНАЖЁР · ГРАФИКИ s(t) И v(t)")
+  +'<svg class="stage" viewBox="0 0 460 180" role="img" aria-label="График пути и график скорости равномерного движения">'
+  +'<line x1="40" y1="150" x2="215" y2="150" stroke="#5E6C88" stroke-width="1.2"/><line x1="40" y1="150" x2="40" y2="20" stroke="#5E6C88" stroke-width="1.2"/>'
+  +'<text x="215" y="165" font-size="9" fill="#8B96AD">t, с</text><text x="20" y="25" font-size="9" fill="#8B96AD">s, м</text>'
+  +'<line id="gsLine" x1="40" y1="150" x2="120" y2="90" stroke="#7C8CFF" stroke-width="2"/><circle id="gsDot" cx="120" cy="90" r="4.5" fill="#7C8CFF"/>'
+  +'<line x1="260" y1="150" x2="435" y2="150" stroke="#5E6C88" stroke-width="1.2"/><line x1="260" y1="150" x2="260" y2="20" stroke="#5E6C88" stroke-width="1.2"/>'
+  +'<text x="435" y="165" font-size="9" fill="#8B96AD">t, с</text><text x="240" y="25" font-size="9" fill="#8B96AD">v, м/с</text>'
+  +'<rect id="gsArea" x="260" y="102" width="80" height="48" fill="rgba(70,224,166,.18)"/>'
+  +'<line id="gvLine" x1="260" y1="102" x2="435" y2="102" stroke="#46E0A6" stroke-width="2"/><circle id="gvDot" cx="340" cy="102" r="4.5" fill="#46E0A6"/></svg>'
+  +'<div class="sliders"><div class="sl"><label>Скорость v</label><input type="range" id="gvV" min="0.5" max="5" step="0.5" value="2"><output id="gvVo">2 м/с</output></div>'
+  +'<div class="sl"><label>Время t</label><input type="range" id="gvT" min="1" max="10" step="1" value="5"><output id="gvTo">5 с</output></div></div>'
+  +'<div class="readouts"><div class="ro br"><small>Путь s = v·t</small><b id="gsS">10 м</b></div><div class="ro"><small>Наклон s(t)</small><b id="gsSlope">= v</b></div><div class="ro gr"><small>Площадь под v(t)</small><b id="gsArea2">= s</b></div></div>'
+  +'<div class="w-hint"><b>Смысл:</b> при равномерном движении график пути — наклонная прямая из начала (наклон = скорость), график скорости — горизонтальная прямая; площадь под ней = путь.</div></div>';
+}
+function mountGraphSV(root){
+  var q=function(s){return root.querySelector(s)};
+  function fmt(x){return (Math.round(x*10)/10).toString().replace(".",",")}
+  function upd(){
+    var v=parseFloat(q("#gvV").value),t=parseFloat(q("#gvT").value),s=v*t;
+    var lx=40+t*16, ly=150-s*2.4;
+    q("#gsLine").setAttribute("x2",lx);q("#gsLine").setAttribute("y2",ly);
+    q("#gsDot").setAttribute("cx",lx);q("#gsDot").setAttribute("cy",ly);
+    var vy=150-v*24, vx=260+t*16;
+    q("#gvLine").setAttribute("y1",vy);q("#gvLine").setAttribute("y2",vy);
+    q("#gvDot").setAttribute("cx",vx);q("#gvDot").setAttribute("cy",vy);
+    q("#gsArea").setAttribute("y",vy);q("#gsArea").setAttribute("height",150-vy);q("#gsArea").setAttribute("width",t*16);
+    q("#gvVo").textContent=fmt(v)+" м/с";q("#gvTo").textContent=fmt(t)+" с";
+    q("#gsS").textContent=fmt(s)+" м";
+  }
+  q("#gvV").addEventListener("input",upd);q("#gvT").addEventListener("input",upd);upd();
+  return {destroy:function(){}};
+}
+function slopeHTML(){
+  return '<div class="widget">'+wHead("ДЕМО · НАКЛОН ГРАФИКА = СКОРОСТЬ")
+  +'<svg class="stage" viewBox="0 0 460 170" role="img" aria-label="Два графика пути с разным наклоном и точки на числовой оси">'
+  +'<line x1="40" y1="110" x2="430" y2="110" stroke="#5E6C88" stroke-width="1.2"/><line x1="40" y1="110" x2="40" y2="15" stroke="#5E6C88" stroke-width="1.2"/>'
+  +'<text x="430" y="124" font-size="9" fill="#8B96AD">t, с</text><text x="20" y="20" font-size="9" fill="#8B96AD">s, м</text>'
+  +'<line x1="40" y1="110" x2="400" y2="20" stroke="#46E0A6" stroke-width="2"/><line x1="40" y1="110" x2="400" y2="80" stroke="#F5B841" stroke-width="2"/>'
+  +'<circle id="slA" cx="40" cy="110" r="4.5" fill="#46E0A6"/><circle id="slB" cx="40" cy="110" r="4.5" fill="#F5B841"/>'
+  +'<line x1="40" y1="150" x2="430" y2="150" stroke="#5E6C88" stroke-width="1.2"/><text x="430" y="164" font-size="9" fill="#8B96AD">x, м</text>'
+  +'<circle id="slPA" cx="40" cy="150" r="4.5" fill="#46E0A6"/><circle id="slPB" cx="40" cy="150" r="4.5" fill="#F5B841"/></svg>'
+  +'<div class="readouts"><div class="ro gr"><small>Крутой график</small><b>3 м/с</b></div><div class="ro br"><small>Пологий график</small><b>1 м/с</b></div></div>'
+  +'<div class="w-status">Зелёная прямая круче — тело идёт быстрее (3 м/с); жёлтая пологая — медленнее (1 м/с). Точки на оси под графиком движутся с той же скоростью. Демо крутится само.</div>'
+  +'<div class="w-hint"><b>Смысл:</b> чем круче наклон графика пути s(t), тем больше скорость. Наклон и есть скорость.</div></div>';
+}
+function mountSlope(root){
+  var q=function(s){return root.querySelector(s)};
+  var t=0,last=null,raf=null,dead=false,hold=0;
+  function draw(){
+    var sA=3*t,sB=1*t;
+    q("#slA").setAttribute("cx",40+t*36);q("#slA").setAttribute("cy",110-sA*3);
+    q("#slB").setAttribute("cx",40+t*36);q("#slB").setAttribute("cy",110-sB*3);
+    q("#slPA").setAttribute("cx",40+Math.min(360,sA*12));q("#slPB").setAttribute("cx",40+Math.min(360,sB*12));
+  }
+  if(reduced){t=10;draw();return {destroy:function(){}}}
+  function loop(ts){if(dead)return;if(last===null)last=ts;var dt=Math.min(.05,(ts-last)/1000);last=ts;
+    if(hold>0){hold-=dt;if(hold<=0){t=0;draw();}}
+    else{t+=dt*1;if(t>=10){t=10;draw();hold=1.0;}else draw();}
+    raf=requestAnimationFrame(loop);}
+  draw();raf=requestAnimationFrame(loop);
+  return {destroy:function(){dead=true;if(raf)cancelAnimationFrame(raf)}};
+}
+function inertiademoHTML(){
+  var ticks="";for(var c=0;c<=10;c++){var x=30+c*40;ticks+='<line x1="'+x+'" y1="56" x2="'+x+'" y2="64" stroke="#5E6C88" stroke-width="1"/><text x="'+x+'" y="78" font-size="8.5" fill="#8B96AD" text-anchor="middle">'+c+'</text>';}
+  return '<div class="widget">'+wHead("ДЕМО · ИНЕРЦИЯ")
+  +'<svg class="stage" viewBox="0 0 460 92" role="img" aria-label="Тело движется равномерно, сохраняя скорость; толчок меняет скорость">'
+  +'<line x1="30" y1="60" x2="436" y2="60" stroke="#5E6C88" stroke-width="1.4"/><path d="M436 60 l-8 -4 v8 z" fill="#5E6C88"/>'+ticks
+  +'<text x="440" y="50" font-size="9" fill="#8B96AD">x, м</text>'
+  +'<path id="inPush" d="M0 0 l0 0" stroke="#FF6166" stroke-width="2" fill="none" opacity="0"/>'
+  +'<circle id="inDot" cx="30" cy="60" r="5" fill="#F5B841"/><text id="inLbl" x="30" y="40" font-size="9.5" fill="#F5B841" text-anchor="middle">v = 2 м/с</text></svg>'
+  +'<div class="readouts"><div class="ro gr"><small>Без действия тел</small><b>v сохраняется</b></div><div class="ro br"><small>После толчка</small><b>v изменилась</b></div></div>'
+  +'<div class="w-status" id="inStatus">Тело движется равномерно: без действия других тел скорость сохраняется — это инерция. Толчок (действие другого тела) меняет скорость. Демо крутится само.</div>'
+  +'<div class="w-hint"><b>Смысл:</b> инерция — сохранение скорости при отсутствии действия других тел. Меняется скорость только тогда, когда на тело действуют другие тела.</div></div>';
+}
+function mountInertiaDemo(root){
+  var q=function(s){return root.querySelector(s)};
+  var t=0,x=0,last=null,raf=null,dead=false,hold=0,pushed=false;
+  function draw(){
+    var v=t<4?2:4;
+    q("#inDot").setAttribute("cx",(30+x*40).toFixed(1));
+    q("#inLbl").setAttribute("x",(30+x*40).toFixed(1));q("#inLbl").textContent="v = "+v+" м/с";
+    var push=q("#inPush");
+    if(t>=4&&t<4.6){push.setAttribute("opacity","1");push.setAttribute("d","M"+(30+x*40-14)+" 40 l10 8 m-10 -8 l10 -8");}
+    else push.setAttribute("opacity","0");
+    q("#inStatus").textContent=t<4?"Без действия других тел тело сохраняет скорость 2 м/с — инерция.":"Толчок изменил скорость до 4 м/с; дальше она снова сохраняется (инерция).";
+  }
+  if(reduced){t=6;x=2*4+4*2;draw();return {destroy:function(){}}}
+  function loop(ts){if(dead)return;if(last===null)last=ts;var dt=Math.min(.05,(ts-last)/1000);last=ts;
+    if(hold>0){hold-=dt;if(hold<=0){t=0;x=0;draw();}}
+    else{var v=t<4?2:4;x+=v*dt;t+=dt;if(x>10){x=10;draw();hold=1.0;}else draw();}
+    raf=requestAnimationFrame(loop);}
+  draw();raf=requestAnimationFrame(loop);
+  return {destroy:function(){dead=true;if(raf)cancelAnimationFrame(raf)}};
 }
 function coordHTML(){
   var ticks="";for(var c=-5;c<=5;c++){var x=230+c*40;ticks+='<line x1="'+x+'" y1="56" x2="'+x+'" y2="64" stroke="#5E6C88" stroke-width="1"/><text x="'+x+'" y="78" font-size="8.5" fill="#8B96AD" text-anchor="middle">'+c+'</text>';}
