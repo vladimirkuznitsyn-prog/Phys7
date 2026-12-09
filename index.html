@@ -2491,38 +2491,36 @@ function mountMassRace(root){
   return {destroy:function(){dead=true;if(raf)cancelAnimationFrame(raf)}};
 }
 function densdemoHTML(){
+  var chips=["Воздух","Лёд","Вода","Алюминий","Сталь"].map(function(n,i){return '<button class="wchip" data-i="'+i+'" aria-pressed="'+(i===0?"true":"false")+'">'+n+"</button>"}).join("");
   return '<div class="widget">'+wHead("ДЕМО · ОДИНАКОВЫЙ ОБЪЁМ — РАЗНАЯ ПЛОТНОСТЬ")
-  +'<svg class="stage" viewBox="0 0 460 150" role="img" aria-label="Куб одинакового объёма с разным числом точек-массы для разных веществ">'
+  +'<svg class="stage" viewBox="0 0 460 150" role="img" aria-label="Куб одинакового объёма: доля частиц-массы для разных веществ, заполнение снизу">'
   +'<rect x="180" y="25" width="100" height="100" fill="none" stroke="#7C8CFF" stroke-width="1.6"/>'
   +'<g id="ddDots"></g>'
   +'<text x="230" y="140" font-size="9" fill="#8B96AD" text-anchor="middle">V = 100 см³ (одинаков)</text></svg>'
+  +'<div class="wrow" role="group" aria-label="Вещество"><span class="wl">Вещество — нажимай, чтобы сравнить</span>'+chips+'</div>'
   +'<div class="readouts"><div class="ro"><small>Вещество</small><b id="ddMat">—</b></div><div class="ro br"><small>ρ, г/см³</small><b id="ddR">—</b></div><div class="ro gr"><small>m при V=100 см³</small><b id="ddM">—</b></div></div>'
-  +'<div class="w-status" id="ddStatus">Один и тот же объём, но разные вещества: чем плотнее вещество, тем больше масса в том же объёме (точек внутри больше). Демо крутится само.</div>'
+  +'<div class="w-status" id="ddStatus">Один и тот же объём, но разные вещества: чем плотнее вещество, тем больше масса в том же объёме (заполненная доля куба больше).</div>'
   +'<div class="w-hint"><b>Смысл:</b> плотность — масса единицы объёма. При одинаковом V большая ρ означает большую m.</div></div>';
 }
 function mountDensDemo(root){
   var q=function(s){return root.querySelector(s)};
   var mats=[["Воздух",0.00129],["Лёд",0.9],["Вода",1],["Алюминий",2.7],["Сталь",7.8]];
-  function halton(i,b){var f=1,r=0;while(i>0){f=f/b;r+=f*(i%b);i=Math.floor(i/b);}return r;}
-  var idx=0,last=null,raf=null,dead=false,acc=0;
+  var idx=0,dead=false;
   function render(){
     var m=mats[idx],rho=m[1];
     var n=Math.max(1,Math.round(rho/7.8*64));
     var mv=rho*100, mtxt=(mv>=1?Math.round(mv):String(Math.round(mv*100)/100).replace(".",","))+" г";
     var g=q("#ddDots");while(g.firstChild)g.removeChild(g.firstChild);
-    var start=5+idx*101;
-    for(var i=start;i<start+n;i++){var cx=184+halton(i,2)*92, cy=29+halton(i,3)*92;
-      var c=document.createElementNS(NS,"circle");c.setAttribute("cx",cx.toFixed(1));c.setAttribute("cy",cy.toFixed(1));c.setAttribute("r",2.4);c.setAttribute("fill","#F5B841");g.appendChild(c);}
+    for(var i=0;i<n;i++){var cx=188+(i%8)*12.5, cy=117-Math.floor(i/8)*12.5;
+      var c=document.createElementNS(NS,"circle");c.setAttribute("cx",cx);c.setAttribute("cy",cy);c.setAttribute("r",2.4);c.setAttribute("fill","#F5B841");g.appendChild(c);}
     q("#ddMat").textContent=m[0];q("#ddR").textContent=String(rho).replace(".",",");
     q("#ddM").textContent=mtxt;
     q("#ddStatus").textContent=m[0]+": ρ = "+String(rho).replace(".",",")+" г/см³ → в 100 см³ масса "+mtxt+". Объём тот же, масса разная.";
+    root.querySelectorAll(".wchip").forEach(function(c){c.setAttribute("aria-pressed",(+c.dataset.i===idx)?"true":"false")});
   }
-  if(reduced){idx=4;render();return {destroy:function(){}}}
-  function loop(ts){if(dead)return;if(last===null)last=ts;var dt=Math.min(.05,(ts-last)/1000);last=ts;
-    acc+=dt;if(acc>=2){acc=0;idx=(idx+1)%mats.length;render();}
-    raf=requestAnimationFrame(loop);}
-  render();raf=requestAnimationFrame(loop);
-  return {destroy:function(){dead=true;if(raf)cancelAnimationFrame(raf)}};
+  root.querySelectorAll(".wchip").forEach(function(c){c.addEventListener("click",function(){idx=+c.dataset.i;render();});});
+  render();
+  return {destroy:function(){dead=true;}};
 }
 function negvHTML(){
   return '<div class="widget">'+wHead("ДЕМО · ОТРИЦАТЕЛЬНАЯ СКОРОСТЬ: v(t), s(t), x(t)")
