@@ -2510,7 +2510,8 @@ function mountDensDemo(root){
     var n=Math.max(1,Math.round(rho/7.8*64));
     var mv=rho*100, mtxt=(mv>=1?Math.round(mv):String(Math.round(mv*100)/100).replace(".",","))+" г";
     var g=q("#ddDots");while(g.firstChild)g.removeChild(g.firstChild);
-    for(var i=1;i<=n;i++){var cx=184+halton(i,2)*92, cy=29+halton(i,3)*92;
+    var start=5+idx*101;
+    for(var i=start;i<start+n;i++){var cx=184+halton(i,2)*92, cy=29+halton(i,3)*92;
       var c=document.createElementNS(NS,"circle");c.setAttribute("cx",cx.toFixed(1));c.setAttribute("cy",cy.toFixed(1));c.setAttribute("r",2.4);c.setAttribute("fill","#F5B841");g.appendChild(c);}
     q("#ddMat").textContent=m[0];q("#ddR").textContent=String(rho).replace(".",",");
     q("#ddM").textContent=mtxt;
