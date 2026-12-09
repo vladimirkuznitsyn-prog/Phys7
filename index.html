@@ -662,6 +662,9 @@ html[data-theme="coffee"] #btnTheme .ic-cup{display:none}
 }
 /* Режим «только чтение»: ученики не видят управление содержимым */
 body.ro #btnNew,body.ro #selMode,body.ro #bulkBar,body.ro #resetData,body.ro #drEdit,body.ro #drDel,body.ro .c-drag,body.ro .drag-hint,body.ro #sortSel option[value="custom"]{display:none!important}
+.frac{display:inline-block;vertical-align:middle;text-align:center;margin:0 .14em;font-size:.94em;line-height:1.25}
+.frac .top{display:block;padding:0 .28em;border-bottom:1.4px solid currentColor}
+.frac .bot{display:block;padding:0 .28em}
 @media print{
   @page{margin:14mm}
   body{background:#fff;color:#111;font-size:11.5pt}
@@ -1491,8 +1494,8 @@ function renderGrid(){
       +'<div class="c-top"><span class="c-chap">'+esc(ch.name)+'</span><span class="c-status '+st.cls+'">'+st.label+'</span><input type="checkbox" class="c-check" '+(ui.selected[r.id]?"checked":"")+' aria-label="Выбрать"></div>'
       +"<h3>"+esc(r.title)+"</h3>"
       +'<div class="c-meta"><span class="cm-date">'+fmtD(r.date)+"</span><span>"+esc(TYPES[r.type])+"</span><span>"+r.minutes+" мин</span></div>"
-      +'<div class="c-terms">'+r.terms.slice(0,4).map(function(t){return "<span>"+esc(t)+"</span>"}).join("")+"</div>"
-      +(r.formulas.length?'<div class="c-form">'+esc(r.formulas[0])+"</div>":"")
+      +'<div class="c-terms">'+r.terms.slice(0,4).map(function(t){return "<span>"+typeset(esc(t))+"</span>"}).join("")+"</div>"
+      +(r.formulas.length?'<div class="c-form">'+typeset(esc(r.formulas[0]))+"</div>":"")
       +'<div class="c-foot"><button class="c-open '+(canOpen?"ready":"other")+'">'
       +(canOpen?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5v13z"/></svg>Открыть конспект':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg>Паспорт урока')
       +'</button><button class="c-star'+(r.fav?" fav":"")+'" aria-label="В избранное">'+STAR+'</button><span class="c-drag" title="Перетащить">'+GRIP+"</span></div></article>";
@@ -1587,9 +1590,9 @@ function openDrawer(mode,id){
     $("#drawerTitle").textContent="Паспорт урока";
     body.innerHTML='<div class="dr-status"><span class="c-status '+st.cls+'">'+st.label+'</span><span class="mchip">'+esc(ch.name)+'</span><span class="mchip">'+esc(TYPES[r.type])+'</span><span class="mchip hot">'+fmtD(r.date)+" · "+r.minutes+" мин</span></div>"
       +'<div class="dr-title">'+esc(r.title)+"</div>"
-      +(r.goals.length?'<div class="dr-sec"><div class="dl">Цели и содержание</div><ul>'+r.goals.map(function(g){return "<li>"+esc(g)+"</li>"}).join("")+"</ul></div>":"")
-      +(r.terms.length?'<div class="dr-sec"><div class="dl">Ключевые термины</div><div class="kw">'+r.terms.map(function(t){return "<span>"+esc(t)+"</span>"}).join("")+"</div></div>":"")
-      +(r.formulas.length?'<div class="dr-sec"><div class="dl">Формулы</div>'+r.formulas.map(function(f){return '<div class="dr-formula">'+esc(f)+"</div>"}).join("")+"</div>":"")
+      +(r.goals.length?'<div class="dr-sec"><div class="dl">Цели и содержание</div><ul>'+r.goals.map(function(g){return "<li>"+typeset(esc(g))+"</li>"}).join("")+"</ul></div>":"")
+      +(r.terms.length?'<div class="dr-sec"><div class="dl">Ключевые термины</div><div class="kw">'+r.terms.map(function(t){return "<span>"+typeset(esc(t))+"</span>"}).join("")+"</div></div>":"")
+      +(r.formulas.length?'<div class="dr-sec"><div class="dl">Формулы</div>'+r.formulas.map(function(f){return '<div class="dr-formula">'+typeset(esc(f))+"</div>"}).join("")+"</div>":"")
       +(canOpen?'<div class="dr-note green">Интерактивный конспект собран: тренажёр, теория, задачи, печать и экспорт текстом.</div>':r.status==="progress"?'<div class="dr-note amber">Конспект в работе.</div>':'<div class="dr-note">Урок в плане.</div>')
       +'<div class="dr-actions">'+(canOpen?'<button class="btn btn-primary" id="drOpen">Открыть конспект</button>':"")+'<button class="btn" id="drEdit">Редактировать</button><button class="btn" id="drFav">'+(r.fav?"★ Убрать":"☆ В избранное")+'</button><button class="btn btn-danger" id="drDel">Удалить</button></div>';
     if(canOpen)$("#drOpen").addEventListener("click",function(){closeDrawer();location.hash="#/lesson/"+r.id});
@@ -2166,18 +2169,18 @@ function mountQuiz(root){
       var grade=score>=9?"5":score>=7?"4":score>=5?"3":"2";
       var wrong=answers.map(function(a,i){return a?null:i}).filter(function(x){return x!==null});
       q("#qzBody").innerHTML='<div class="qz-result"><div class="qz-grade'+(score<7?" low":"")+'">'+score+" / "+QUIZ.length+'</div><div class="qz-sub">Оценка: <b style="color:var(--brass)">'+grade+"</b> · "+(score>=9?"отлично, глава усвоена!":score>=7?"хорошо, повтори ошибки.":score>=5?"удовлетворительно — стоит повторить.":"нужно повторить главу.")+"</div>"
-        +(wrong.length?'<div class="qz-review">'+wrong.map(function(i){var it=QUIZ[order[i]];return "<div>"+esc(it.q)+"<br><b>Верно: "+esc(it.o[it.c])+"</b></div>"}).join("")+"</div>":'<div class="qz-sub" style="color:var(--green);margin-top:10px">Ни одной ошибки — можно переходить к силам!</div>')+"</div>";
+        +(wrong.length?'<div class="qz-review">'+wrong.map(function(i){var it=QUIZ[order[i]];return "<div>"+typeset(esc(it.q))+"<br><b>Верно: "+typeset(esc(it.o[it.c]))+"</b></div>"}).join("")+"</div>":'<div class="qz-sub" style="color:var(--green);margin-top:10px">Ни одной ошибки — можно переходить к силам!</div>')+"</div>";
       q("#qzNext").disabled=true;
       if(score>=7)burstAt(q("#qzBurst"));
       return;
     }
     var it=QUIZ[order[idx]];
-    q("#qzBody").innerHTML='<div class="qz-q">'+(idx+1)+". "+esc(it.q)+'</div><div class="qz-opts">'+it.o.map(function(o,i){return '<button class="qz-opt" data-i="'+i+'"><i>'+String.fromCharCode(65+i)+"</i><span>"+esc(o)+"</span></button>"}).join("")+'</div><div class="qz-fb" id="qzFb"></div>';
+    q("#qzBody").innerHTML='<div class="qz-q">'+(idx+1)+". "+typeset(esc(it.q))+'</div><div class="qz-opts">'+it.o.map(function(o,i){return '<button class="qz-opt" data-i="'+i+'"><i>'+String.fromCharCode(65+i)+"</i><span>"+typeset(esc(o))+"</span></button>"}).join("")+'</div><div class="qz-fb" id="qzFb"></div>';
     root.querySelectorAll(".qz-opt").forEach(function(b){b.addEventListener("click",function(){
       if(picked!==null)return;
       var i=+b.dataset.i;picked=i;var ok=i===it.c;answers[idx]=ok;if(ok)score++;
       root.querySelectorAll(".qz-opt").forEach(function(x){x.disabled=true;var xi=+x.dataset.i;if(xi===it.c)x.classList.add("ok");else if(xi===i&&!ok)x.classList.add("bad")});
-      var fb=q("#qzFb");fb.className="qz-fb "+(ok?"ok":"bad");fb.textContent=(ok?"✓ Верно! ":"✗ Неверно. ")+it.w;
+      var fb=q("#qzFb");fb.className="qz-fb "+(ok?"ok":"bad");fb.innerHTML=typeset(esc((ok?"✓ Верно! ":"✗ Неверно. ")+it.w));
       q("#qzNext").disabled=false;q("#qzNext").textContent=idx===QUIZ.length-1?"Результат →":"Дальше →";
       dots();q("#qzScore").textContent="Счёт: "+score+" / "+QUIZ.length;
     })});
@@ -2418,6 +2421,17 @@ function lessonText(rec,L){
 }
 
 /* ================= ЧИТАЛКА ================= */
+function frac(a,b){return '<span class="frac"><span class="top">'+a+'</span><span class="bot">'+b+'</span></span>';}
+function typeset(h){
+  if(!h)return h;
+  h=h.split("весь путь / всё время").join(frac("весь путь","всё время"));
+  h=h.split("путь / время").join(frac("путь","время"));
+  h=h.split("s общ / t общ").join(frac("s общ","t общ"));
+  var M="(?:[A-Za-z0-9\u2081\u2082\u03c1.,\u00b7]+(?:\\([^)]*\\))?|\\([^)]*\\))";
+  var re=new RegExp("("+M+")\\s*/\\s*("+M+")","g");
+  var prev;do{prev=h;h=h.replace(re,function(m,a,b){return frac(a,b);});}while(h!==prev);
+  return h;
+}
 function mountReader(id){
   var rec=state.records.filter(function(r){return r.id===id})[0],L=LESSONS[id];
   if(!rec||!L){location.hash="#/";return}
@@ -2442,7 +2456,7 @@ function mountReader(id){
   html+='<div class="r-foot">'
     +(prev?'<button class="r-nav" data-lesson="'+prev.id+'"><small>← Предыдущий</small><b>'+esc(prev.title)+"</b></button>":'<button class="r-nav" data-back><small>← Назад</small><b>В библиотеку</b></button>')
     +(next?'<button class="r-nav next" data-lesson="'+next.id+'"><small>Следующий →</small><b>'+esc(next.title)+"</b></button>":'<button class="r-nav next" data-back><small>Дальше →</small><b>В библиотеку</b></button>')+"</div>";
-  root.innerHTML=html;
+  root.innerHTML=typeset(html);
   root.querySelectorAll("[data-lesson]").forEach(function(b){b.addEventListener("click",function(){location.hash="#/lesson/"+b.dataset.lesson})});
   root.querySelectorAll("[data-back]").forEach(function(b){b.addEventListener("click",function(){location.hash="#/"})});
   if(L.heroWidget){var w=mountWidget(L.heroWidget,root);if(w)widgets.push(w)}
