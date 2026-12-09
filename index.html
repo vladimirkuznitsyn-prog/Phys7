@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -661,6 +660,8 @@ html[data-theme="coffee"] .sp-strip{background:rgba(20,12,6,.5)}
 html[data-theme="coffee"] #btnTheme .ic-moon{display:block}
 html[data-theme="coffee"] #btnTheme .ic-cup{display:none}
 }
+/* Режим «только чтение»: ученики не видят управление содержимым */
+body.ro #btnNew,body.ro #selMode,body.ro #bulkBar,body.ro #resetData,body.ro #drEdit,body.ro #drDel,body.ro .c-drag,body.ro .drag-hint,body.ro #sortSel option[value="custom"]{display:none!important}
 @media print{
   @page{margin:14mm}
   body{background:#fff;color:#111;font-size:11.5pt}
@@ -724,7 +725,7 @@ html[data-theme="coffee"] #btnTheme .ic-cup{display:none}
     <button class="btn btn-sm" id="btnTxt" title="Скачать .txt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 21h16"/></svg><span class="bl">.txt</span></button>
     <button class="btn btn-sm btn-primary" id="btnPrint" title="Печать / PDF"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="7"/></svg><span class="bl">Печать</span></button>
   </div>
-  <button class="btn btn-sm" id="btnTheme" title="Включить светлую «кофейную» тему" aria-label="Переключить тему оформления" aria-pressed="false"><svg class="ic-cup" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 9h1a3 3 0 0 1 0 6h-1M3 9h14v5a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9zM7 2v3M11 2v3M15 2v3"/></svg><svg class="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+  <button class="btn btn-sm" id="btnTheme" title="Включить светлую тему" aria-label="Переключить тему оформления" aria-pressed="false"><svg class="ic-cup" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 9h1a3 3 0 0 1 0 6h-1M3 9h14v5a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9zM7 2v3M11 2v3M15 2v3"/></svg><svg class="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
   <div id="progress"><span id="progressBar"></span></div>
 </header>
 
@@ -915,21 +916,31 @@ var SPEED_ROWS=[["Улитка","0,0015","0,0054"],["Пешеход","1,5","5,4"
 var LESSONS={};
 
 LESSONS.motion={
-  grad:"траектория и путь",heroWidget:"motion",
-  goals:["<b>Знать:</b> определения механического движения, траектории и пути; относительность движения.","<b>Уметь:</b> различать равномерное и неравномерное движение, переводить единицы пути.","<b>Понимать:</b> движение описывают относительно выбранного тела отсчёта."],
+  grad:"тело отсчёта · относительность",heroWidget:"motion",
+  goals:["<b>Знать:</b> определения механического движения, тела отсчёта, системы отсчёта, траектории и пути.","<b>Понимать:</b> движение и покой относительны — зависят от выбора тела отсчёта.","<b>Уметь:</b> приводить примеры относительности, различать равномерное и неравномерное движение, переводить единицы пути."],
   sections:[
     {id:"s0",acc:"acc-cyan",kicker:"Актуализация",title:"Опора: механика — наука о движении",blocks:[
       {k:"facts",items:["<b>Механика</b> — раздел физики, изучающий движение и взаимодействие тел.","Всё вокруг движется: Земля вокруг Солнца, автомобили по дорогам, молекулы вещества.","Чтобы описать движение, нужны величины: <b>путь</b>, <b>время</b>, а затем — <b>скорость</b>."]},
       {k:"p",text:"Вопрос классу: как сказать точно, <i>движется</i> ли тело? Оказывается, ответ зависит от того, относительно чего мы смотрим."}
     ]},
-    {id:"s1",acc:"acc-ind",kicker:"Основная теория · записать",title:"Движение, траектория, путь",blocks:[
+    {id:"s1",acc:"acc-ind",kicker:"Основная теория · записать",title:"Механическое движение и тело отсчёта",blocks:[
       {k:"nb",term:"Механическое движение",text:" — изменение положения тела в пространстве <b>относительно других тел</b> с течением времени."},
+      {k:"nb",term:"Тело отсчёта",text:" — тело, <b>относительно которого</b> рассматривают положение и движение других тел.",sub:"Без тела отсчёта говорить «движется» или «покоится» бессмысленно."},
+      {k:"nb",term:"Система отсчёта",text:" — <b>тело отсчёта</b> + связанная с ним <b>система координат</b> + <b>прибор для измерения времени</b>.",sub:"В системе отсчёта положение тела задают координатой, а движение — изменением координаты со временем."},
+      {k:"facts",items:["Земля вокруг Солнца — тело отсчёта <b>Солнце</b>.","Автомобиль по дороге — тело отсчёта <b>дорога / Земля</b>.","Пассажир в вагоне — можно взять <b>вагон</b> или <b>землю</b>: ответы будут разными."]}
+    ]},
+    {id:"s2",acc:"acc-cyan",kicker:"Главная идея темы",title:"Относительность движения и покоя",blocks:[
+      {k:"nb",term:"Относительность движения и покоя",text:" — одно и то же тело может <b>движаться</b> относительно одного тела отсчёта и <b>покоиться</b> относительно другого. Поэтому движение и покой <b>относительны</b>."},
+      {k:"widget",w:"relativity"},
+      {k:"facts",items:["Пассажир <b>покоится относительно вагона</b>, но <b>движется относительно земли</b>.","Человек на эскалаторе <b>покоится относительно ступеней</b>, но <b>движется относительно зала</b>.","Луна «бежит» за облаками: относительно <b>облаков</b> она движется, относительно <b>земли</b> — почти нет."]},
+      {k:"co",tone:"red",title:"Ловушка",text:"Нельзя сказать «тело движется» без уточнения <b>относительно чего</b>. Всегда указывай тело отсчёта — иначе утверждение неполное."}
+    ]},
+    {id:"s3",acc:"acc-vio",kicker:"Как описать движение",title:"Траектория и путь",blocks:[
       {k:"nb",term:"Траектория",text:" — линия, вдоль которой движется тело. <span class='term'>Путь (s)</span> — длина траектории; единица в СИ — <b>метр (м)</b>.",sub:"Путь — скалярная величина: он только складывается и не бывает отрицательным."},
       {k:"traj"},
-      {k:"co",tone:"cyan",title:"Относительность движения",text:"Пассажир <b>покоится относительно вагона</b>, но <b>движется относительно земли</b>. Одно и то же тело может двигаться или покоиться — смотря относительно какого тела его рассматривают. Поэтому всегда указывают тело отсчёта."},
-      {k:"nb",term:"Равномерное движение",text:" — движение, при котором тело за <b>любые равные промежутки времени</b> проходит <b>равные пути</b>. Если пути разные — движение <b>неравномерное</b>.",sub:"Смотри на ленту точек в тренажёре: равные расстояния между точками — равномерное движение."}
+      {k:"nb",term:"Равномерное движение",text:" — движение, при котором тело за <b>любые равные промежутки времени</b> проходит <b>равные пути</b>. Если пути разные — движение <b>неравномерное</b>.",sub:"Смотри на ленту точек в тренажёре выше: равные расстояния между точками — равномерное движение."}
     ]},
-    {id:"s2",acc:"acc-brass",kicker:"Единицы пути",title:"Километры, метры, миллиметры",blocks:[
+    {id:"s4",acc:"acc-brass",kicker:"Единицы пути",title:"Километры, метры, миллиметры",blocks:[
       {k:"table",head:["Единица","Обозначение","В метрах"],rows:[
         ['<span class="obj">Километр</span>','<span class="uchip u-t">км</span>',"1 км = 1000 м"],
         ['<span class="obj">Метр</span><span class="si-badge">СИ</span>','<span class="uchip u-kg">м</span>',"1 м"],
@@ -938,65 +949,84 @@ LESSONS.motion={
         ['<span class="obj">Миллиметр</span>','<span class="uchip u-mg">мм</span>',"1 мм = 0,001 м"]],num:[2]},
       {k:"ladder",nodes:[{u:"км",n:"километр",c:"var(--brass)"},{u:"м",n:"СИ",c:"var(--ind)"},{u:"дм",n:"дециметр",c:"var(--vio)"},{u:"см",n:"сантиметр",c:"var(--cyan)"},{u:"мм",n:"миллиметр",c:"var(--green)"}],arrows:["×1000","×10","×10","×10"],note:"К мелким единицам — умножаем, к крупным — делим."}
     ]},
-    {id:"s3",acc:"acc-green",kicker:"Закрепление",title:"Задачи и блиц",blocks:[
+    {id:"s5",acc:"acc-green",kicker:"Закрепление",title:"Задачи и блиц",blocks:[
       {k:"tasks",items:[
         {n:"№1",diff:"разминка",dc:"d-warm",q:"Переведи в метры: <b>2,5 км; 300 см; 0,4 м; 1500 мм</b>.",sol:["Пользуемся лестницей переводов."],lines:["2,5 км = <b>2500 м</b>","300 см = <b>3 м</b>","0,4 м = <b>0,4 м</b>","1500 мм = <b>1,5 м</b>"]},
         {n:"№2",diff:"база",dc:"d-base",q:"Тело за каждую секунду проходит по <b>2 м</b>. Равномерное ли это движение? Какой путь оно пройдёт за 6 с?",sol:["За равные промежутки — равные пути → движение равномерное."],lines:["s = 2·6 = <b>12 м</b>"],ans:"Равномерное; s = 12 м"},
         {n:"№3",diff:"ловушка",dc:"d-trap",q:"Муравей прополз <b>30 см</b> вперёд и <b>40 см</b> назад по той же прямой. Какой путь он прошёл? На каком расстоянии от старта оказался?",sol:["Путь — длина всей траектории, он складывается:"],lines:["s = 30 + 40 = <b>70 см</b>","От старта: 40 − 30 = <b>10 см</b> (в стороне «назад»)"],ans:"Путь 70 см; от старта 10 см"},
         {n:"№4",diff:"качественная",dc:"d-qual",q:"Пассажир сидит в вагоне. Движется ли он? Относительно чего?",sol:["Относительно <b>вагона</b> — покоится; относительно <b>земли</b> — движется вместе с поездом. Движение и покой относительны."]},
-        {n:"№5",diff:"качественная",dc:"d-qual",q:"На ленте через равные промежутки времени точки стоят всё дальше друг от друга. Какое это движение?",sol:["Пути за равные промежутки растут → движение <b>неравномерное (ускоренное)</b>."]}]},
+        {n:"№5",diff:"качественная",dc:"d-qual",q:"На ленте через равные промежутки времени точки стоят всё дальше друг от друга. Какое это движение?",sol:["Пути за равные промежутки растут → движение <b>неравномерное (ускоренное)</b>."]},
+        {n:"№6",diff:"качественная",dc:"d-qual",q:"Что входит в систему отсчёта? Зачем нужен каждый элемент?",sol:["<b>Тело отсчёта</b> — относительно чего смотрим; <b>система координат</b> — где тело; <b>прибор времени</b> — когда и как быстро меняется координата."]},
+        {n:"№7",diff:"ловушка",dc:"d-trap",q:"«Тело движется». Чего не хватает в этом утверждении?",sol:["Не хватает <b>тела отсчёта</b>: движение относительно. Без «относительно чего» утверждение неполное."]}]},
       {k:"blitz",items:[
         {q:"Что такое траектория?",a:"Линия, вдоль которой движется тело."},
         {q:"Что такое путь?",a:"Длина траектории; единица — метр."},
+        {q:"Что такое тело отсчёта?",a:"Тело, относительно которого рассматривают движение других тел."},
+        {q:"Что входит в систему отсчёта?",a:"Тело отсчёта + система координат + прибор времени."},
         {q:"Движение абсолютно или относительно?",a:"Относительно: зависит от тела отсчёта."},
+        {q:"Может ли тело одновременно двигаться и покоиться?",a:"Да: относительно разных тел отсчёта."},
         {q:"Признак равномерного движения?",a:"Равные пути за любые равные промежутки времени."}]}
     ]},
-    {id:"s4",acc:"acc-brass",kicker:"Итоги · ДЗ",title:"Главные выводы урока",blocks:[
-      {k:"fin",check:["Механическое движение — изменение положения относительно других тел.","Траектория — линия движения; путь — её длина (м).","Движение и покой относительны.","Равномерное движение: равные пути за равные промежутки."],
-       kw:["движение","траектория","путь","метр","равномерное","относительность"],
-       hw:[{text:"Прочитать параграф <b>«Механическое движение»</b>; выучить определения."},{text:"Перевести в метры: <b>1,2 км; 45 см; 800 мм</b>."},{text:"Привести 2 примера, когда одно тело покоится и движется одновременно (относительно разных тел)."},{opt:true,text:"Нарисовать траекторию своего пути «дом — школа» и оценить путь в метрах."}]}
+    {id:"s6",acc:"acc-brass",kicker:"Итоги · ДЗ",title:"Главные выводы урока",blocks:[
+      {k:"fin",check:["Механическое движение — изменение положения относительно других тел.","Тело отсчёта — относительно чего рассматриваем; система отсчёта = тело + координаты + время.","Движение и покой относительны.","Траектория — линия движения; путь — её длина (м).","Равномерное движение: равные пути за равные промежутки."],
+       kw:["движение","тело отсчёта","система отсчёта","относительность","траектория","путь","метр","равномерное"],
+       hw:[{text:"Прочитать параграф <b>«Механическое движение. Тело отсчёта. Относительность движения»</b>; выучить определения."},{text:"Перевести в метры: <b>1,2 км; 45 см; 800 мм</b>."},{text:"Привести 2 примера, когда одно тело покоится и движется одновременно (относительно разных тел)."},{opt:true,text:"Нарисовать траекторию своего пути «дом — школа» и оценить путь в метрах."}]}
     ]}
   ]
 };
 
 LESSONS.speed={
-  grad:"расчёт пути и времени",heroWidget:"speedcalc",
-  goals:["<b>Знать:</b> определение скорости, формулы v = s/t, s = vt, t = s/v и единицы скорости.","<b>Уметь:</b> переводить м/с ↔ км/ч, находить путь, время и среднюю скорость.","<b>Понимать:</b> скорость — путь за единицу времени."],
+  grad:"траектория · равномерное движение · скорость",heroWidget:"speedcalc",
+  goals:["<b>Знать:</b> определения траектории, пути, прямолинейного и равномерного движения, скорости; формулы v = s/t, s = vt, t = s/v.","<b>Уметь:</b> различать равномерное и неравномерное движение, переводить м/с ↔ км/ч, находить путь, время и скорость.","<b>Понимать:</b> скорость — путь за единицу времени; при равномерном движении она постоянна."],
   sections:[
     {id:"s0",acc:"acc-cyan",kicker:"Актуализация",title:"Опора: путь и время",blocks:[
       {k:"facts",items:["Равномерное движение: равные пути за равные промежутки времени.","Единицы времени: <b>1 ч = 60 мин = 3600 с</b>; 1 мин = 60 с.","Вопрос: как сравнить, кто движется быстрее — тот, кто прошёл больше, или тот, кто затратил меньше времени? Нужна одна величина — <b>скорость</b>."]}
     ]},
-    {id:"s1",acc:"acc-ind",kicker:"Основная теория · записать",title:"Скорость равномерного движения",blocks:[
+    {id:"s1",acc:"acc-ind",kicker:"Основная теория · записать",title:"Траектория, путь и виды движения",blocks:[
+      {k:"nb",term:"Траектория",text:" — <b>линия</b>, вдоль которой движется тело."},
+      {k:"nb",term:"Путь (s)",text:" — <b>длина траектории</b>; единица в СИ — <b>метр (м)</b>.",sub:"Путь — скалярная величина: он только складывается и не бывает отрицательным."},
+      {k:"traj"},
+      {k:"facts",items:["<b>Прямолинейное</b> движение — траектория прямая линия.","<b>Криволинейное</b> движение — траектория кривая линия.","Форма траектории зависит от тела отсчёта: груз, выпущенный в едущем вагоне, для пассажира падает по прямой, а для наблюдателя на земле — по кривой."]},
+      {k:"widget",w:"drop"},
+      {k:"nb",term:"Равномерное движение",text:" — движение, при котором тело за <b>любые равные промежутки времени</b> проходит <b>равные пути</b>. Если пути разные — движение <b>неравномерное</b>.",sub:"На числовой оси в тренажёре равные промежутки времени дают равные приращения координаты."}
+    ]},
+    {id:"s2",acc:"acc-cyan",kicker:"Главная величина темы",title:"Скорость равномерного движения",blocks:[
       {k:"nb",term:"Скорость",text:" — физическая величина, равная <b>отношению пути ко времени</b>, за который этот путь пройден. Обозначение <b>v</b>, единица в СИ — <b>метр в секунду (м/с)</b>.",sub:"Физический смысл: скорость показывает, какой путь тело проходит за единицу времени (за 1 с)."},
       {k:"f",items:[{t:"v = s / t"},{t:"s = v · t"},{t:"t = s / v"}]},
+      {k:"co",tone:"cyan",title:"При равномерном движении",text:"Скорость <b>постоянна</b>: она одинакова на любом участке и равна средней скорости за всё время. Поэтому достаточно одного измерения пути и времени."},
       {k:"nb",term:"Средняя скорость",text:" при неравномерном движении: <b>v(ср) = весь путь / всё время</b>.",sub:"Средняя скорость — НЕ среднее арифметическое скоростей на участках!"}
     ]},
-    {id:"s2",acc:"acc-brass",kicker:"Единицы · переводы",title:"м/с и км/ч",blocks:[
+    {id:"s3",acc:"acc-brass",kicker:"Единицы · переводы",title:"м/с и км/ч",blocks:[
       {k:"nb",text:"<b>1 м/с = 3,6 км/ч.</b> м/с → км/ч: умножаем на 3,6; км/ч → м/с: делим на 3,6."},
       {k:"f",items:[{t:"72 км/ч = 20 м/с"},{t:"5 м/с = 18 км/ч"}]},
       {k:"co",tone:"brass",title:"Запомнить ориентир",text:"72 км/ч = 20 м/с — удобная «опорная» пара для быстрых прикидок."}
     ]},
-    {id:"s3",acc:"acc-vio",kicker:"Табличные величины",title:"Скорости некоторых тел",blocks:[
+    {id:"s4",acc:"acc-vio",kicker:"Табличные величины",title:"Скорости некоторых тел",blocks:[
       {k:"table",head:["Объект","v, м/с (≈)","v, км/ч (≈)"],rows:SPEED_ROWS.map(function(r){return ['<span class="obj">'+r[0]+"</span>",r[1],r[2]]}),num:[1,2]},
       {k:"p",text:"Свет быстрее звука почти в миллион раз — поэтому молнию видим раньше, чем слышим гром."}
     ]},
-    {id:"s4",acc:"acc-green",kicker:"Закрепление",title:"Задачи",blocks:[
+    {id:"s5",acc:"acc-green",kicker:"Закрепление",title:"Задачи и блиц",blocks:[
       {k:"tasks",items:[
         {n:"№1",diff:"база",dc:"d-base",q:"Пешеход прошёл <b>600 м</b> за <b>5 мин</b>. Найди скорость.",sol:["СИ: t = 5 мин = 300 с."],lines:["v = s/t = 600/300 = <b>2 м/с</b>"],ans:"v = 2 м/с"},
         {n:"№2",diff:"база",dc:"d-base",q:"Велосипедист едет со скоростью <b>5 м/с</b>. Какой путь он проедет за <b>2 мин</b>?",sol:["t = 120 с; s = v·t."],lines:["s = 5·120 = <b>600 м</b>"],ans:"s = 600 м"},
         {n:"№3",diff:"база",dc:"d-base",q:"Сколько времени займёт путь <b>1,5 км</b> при скорости <b>1,5 м/с</b>?",sol:["s = 1500 м; t = s/v."],lines:["t = 1500/1,5 = <b>1000 с</b> ≈ 16,7 мин"],ans:"t = 1000 с"},
         {n:"№4",diff:"разминка",dc:"d-warm",q:"Переведи: <b>54 км/ч</b> в м/с; <b>8 м/с</b> в км/ч.",sol:["км/ч → м/с: ÷3,6; м/с → км/ч: ×3,6."],lines:["54 км/ч = <b>15 м/с</b>","8 м/с = <b>28,8 км/ч</b>"]},
-        {n:"№5",diff:"повышенная",dc:"d-hard",q:"Полпути тело шло со скоростью <b>2 м/с</b>, вторую половину — <b>3 м/с</b>. Найди среднюю скорость.",sol:["Пусть весь путь 2s. Время: t₁ = s/2, t₂ = s/3; всё время = 5s/6."],lines:["v(ср) = 2s / (5s/6) = <b>2,4 м/с</b>"],ans:"2,4 м/с (не 2,5!)"}]},
+        {n:"№5",diff:"повышенная",dc:"d-hard",q:"Полпути тело шло со скоростью <b>2 м/с</b>, вторую половину — <b>3 м/с</b>. Найди среднюю скорость.",sol:["Пусть весь путь 2s. Время: t₁ = s/2, t₂ = s/3; всё время = 5s/6."],lines:["v(ср) = 2s / (5s/6) = <b>2,4 м/с</b>"],ans:"2,4 м/с (не 2,5!)"},
+        {n:"№6",diff:"качественная",dc:"d-qual",q:"Тело прошло 30 см вперёд и 40 см назад по прямой. Чему равны путь и расстояние от старта?",sol:["Путь — длина всей траектории:"],lines:["s = 30 + 40 = <b>70 см</b>","От старта: 40 − 30 = <b>10 см</b>"],ans:"Путь 70 см; от старта 10 см"},
+        {n:"№7",diff:"качественная",dc:"d-qual",q:"На числовой оси через равные промежутки времени точка делает равные шаги. Какое это движение? А если шаги растут?",sol:["Равные пути за равные промежутки → <b>равномерное</b>; растущие → <b>неравномерное (ускоренное)</b>."]}]},
       {k:"blitz",items:[
+        {q:"Что такое траектория?",a:"Линия, вдоль которой движется тело."},
+        {q:"Что такое путь?",a:"Длина траектории; единица — метр."},
         {q:"Формула скорости?",a:"v = s/t."},
         {q:"1 м/с — сколько км/ч?",a:"3,6 км/ч."},
         {q:"Как найти время?",a:"t = s/v."},
+        {q:"Признак равномерного движения?",a:"Равные пути за любые равные промежутки времени."},
         {q:"Средняя скорость — это среднее арифметическое?",a:"Нет: весь путь / всё время."}]}
     ]},
-    {id:"s5",acc:"acc-brass",kicker:"Итоги · ДЗ",title:"Главные выводы урока",blocks:[
-      {k:"fin",check:["v = s/t; s = vt; t = s/v.","СИ — м/с; 1 м/с = 3,6 км/ч.","Средняя скорость = весь путь / всё время.","72 км/ч = 20 м/с — ориентир."],
-       kw:["скорость","м/с","км/ч","средняя скорость","путь","время"],
-       hw:[{text:"Прочитать параграф <b>«Скорость. Единицы скорости»</b>; выучить формулы."},{text:"Задача: s = 900 м, t = 6 мин. Найди v. <i>(ответ: 2,5 м/с)</i>"},{text:"Перевести: <b>36 км/ч</b> в м/с; <b>12 м/с</b> в км/ч."},{opt:true,text:"Оценить свою среднюю скорость пешком по дороге в школу (путь и время)."}]}
+    {id:"s6",acc:"acc-brass",kicker:"Итоги · ДЗ",title:"Главные выводы урока",blocks:[
+      {k:"fin",check:["Траектория — линия движения; путь — её длина (м).","Равномерное движение: равные пути за равные промежутки; скорость постоянна.","v = s/t; s = vt; t = s/v.","СИ — м/с; 1 м/с = 3,6 км/ч.","Средняя скорость = весь путь / всё время."],
+       kw:["траектория","путь","равномерное","скорость","м/с","км/ч","средняя скорость"],
+       hw:[{text:"Прочитать параграф <b>«Траектория и путь. Равномерное движение. Скорость»</b>; выучить определения и формулы."},{text:"Задача: s = 900 м, t = 6 мин. Найди v. <i>(ответ: 2,5 м/с)</i>"},{text:"Перевести: <b>36 км/ч</b> в м/с; <b>12 м/с</b> в км/ч."},{opt:true,text:"Оценить свою среднюю скорость пешком по дороге в школу (путь и время)."}]}
     ]}
   ]
 };
@@ -1296,6 +1326,8 @@ function load(){
 function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}}
 var state=load();
 var ui={q:"",status:"all",chapter:"all",type:"all",sort:"date",preset:null,selecting:false,selected:{}};
+var TEACHER=(function(){var p=/[?&]teacher=1(?:&|$)/.test(location.search);try{if(p){localStorage.setItem("phys7-teacher","1");return true}return localStorage.getItem("phys7-teacher")==="1"}catch(e){return p}})();
+if(!TEACHER)document.body.classList.add("ro");
 var currentLesson=null,siteScroll=0,pendingScroll=null,widgets=[],heroRAF=null;
 
 /* ================= ТОСТ ================= */
@@ -1428,7 +1460,7 @@ var GRIP='<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="9" cy="6" r="
 function renderGrid(){
   var list=filtered(),grid=$("#grid");
   grid.classList.toggle("selecting",ui.selecting);
-  grid.classList.toggle("can-drag",ui.sort==="custom"&&!ui.selecting);
+  grid.classList.toggle("can-drag",ui.sort==="custom"&&!ui.selecting&&TEACHER);
   $("#dragHint").classList.toggle("show",ui.sort==="custom");
   $("#countLbl").textContent="Найдено: "+list.length+" из "+state.records.length;
   $("#emptyState").classList.toggle("show",!list.length);
@@ -1437,7 +1469,7 @@ function renderGrid(){
   if(showDone){var n=state.records.filter(function(r){return r.chapter==="motion"}).length;$("#doneSub").textContent=n+" из "+n+" конспектов готовы · интерактивный тест в конце главы"}
   grid.innerHTML=list.map(function(r){
     var ch=CHAPTERS[r.chapter],st=STATUS[r.status],canOpen=r.status==="ready"&&LESSONS[r.id];
-    return '<article class="card '+ch.cls+'" data-id="'+r.id+'"'+(ui.sort==="custom"&&!ui.selecting?' draggable="true"':'')+' tabindex="0" aria-label="'+esc(r.title)+'">'
+    return '<article class="card '+ch.cls+'" data-id="'+r.id+'"'+(ui.sort==="custom"&&!ui.selecting&&TEACHER?' draggable="true"':'')+' tabindex="0" aria-label="'+esc(r.title)+'">'
       +'<div class="c-top"><span class="c-chap">'+esc(ch.name)+'</span><span class="c-status '+st.cls+'">'+st.label+'</span><input type="checkbox" class="c-check" '+(ui.selected[r.id]?"checked":"")+' aria-label="Выбрать"></div>'
       +"<h3>"+esc(r.title)+"</h3>"
       +'<div class="c-meta"><span class="cm-date">'+fmtD(r.date)+"</span><span>"+esc(TYPES[r.type])+"</span><span>"+r.minutes+" мин</span></div>"
@@ -1622,6 +1654,7 @@ function blockHTML(b){
     case "fin":
       return '<div class="fin"><div class="panel"><h3 style="color:var(--green)">Выводы — проговорить с классом</h3><ul class="check">'+b.check.map(function(c){return "<li><span>"+esc(c)+"</span></li>"}).join("")+'</ul><div class="kw">'+b.kw.map(function(k){return "<span>"+esc(k)+"</span>"}).join("")+"</div></div>"
         +'<div class="panel"><h3 style="color:var(--ind)">Домашнее задание</h3><ul class="hw">'+b.hw.map(function(h){return '<li><span class="htag '+(h.opt?"ht-opt":"ht-must")+'">'+(h.opt?"по жел.":"обяз.")+"</span><span>"+h.text+"</span></li>"}).join("")+"</ul></div></div>";
+    case "widget":return widgetHTML(b.w);
     case "p":return "<p>"+b.text+"</p>";
   }
   return "";
@@ -1637,6 +1670,8 @@ function widgetHTML(t){
   if(t==="inertia")return inertiaHTML();
   if(t==="dgen")return dgenHTML();
   if(t==="quiz")return quizHTML();
+  if(t==="relativity")return relativityHTML();
+  if(t==="drop")return dropHTML();
   return "";
 }
 function mountWidget(t,root){
@@ -1648,6 +1683,8 @@ function mountWidget(t,root){
   if(t==="inertia")return mountInertia(root);
   if(t==="dgen")return mountDgen(root);
   if(t==="quiz")return mountQuiz(root);
+  if(t==="relativity")return mountRelativity(root);
+  if(t==="drop")return mountDrop(root);
   return null;
 }
 function destroyWidgets(){widgets.forEach(function(w){if(w&&w.destroy)w.destroy()});widgets=[]}
@@ -1732,16 +1769,145 @@ function speedHTML(){
   +'<div class="dn-row" id="spRowT"><label>t</label><input id="spT" type="text" inputmode="decimal" value="5"><select id="spTU"><option value="s">с</option><option value="min" selected>мин</option><option value="h">ч</option></select></div>'
   +'<div class="dn-row" id="spRowV"><label>v</label><input id="spV" type="text" inputmode="decimal" value=""><select id="spVU"><option value="ms">м/с</option><option value="kmh">км/ч</option></select></div>'
   +'</div></div>'
-  +'<div class="sp-strip"><svg viewBox="0 0 460 52"><line x1="14" y1="34" x2="446" y2="34" stroke="#39466B" stroke-width="2"/><circle id="spDot" cx="14" cy="26" r="8" fill="url(#hBrass)" stroke="#8A5A00"/><text id="spLbl" x="446" y="16" text-anchor="end" font-size="10" fill="#8B96AD"></text></svg></div>'
+  +'<div class="sp-strip"><svg viewBox="0 0 460 64"><line x1="30" y1="40" x2="436" y2="40" stroke="#8B96AD" stroke-width="1.4"/><path d="M436 40 l-8 -4 v8 z" fill="#8B96AD"/>'
++(function(){var t="";for(var i=0;i<=10;i++){var x=30+i*40;t+='<line x1="'+x+'" y1="36" x2="'+x+'" y2="44" stroke="#5E6C88" stroke-width="'+(i===0?0:1)+'"/>'+(i!==0?'<text x="'+x+'" y="56" text-anchor="middle" font-size="9" fill="#5E6C88">'+i+'</text>':"");}return t;})()
++'<text x="30" y="56" text-anchor="middle" font-size="10" fill="#8B96AD">O</text><text x="440" y="30" font-size="10" fill="#8B96AD">x, м</text>'
++'<circle id="spDot" cx="30" cy="40" r="5" fill="#F5B841"/><text id="spDotLbl" x="30" y="24" text-anchor="middle" font-size="9" fill="#F5B841">s=0 м</text><text id="spLbl" x="446" y="16" text-anchor="end" font-size="10" fill="#8B96AD"></text></svg></div>'
   +'<div class="dn-out" id="spOut"></div><div class="dn-id" id="spId"></div>'
   +'<div class="w-ctrl"><button class="sbtn sp-ex" data-s="900" data-t="10" data-su="m" data-tu="min">пешеход</button><button class="sbtn sp-ex" data-s="18" data-t="1" data-su="km" data-tu="h">велосипедист</button><button class="sbtn sp-ex" data-s="72" data-t="1" data-su="km" data-tu="h">авто 72 км/ч</button></div>'
   +'<div class="w-hint"><b>Переводы:</b> 1 м/с = 3,6 км/ч. Меняй единицы — значение пересчитается автоматически.</div></div>';
+}
+function dropHTML(){
+  function panel(pre,cap,res){
+    return '<svg class="stage" viewBox="0 0 220 170" role="img" aria-label="'+cap+'">'
+    +'<text x="110" y="14" text-anchor="middle" font-size="10" fill="#8B96AD">'+cap+'</text>'
+    +(function(){var g="";for(var x=20;x<=204;x+=30){g+='<line x1="'+x+'" y1="24" x2="'+x+'" y2="140" stroke="#8B96AD" stroke-width="0.6" opacity=".14"/>';}for(var y=24;y<=140;y+=30){g+='<line x1="20" y1="'+y+'" x2="204" y2="'+y+'" stroke="#8B96AD" stroke-width="0.6" opacity=".14"/>';}return g;})()
++'<line x1="20" y1="140" x2="204" y2="140" stroke="#8B96AD" stroke-width="1.2"/>'
+    +'<line x1="20" y1="140" x2="20" y2="24" stroke="#8B96AD" stroke-width="1.2"/>'
+    +'<path d="M20 24 l-4 8 h8 z" fill="#8B96AD"/>'
+    +'<polyline id="'+pre+'Trace" points="" fill="none" stroke="'+(pre==="dpA"?"#46E0A6":"#F5B841")+'" stroke-width="2" opacity=".8"/>'
+    +'<g id="'+pre+'Cart"><rect x="-20" y="16" width="40" height="10" fill="none" stroke="#7C8CFF" stroke-width="1.4"/></g>'
+    +'<circle id="'+pre+'Dot" cx="0" cy="0" r="5" fill="#F5B841"/>'
+    +'<text x="110" y="160" text-anchor="middle" font-size="10" fill="'+(pre==="dpA"?"#46E0A6":"#F5B841")+'">'+res+'</text>'
+    +'</svg>';
+  }
+  return '<div class="widget">'+wHead("ДЕМО · ТРАЕКТОРИЯ ГРУЗА В ДВИЖУЩЕМСЯ ВАГОНЕ")
+  +'<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:6px 14px 0">'
+  +panel("dpA","Относительно вагона (пассажир)","траектория — прямая")
+  +panel("dpB","Относительно земли","траектория — кривая")
+  +'</div>'
+  +'<div class="w-hint"><b>Смысл:</b> один и тот же груз. Пассажир видит вертикальное падение (прямая), наблюдатель на земле — падение вместе с движением вагона (кривая). Форма траектории зависит от тела отсчёта. Демо крутится само, параметров нет.</div></div>';
+}
+function mountDrop(root){
+  var q=function(s){return root.querySelector(s)};
+  var H=2,V=2,G=9.8,T=Math.sqrt(2*H/G);
+  var yS=function(y){return 20+y*60};
+  var t=0,hold=0,last=null,raf=null,dead=false,ptsA=[],ptsB=[];
+  var trA=q("#dpATrace"),trB=q("#dpBTrace"),dA=q("#dpADot"),dB=q("#dpBDot"),cA=q("#dpACart"),cB=q("#dpBCart");
+  function draw(tt){
+    var y=Math.min(H,0.5*G*tt*tt), x=V*tt;
+    var ax=110, ay=yS(y);
+    var bx=20+(0.5+x)*60, by=yS(y);
+    dA.setAttribute("cx",ax);dA.setAttribute("cy",ay.toFixed(1));
+    dB.setAttribute("cx",bx.toFixed(1));dB.setAttribute("cy",by.toFixed(1));
+    cA.setAttribute("transform","translate(110,0)");
+    cB.setAttribute("transform","translate("+bx.toFixed(1)+",0)");
+    ptsA.push(ax+","+ay.toFixed(1));ptsB.push(bx.toFixed(1)+","+by.toFixed(1));
+    trA.setAttribute("points",ptsA.join(" "));trB.setAttribute("points",ptsB.join(" "));
+  }
+  function reset(){t=0;hold=0;ptsA=[];ptsB=[];trA.setAttribute("points","");trB.setAttribute("points","");draw(0)}
+  if(reduced){draw(T);return {destroy:function(){}}}
+  function loop(ts){
+    if(dead)return;
+    if(last===null)last=ts;var dt=Math.min(.05,(ts-last)/1000);last=ts;
+    if(hold>0){hold-=dt;if(hold<=0)reset();}
+    else{t+=dt*0.6;if(t>=T){t=T;draw(t);hold=0.9;}else draw(t);}
+    raf=requestAnimationFrame(loop);
+  }
+  reset();raf=requestAnimationFrame(loop);
+  return {destroy:function(){dead=true;if(raf)cancelAnimationFrame(raf)}};
+}
+function relativityHTML(){
+  var ticks="";
+  for(var c=-5;c<=5;c++){var x=230+c*40;
+    ticks+='<line x1="'+x+'" y1="116" x2="'+x+'" y2="124" stroke="#5E6C88" stroke-width="'+(c===0?0:1)+'"/>'
+         +(c!==0?'<text x="'+x+'" y="138" text-anchor="middle" font-size="9" fill="#5E6C88">'+c+'</text>':"");
+  }
+  return '<div class="widget">'+wHead("ТРЕНАЖЁР · ОТНОСИТЕЛЬНОСТЬ ДВИЖЕНИЯ")
+  +'<svg class="stage" viewBox="0 0 460 170" role="img" aria-label="Оси системы отсчёта; тела как точка, брусок и шарик; координаты зависят от тела отсчёта">'
+  +'<line x1="20" y1="120" x2="436" y2="120" stroke="#8B96AD" stroke-width="1.4"/>'
+  +'<path d="M436 120 l-8 -4 v8 z" fill="#8B96AD"/>'
+  +'<line x1="230" y1="120" x2="230" y2="34" stroke="#8B96AD" stroke-width="1.4"/>'
+  +'<path d="M230 34 l-4 8 h8 z" fill="#8B96AD"/>'
+  +'<text x="440" y="112" font-size="10" fill="#8B96AD">x, м</text>'
+  +'<text x="238" y="40" font-size="10" fill="#8B96AD">y</text>'
+  +'<text x="230" y="138" text-anchor="middle" font-size="10" fill="#8B96AD">O</text>'
+  +ticks
+  +'<g id="rlGround"><line x1="-5" y1="95" x2="5" y2="105" stroke="#46E0A6" stroke-width="2"/><line x1="-5" y1="105" x2="5" y2="95" stroke="#46E0A6" stroke-width="2"/><line x1="0" y1="105" x2="0" y2="120" stroke="#46E0A6" stroke-width="1" stroke-dasharray="3 3" opacity=".6"/><text x="0" y="86" text-anchor="middle" font-size="9" fill="#46E0A6">ориентир</text></g>'
+  +'<g id="rlPlat"><rect x="-28" y="96" width="56" height="12" fill="none" stroke="#7C8CFF" stroke-width="1.6"/><line x1="0" y1="108" x2="0" y2="120" stroke="#7C8CFF" stroke-width="1" stroke-dasharray="3 3" opacity=".6"/><text x="0" y="86" text-anchor="middle" font-size="9" fill="#7C8CFF">платформа</text></g>'
+  +'<g id="rlPass"><circle cx="0" cy="80" r="6" fill="#F5B841"/><line x1="0" y1="86" x2="0" y2="120" stroke="#F5B841" stroke-width="1" stroke-dasharray="3 3" opacity=".6"/><text x="0" y="66" text-anchor="middle" font-size="9" fill="#F5B841">пассажир</text></g>'
+  +'</svg>'
+  +'<div class="readouts"><div class="ro"><small id="rlPassL">Пассажир</small><b id="rlPassV">покоится</b></div><div class="ro br"><small id="rlPlatL">Платформа</small><b id="rlPlatV">движется</b></div><div class="ro gr"><small id="rlGroundL">Ориентир</small><b id="rlGroundV">покоится</b></div></div>'
+  +'<div class="w-status" id="rlStatus">Выбери тело отсчёта и нажми «Пуск»: координаты и описание движения изменятся.</div>'
+  +'<div class="wrow"><span class="wl">Тело отсчёта (начало координат O)</span><button class="wchip" id="rlFrameG" aria-pressed="true">Ориентир (земля)</button><button class="wchip" id="rlFrameP" aria-pressed="false">Платформа</button></div>'
+  +'<div class="sliders"><div class="sl"><label>Скорость платформы</label><input type="range" id="rlV" min="0.5" max="3" step="0.1" value="1.5"><output id="rlVo">1,5 м/с</output></div></div>'
+  +'<div class="w-ctrl"><button class="sbtn go" id="rlRun">▶ Пуск</button><button class="sbtn" id="rlReset">↺ Сброс</button><button class="sbtn" id="rlWalk" aria-pressed="false">Пассажир идёт</button></div>'
+  +'<div class="w-hint"><b>Смысл:</b> начало координат O привязано к телу отсчёта. Смени тело отсчёта — и те же тела получат другие координаты и другое описание движения.</div></div>';
+}
+function mountRelativity(root){
+  var q=function(s){return root.querySelector(s)};
+  var gG=q("#rlGround"),gP=q("#rlPlat"),gA=q("#rlPass");
+  var frame="g",running=false,p=-2,walk=0,walkDir=1,walkOn=false,last=null,raf=null,dead=false;
+  function v(){return +q("#rlV").value}
+  function cam(){return frame==="g"?0:p}
+  function camV(){return frame==="g"?0:v()}
+  function sx(coord){return 230+coord*40}
+  function fmt(rel){if(Math.abs(rel)<0.01)return "покоится";return (rel<0?"← ":"")+ru2(Math.abs(rel))+" м/с"}
+  function coordTxt(c){return (c>=0?"+":"−")+ru2(Math.abs(c))}
+  function upd(){
+    var cP=p+walk-cam(), cB=p-cam(), cG=0-cam();
+    gA.setAttribute("transform","translate("+sx(cP).toFixed(1)+",0)");
+    gP.setAttribute("transform","translate("+sx(cB).toFixed(1)+",0)");
+    gG.setAttribute("transform","translate("+sx(cG).toFixed(1)+",0)");
+    var vv=v(),passV=vv+(walkOn?walkDir:0);
+    q("#rlPassL").textContent="Пассажир · x="+coordTxt(cP);
+    q("#rlPlatL").textContent="Платформа · x="+coordTxt(cB);
+    q("#rlGroundL").textContent="Ориентир · x="+coordTxt(cG);
+    q("#rlPassV").textContent=fmt(passV-camV());
+    q("#rlPlatV").textContent=fmt(vv-camV());
+    q("#rlGroundV").textContent=fmt(0-camV());
+    q("#rlVo").textContent=ru2(vv)+" м/с";
+    q("#rlFrameG").setAttribute("aria-pressed",frame==="g"?"true":"false");
+    q("#rlFrameP").setAttribute("aria-pressed",frame==="p"?"true":"false");
+    var st=q("#rlStatus");
+    if(frame==="g"){st.className="w-status";st.textContent="O на ориентире (земля): платформа и пассажир меняют координату — движутся; ориентир x=0 — покоится."; }
+    else{st.className="w-status good";st.textContent="O на платформе: платформа x=0 — покоится; ориентир «уезжает» (x уменьшается); пассажир покоится, если не идёт."; }
+    if(walkOn)st.textContent+=" Пассажир идёт: его координата меняется и относительно платформы.";
+  }
+  function loop(ts){
+    if(dead)return;
+    if(last===null)last=ts;var dt=Math.min(.05,(ts-last)/1000);last=ts;
+    if(running){
+      p+=v()*dt;if(p>5)p=-5;
+      if(walkOn){walk+=walkDir*dt;if(walk>1.5){walk=1.5;walkDir=-1}if(walk<-1.5){walk=-1.5;walkDir=1}}
+      upd();
+    }
+    raf=requestAnimationFrame(loop);
+  }
+  q("#rlRun").addEventListener("click",function(){running=!running;this.textContent=running?"⏸ Пауза":"▶ Пуск";last=null;upd()});
+  q("#rlReset").addEventListener("click",function(){running=false;p=-2;walk=0;walkDir=1;q("#rlRun").textContent="▶ Пуск";upd()});
+  q("#rlWalk").addEventListener("click",function(){walkOn=!walkOn;this.setAttribute("aria-pressed",walkOn?"true":"false");if(!walkOn){walk=0;walkDir=1}upd()});
+  q("#rlFrameG").addEventListener("click",function(){frame="g";upd()});
+  q("#rlFrameP").addEventListener("click",function(){frame="p";upd()});
+  q("#rlV").addEventListener("input",upd);
+  upd();raf=requestAnimationFrame(loop);
+  return {destroy:function(){dead=true;if(raf)cancelAnimationFrame(raf)}};
 }
 function mountSpeed(root){
   var q=function(s){return root.querySelector(s)};
   var mode=q("#spMode"),S=q("#spS"),T=q("#spT"),V=q("#spV"),SU=q("#spSU"),TU=q("#spTU"),VU=q("#spVU");
   var SF={m:1,km:1000},TF={s:1,min:60,h:3600},VF={ms:1,kmh:1/3.6};
-  var dot=q("#spDot"),dx=14,last=null,raf=null,dead=false,visV=2;
+  var dot=q("#spDot"),dotLbl=q("#spDotLbl"),dx=30,last=null,raf=null,dead=false,visV=2;
   var num=function(el){var v=parseFloat(el.value.replace(",","."));return isNaN(v)||!isFinite(v)?null:v};
   function auto(){return mode.value==="v"?V:mode.value==="s"?S:T}
   function calc(){
@@ -1772,10 +1938,10 @@ function mountSpeed(root){
   TU.addEventListener("change",function(){conv(T,TU,TF);calc()});
   VU.addEventListener("change",function(){conv(V,VU,VF);calc()});
   SU.dataset.prev=SU.value;TU.dataset.prev=TU.value;VU.dataset.prev=VU.value;
-  q("#spReset").addEventListener("click",function(){mode.value="v";S.value="600";T.value="5";SU.value="m";TU.value="min";VU.value="ms";SU.dataset.prev="m";TU.dataset.prev="min";VU.dataset.prev="ms";calc()});
+  q("#spReset").addEventListener("click",function(){mode.value="v";S.value="600";T.value="5";SU.value="m";TU.value="min";VU.value="ms";SU.dataset.prev="m";TU.dataset.prev="min";VU.dataset.prev="ms";dx=30;calc()});
   root.querySelectorAll(".sp-ex").forEach(function(b){b.addEventListener("click",function(){mode.value="v";S.value=b.dataset.s;T.value=b.dataset.t;SU.value=b.dataset.su;TU.value=b.dataset.tu;SU.dataset.prev=b.dataset.su;TU.dataset.prev=b.dataset.tu;calc()})});
   function frame(ts){if(dead)return;if(last===null)last=ts;var dt=Math.min(.05,(ts-last)/1000);last=ts;
-    var sp=Math.min(60,Math.max(0,visV))*6;dx+=sp*dt;if(dx>446)dx=14;dot.setAttribute("cx",dx.toFixed(1));raf=requestAnimationFrame(frame)}
+    var sp=Math.min(10,Math.max(0,visV))*40;dx+=sp*dt;if(dx>430)dx=30;dot.setAttribute("cx",dx.toFixed(1));dotLbl.setAttribute("x",dx.toFixed(1));dotLbl.textContent="s="+ru2((dx-30)/40)+" м";raf=requestAnimationFrame(frame)}
   calc();raf=requestAnimationFrame(frame);
   return {destroy:function(){dead=true;if(raf)cancelAnimationFrame(raf)}};
 }
@@ -2223,6 +2389,7 @@ function mountReader(id){
   root.querySelectorAll("[data-lesson]").forEach(function(b){b.addEventListener("click",function(){location.hash="#/lesson/"+b.dataset.lesson})});
   root.querySelectorAll("[data-back]").forEach(function(b){b.addEventListener("click",function(){location.hash="#/"})});
   if(L.heroWidget){var w=mountWidget(L.heroWidget,root);if(w)widgets.push(w)}
+  L.sections.forEach(function(s){s.blocks.forEach(function(b){if(b.k==="widget"){var w2=mountWidget(b.w,root);if(w2)widgets.push(w2)}})});
   root.querySelectorAll("[data-all]").forEach(function(b){b.addEventListener("click",function(){
     var tasks=Array.prototype.slice.call(root.querySelectorAll(".task"));
     var anyClosed=tasks.some(function(t){return !t.classList.contains("open")});
@@ -2297,13 +2464,13 @@ function applyTheme(t){
   else document.documentElement.removeAttribute("data-theme");
   try{localStorage.setItem("phys7-theme",t)}catch(e){}
   var b=$("#btnTheme");
-  if(b){b.title=coffee?"Включить тёмную тему":"Включить светлую «кофейную» тему";b.setAttribute("aria-pressed",coffee?"true":"false")}
+  if(b){b.title=coffee?"Включить тёмную тему":"Включить светлую тему";b.setAttribute("aria-pressed",coffee?"true":"false")}
   buildDust();
 }
 $("#btnTheme").addEventListener("click",function(){
   var next=document.documentElement.getAttribute("data-theme")==="coffee"?"dark":"coffee";
   applyTheme(next);
-  toast(next==="coffee"?"Кофейная тема включена":"Тёмная тема включена");
+  toast(next==="coffee"?"Светлая тема включена":"Тёмная тема включена");
 });
 applyTheme(document.documentElement.getAttribute("data-theme")==="coffee"?"coffee":"dark");
 /* ================= СБРОС / СТАРТ ================= */
