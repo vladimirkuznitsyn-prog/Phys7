@@ -3412,15 +3412,38 @@ function mountQuiz(root){
 function balanceHTML(){
   var chips=[100,50,20,20,10,5,2,2,1].map(function(v,i){return '<button class="wchip" data-i="'+i+'" aria-pressed="false">'+v+" г</button>"}).join("");
   return '<div class="widget" id="simPanel">'+wHead("ТРЕНАЖЁР · РЫЧАЖНЫЕ ВЕСЫ")
-  +'<svg class="stage" viewBox="0 0 460 318" role="img" aria-label="Схема рычажных весов: балка, опора, тело и гири">'
-  +'<line x1="230" y1="112" x2="230" y2="290" stroke="#5E6C88" stroke-width="2"/><path d="M230 290 L210 300 L250 300 Z" fill="none" stroke="#5E6C88" stroke-width="1.6"/><g id="scaleTicks"></g>'
-  +'<g id="beam"><line x1="78" y1="112" x2="382" y2="112" stroke="#8B96AD" stroke-width="3"/>'
-  +'<line x1="230" y1="112" x2="230" y2="63" stroke="#F5B841" stroke-width="2.4" stroke-linecap="round"/><circle cx="230" cy="61" r="3" fill="#F5B841"/>'
-  +'<g transform="translate(80,112)"><g id="hL"><line x1="0" y1="0" x2="0" y2="25" stroke="#8B96AD" stroke-width="1.4"/>'
-  +'<rect x="-21" y="25" width="42" height="34" fill="none" stroke="#7C8CFF" stroke-width="1.6"/>'
-  +'<text id="cubeTxt" x="0" y="48" text-anchor="middle" font-size="19" font-weight="700" fill="#7C8CFF" style="font-family:\'Russo One\'">?</text></g></g>'
-  +'<g transform="translate(380,112)"><g id="hR"><line x1="0" y1="0" x2="0" y2="59" stroke="#8B96AD" stroke-width="1.4"/><g id="wStack"></g></g></g></g>'
-  +'<circle cx="230" cy="112" r="5" fill="none" stroke="#8B96AD" stroke-width="1.6"/>'
+  +'<svg class="stage" viewBox="0 0 460 318" role="img" aria-label="Рычажные весы: стойка, коромысло, чаши, тело и гири">'
+  +'<defs>'
+  +'<linearGradient id="gSteel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#DCE4F0"/><stop offset=".45" stop-color="#9AA7BD"/><stop offset="1" stop-color="#5E6C88"/></linearGradient>'
+  +'<linearGradient id="gBrass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE9A8"/><stop offset=".4" stop-color="#F5B841"/><stop offset="1" stop-color="#8A5A00"/></linearGradient>'
+  +'<linearGradient id="gPan" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C7D0E0"/><stop offset=".5" stop-color="#8B96AD"/><stop offset="1" stop-color="#4A5670"/></linearGradient>'
+  +'<linearGradient id="gBody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8f9dff"/><stop offset=".5" stop-color="#5A6CF3"/><stop offset="1" stop-color="#3d4cc0"/></linearGradient>'
+  +'<linearGradient id="gWood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a5a33"/><stop offset="1" stop-color="#3c2a15"/></linearGradient>'
+  +'</defs>'
+  +'<ellipse cx="230" cy="303" rx="70" ry="7" fill="#000" opacity=".28"/>'
+  +'<path d="M186 296 L274 296 L282 306 L178 306 Z" fill="url(#gWood)" stroke="#2a1c0c" stroke-width="1"/>'
+  +'<rect x="222" y="118" width="16" height="180" rx="3" fill="url(#gSteel)" stroke="#4A5670" stroke-width="1"/>'
+  +'<line x1="226" y1="122" x2="226" y2="294" stroke="#E6ECF5" stroke-width="1.2" opacity=".5"/>'
+  +'<rect x="218" y="126" width="24" height="7" rx="2" fill="url(#gBrass)" stroke="#8A5A00" stroke-width=".8"/>'
+  +'<rect x="218" y="286" width="24" height="8" rx="2" fill="url(#gBrass)" stroke="#8A5A00" stroke-width=".8"/>'
+  +'<g id="scaleTicks"></g>'
+  +'<g id="beam">'
+  +'<path d="M78 110 L230 105 L382 110 L382 114 L230 119 L78 114 Z" fill="url(#gSteel)" stroke="#4A5670" stroke-width="1"/>'
+  +'<line x1="82" y1="111" x2="378" y2="111" stroke="#E6ECF5" stroke-width="1" opacity=".45"/>'
+  +'<rect x="228" y="63" width="4" height="50" rx="2" fill="url(#gBrass)" stroke="#8A5A00" stroke-width=".7"/>'
+  +'<circle cx="230" cy="61" r="3.4" fill="url(#gBrass)" stroke="#8A5A00" stroke-width=".7"/>'
+  +'<g transform="translate(80,112)"><g id="hL">'
+  +'<g stroke="#8B96AD" stroke-width="1.1"><line x1="0" y1="0" x2="-22" y2="54"/><line x1="0" y1="0" x2="0" y2="56"/><line x1="0" y1="0" x2="22" y2="54"/></g>'
+  +'<path d="M-26 54 Q0 68 26 54 L26 58 Q0 72 -26 58 Z" fill="url(#gPan)" stroke="#4A5670" stroke-width="1"/>'
+  +'<rect x="-17" y="22" width="34" height="34" rx="3" fill="url(#gBody)" stroke="#AAB6FF" stroke-width="1.2"/>'
+  +'<line x1="-13" y1="27" x2="13" y2="27" stroke="#c3cbff" stroke-width="1.2" opacity=".7"/>'
+  +'<text id="cubeTxt" x="0" y="45" text-anchor="middle" font-size="19" font-weight="700" fill="#fff" style="font-family:\'Russo One\'">?</text></g></g>'
+  +'<g transform="translate(380,112)"><g id="hR">'
+  +'<g stroke="#8B96AD" stroke-width="1.1"><line x1="0" y1="0" x2="-22" y2="55"/><line x1="0" y1="0" x2="0" y2="57"/><line x1="0" y1="0" x2="22" y2="55"/></g>'
+  +'<path d="M-26 57 Q0 71 26 57 L26 61 Q0 75 -26 61 Z" fill="url(#gPan)" stroke="#4A5670" stroke-width="1"/>'
+  +'<g id="wStack"></g></g></g></g>'
+  +'<circle cx="230" cy="112" r="6.5" fill="url(#gSteel)" stroke="#4A5670" stroke-width="1.2"/>'
+  +'<circle cx="230" cy="112" r="2.4" fill="url(#gBrass)"/>'
   +'<g id="anno"><text class="anno-t" x="118" y="88">балка</text><line x1="152" y1="92" x2="168" y2="105" stroke="#5E6C88"/>'
   +'<text class="anno-t" x="252" y="52">стрелка</text><line x1="250" y1="55" x2="236" y2="66" stroke="#5E6C88"/>'
   +'<text class="anno-t" x="14" y="150">тело</text><line x1="36" y1="154" x2="58" y2="168" stroke="#5E6C88"/>'
@@ -3454,12 +3477,12 @@ function mountBalance(root){
     var y=59;
     rows.forEach(function(r){var tot=0,hmax=0;r.forEach(function(o,i){tot+=o.w+(i?4:0);hmax=Math.max(hmax,o.h)});var x=-tot/2;
       r.forEach(function(o){var g=document.createElementNS(NS,"g");g.setAttribute("transform","translate("+(x+o.w/2).toFixed(1)+","+y.toFixed(1)+")");
-        var knob=document.createElementNS(NS,"rect");knob.setAttribute("x",-3);knob.setAttribute("y",(-o.h-5).toFixed(1));knob.setAttribute("width",6);knob.setAttribute("height",5);knob.setAttribute("rx",1.5);knob.setAttribute("fill","none");knob.setAttribute("stroke","#F5B841");knob.setAttribute("stroke-width",".8");
+        var knob=document.createElementNS(NS,"rect");knob.setAttribute("x",-3);knob.setAttribute("y",(-o.h-5).toFixed(1));knob.setAttribute("width",6);knob.setAttribute("height",5);knob.setAttribute("rx",1.5);knob.setAttribute("fill","url(#gBrass)");knob.setAttribute("stroke","#8A5A00");knob.setAttribute("stroke-width",".8");
         var p=document.createElementNS(NS,"path"),w=o.w,h=o.h;
         p.setAttribute("d","M "+(-w/2+3)+" "+(-h)+" L "+(w/2-3)+" "+(-h)+" L "+(w/2)+" 0 L "+(-w/2)+" 0 Z");
-        p.setAttribute("fill","none");p.setAttribute("stroke","#F5B841");p.setAttribute("stroke-width",".8");
+        p.setAttribute("fill","url(#gBrass)");p.setAttribute("stroke","#8A5A00");p.setAttribute("stroke-width",".8");
         g.appendChild(knob);g.appendChild(p);
-        if(w>=16){var t=document.createElementNS(NS,"text");t.setAttribute("x",0);t.setAttribute("y",(-h/2+3).toFixed(1));t.setAttribute("text-anchor","middle");t.setAttribute("font-size","8");t.setAttribute("font-weight","700");t.setAttribute("fill","#F5B841");t.textContent=o.v;g.appendChild(t)}
+        if(w>=16){var t=document.createElementNS(NS,"text");t.setAttribute("x",0);t.setAttribute("y",(-h/2+3).toFixed(1));t.setAttribute("text-anchor","middle");t.setAttribute("font-size","8");t.setAttribute("font-weight","700");t.setAttribute("fill","#4A3305");t.textContent=o.v;g.appendChild(t)}
         stack.appendChild(g);x+=o.w+4});
       y-=hmax+7});
   }
