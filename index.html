@@ -1191,6 +1191,75 @@ LESSONS.time={
   ]
 };
 
+LESSONS.avgcoord={
+  grad:"средняя скорость · координата",heroWidget:"coord",
+  goals:["<b>Знать:</b> определение и формулу средней скорости; понятия координаты, начала отсчёта, оси координат; связь пути и изменения координаты.","<b>Уметь:</b> считать среднюю скорость как весь путь / всё время; задавать положение тела координатой со знаком; различать путь и изменение координаты.","<b>Понимать:</b> средняя скорость — не среднее арифметическое; путь и изменение координаты совпадают только при движении в одну сторону по прямой."],
+  sections:[
+    {id:"s0",acc:"acc-cyan",kicker:"Актуализация",title:"Опора: равномерное и неравномерное",blocks:[
+      {k:"facts",items:["При равномерном движении скорость постоянна: v = s/t на любом участке.","При неравномерном движении скорость меняется: за равные времена — разные пути.","Чтобы описать неравномерное движение одним числом, вводят <b>среднюю скорость</b>.","Чтобы описать <b>положение</b> тела на прямой, вводят <b>координату</b>."]},
+      {k:"p",text:"Вопрос классу: автобус то едет, то стоит на остановках. Как одной величиной сказать, насколько быстро он в среднем двигался? И как точно сказать, где он сейчас?"}
+    ]},
+    {id:"s1",acc:"acc-ind",kicker:"Первая тема пары",title:"Средняя скорость",blocks:[
+      {k:"nb",term:"Средняя скорость",text:" — физическая величина, равная <b>отношению всего пути ко всему времени</b> движения: v(ср) = s(весь) / t(всё). Обозначение v(ср), единица — м/с."},
+      {k:"f",items:[{t:"v(ср) = s(весь) / t(всё)"}]},
+      {k:"widget",w:"avgdemo"},
+      {k:"co",tone:"red",title:"Главная ловушка",text:"Средняя скорость — <b>НЕ среднее арифметическое</b> скоростей на участках! (v₁+v₂)/2 верно только при <b>равных временах</b> участков. При равных путях или разных временах — считай весь путь / всё время."},
+      {k:"facts",items:["Туда 60 км/ч, обратно 40 км/ч (равные пути): v(ср) = 48 км/ч, а не 50.","Первую половину <b>времени</b> 2 м/с, вторую половину <b>времени</b> 3 м/с: v(ср) = 2,5 м/с (здесь среднее арифметическое совпадает).","Первую половину <b>пути</b> 2 м/с, вторую половину <b>пути</b> 3 м/с: v(ср) = 2,4 м/с (не 2,5!).","Чем больше времени тело проводит на медленном участке, тем сильнее средняя «тянется» к меньшей скорости."]},
+      {k:"co",tone:"cyan",title:"Алгоритм средней скорости",text:"1) Найди весь путь s = s₁ + s₂ + … 2) Найди всё время t = t₁ + t₂ + … 3) Раздели: v(ср) = s/t. Никогда не усредняй скорости напрямую, пока не проверил, равны ли времена."}
+    ]},
+    {id:"s2",acc:"acc-cyan",kicker:"Вторая тема пары",title:"Координата. Описание положения тела",blocks:[
+      {k:"nb",term:"Координата",text:" — <b>число со знаком</b>, задающее положение тела на оси относительно <b>начала отсчёта O</b>. Обозначение x, единица в СИ — <b>метр (м)</b>."},
+      {k:"nb",term:"Ось координат",text:" — прямая с выбранными <b>началом отсчёта O</b>, <b>положительным направлением</b> и <b>единичным отрезком</b> (масштабом)."},
+      {k:"nb",term:"Начало отсчёта",text:" — точка O, от которой отсчитывают координату; тело в O имеет координату x = 0."},
+      {k:"widget",w:"coord"},
+      {k:"table",head:["Координата x","Где тело","Расстояние до O"],rows:[
+        ['<span class="obj">x = +3 м</span>','справа от O','3 м'],
+        ['<span class="obj">x = −2 м</span>','слева от O','2 м'],
+        ['<span class="obj">x = 0</span>','в начале O','0 м'],
+        ['<span class="obj">x = +0,5 м</span>','справа от O','0,5 м']],num:[0]},
+      {k:"co",tone:"brass",title:"Знак и модуль",text:"<b>Знак</b> координаты говорит, с какой стороны от O тело (плюс — по положительному направлению, минус — против). <b>Модуль</b> |x| — расстояние до O, всегда ≥ 0. Координата может быть отрицательной, расстояние — нет."}
+    ]},
+    {id:"s3",acc:"acc-vio",kicker:"Связь величин",title:"Путь и изменение координаты",blocks:[
+      {k:"nb",term:"Изменение координаты",text:" — разность конечной и начальной координат: <b>x − x₀</b>. Показывает, насколько и в какую сторону сместилось тело."},
+      {k:"widget",w:"coordpath"},
+      {k:"co",tone:"cyan",title:"Когда путь равен |x − x₀|",text:"Только при движении <b>в одну сторону по прямой</b>: тогда путь s = |x − x₀|. Если тело шло «туда-обратно», путь <b>больше</b> модуля изменения координаты."},
+      {k:"co",tone:"red",title:"Ловушка «путь = смещение»",text:"Тело прошло +3 м, затем −4 м: путь = 7 м, а изменение координаты = −1 м. Не путай длину траектории (путь) с разностью координат."},
+      {k:"facts",items:["Путь всегда ≥ 0 и только накапливается.","Изменение координаты может быть положительным, отрицательным или нулем (вернулся в старт).","Вернулся в начальную точку: изменение координаты = 0, но путь ≠ 0."]}
+    ]},
+    {id:"s4",acc:"acc-brass",kicker:"Как читать и задавать",title:"Масштаб и описание положения",blocks:[
+      {k:"facts",items:["Единичный отрезок (масштаб) выбирает тот, кто строит ось: 1 клетка = 1 м или 1 км — важно указать.","Чтобы описать положение, назови: ось, начало O, направление и координату x со знаком и единицей.","Пример описания: «тело на оси x, справа от O на 3 м, x = +3 м».","Смена начала отсчёта меняет координаты, но не меняет реального положения тела и пути."]},
+      {k:"co",tone:"brass",title:"Полное описание",text:"Ответ «тело в точке 3» неполон. Полно: «координата x = +3 м на оси с началом O и направлением вправо». Всегда указывай единицу и знак."}
+    ]},
+    {id:"s5",acc:"acc-green",kicker:"Закрепление",title:"Задачи и блиц",blocks:[
+      {k:"tasks",items:[
+        {n:"№1",diff:"база",dc:"d-base",q:"Участок 1: <b>60 м</b> за <b>10 с</b>; участок 2: <b>40 м</b> за <b>10 с</b>. Найди среднюю скорость.",sol:["s = 100 м; t = 20 с."],lines:["v(ср) = 100/20 = <b>5 м/с</b>"],ans:"5 м/с"},
+        {n:"№2",diff:"повышенная",dc:"d-hard",q:"Первую половину <b>времени</b> тело шло <b>2 м/с</b>, вторую половину <b>времени</b> — <b>3 м/с</b>. Средняя?",sol:["Времена равны → среднее арифметическое допустимо."],lines:["v(ср) = (2+3)/2 = <b>2,5 м/с</b>"],ans:"2,5 м/с"},
+        {n:"№3",diff:"ловушка",dc:"d-trap",q:"Туда <b>60 км/ч</b>, обратно <b>40 км/ч</b> (равные пути). Средняя?",sol:["Пусть путь в сторону s: t₁ = s/60, t₂ = s/40."],lines:["v(ср) = 2s / (s/60 + s/40) = <b>48 км/ч</b>, не 50"],ans:"48 км/ч"},
+        {n:"№4",diff:"база",dc:"d-base",q:"Координата тела <b>x = +3 м</b>. Где оно относительно O и каково расстояние до O?",sol:["Плюс → справа; расстояние = |x|."],lines:["Справа от O на <b>3 м</b>; |x| = 3 м"],ans:"справа, 3 м"},
+        {n:"№5",diff:"база",dc:"d-base",q:"Координата <b>x = −2 м</b>. Где тело и каково расстояние до O?",sol:["Минус → слева; расстояние = |x| = 2 м."],lines:["Слева от O на <b>2 м</b>"],ans:"слева, 2 м"},
+        {n:"№6",diff:"база",dc:"d-base",q:"Тело было в <b>x₀ = 1 м</b>, стало в <b>x = 5 м</b> (шло в одну сторону). Изменение координаты и путь?",sol:["x − x₀ = 5 − 1 = 4 м; в одну сторону → путь = |4|."],lines:["Изменение = <b>+4 м</b>; путь = <b>4 м</b>"],ans:"4 м и 4 м"},
+        {n:"№7",diff:"ловушка",dc:"d-trap",q:"Тело прошло <b>+3 м</b>, затем <b>−4 м</b>. Путь и изменение координаты?",sol:["Путь = 3 + 4; изменение = конечная − начальная = −1 − 0."],lines:["Путь = <b>7 м</b>; изменение = <b>−1 м</b>"],ans:"7 м и −1 м"},
+        {n:"№8",diff:"повышенная",dc:"d-hard",q:"Тело из <b>x₀ = −2 м</b> пришло в <b>x = +3 м</b> в одну сторону. Путь и изменение?",sol:["Изменение = 3 − (−2) = 5 м; в одну сторону → путь 5 м."],lines:["Путь = <b>5 м</b>; изменение = <b>+5 м</b>"],ans:"5 м и +5 м"},
+        {n:"№9",diff:"качественная",dc:"d-qual",q:"Почему средняя скорость обычно не равна среднему арифметическому скоростей?",sol:["Потому что участки занимают <b>разное время</b>: медленный участок длится дольше и «весит» больше. Средняя = весь путь / всё время."]}]},
+      {k:"blitz",items:[
+        {q:"Формула средней скорости?",a:"весь путь / всё время."},
+        {q:"Средняя — это среднее арифметическое скоростей?",a:"Нет (только при равных временах участков)."},
+        {q:"Что такое координата?",a:"Число со знаком, задающее положение тела на оси относительно O."},
+        {q:"Что такое начало отсчёта?",a:"Точка O, от которой отсчитывают координату (x = 0)."},
+        {q:"Что говорит знак координаты?",a:"Сторону от O: плюс — по направлению оси, минус — против."},
+        {q:"Что такое модуль координаты?",a:"Расстояние до O, всегда ≥ 0."},
+        {q:"Когда путь равен |x − x₀|?",a:"При движении в одну сторону по прямой."},
+        {q:"Путь всегда равен изменению координаты?",a:"Нет: при «туда-обратно» путь больше."},
+        {q:"Единица координаты в СИ?",a:"метр (м)."}]}
+    ]},
+    {id:"s6",acc:"acc-brass",kicker:"Итоги · ДЗ",title:"Главные выводы урока",blocks:[
+      {k:"fin",check:["Средняя скорость = весь путь / всё время; не среднее арифметическое (кроме равных времён).","Координата x — число со знаком относительно начала O; единица — метр.","Знак — сторона от O; модуль |x| — расстояние до O.","Изменение координаты = x − x₀; путь = |x − x₀| только в одну сторону по прямой.","При «туда-обратно» путь больше модуля изменения координаты.","Полное описание положения: ось, O, направление, x со знаком и единицей."],
+       kw:["средняя скорость","весь путь","всё время","координата","начало отсчёта","ось","модуль","изменение координаты"],
+       hw:[{text:"Прочитать параграфы <b>«Средняя скорость»</b> и <b>«Координата тела. Описание положения тела»</b>; выучить определения."},{text:"Задача: туда 60 км/ч, обратно 40 км/ч. Найди среднюю. <i>(ответ: 48 км/ч)</i>"},{text:"Тело из x₀ = −1 м пришло в x = +4 м в одну сторону. Найди путь и изменение координаты. <i>(ответ: 5 м и +5 м)</i>"},{opt:true,text:"Описать координатами три предмета в комнате, выбрав ось и начало O."}]}
+    ]}
+  ]
+};
+
 LESSONS.inertia={
   grad:"взаимодействие тел",heroWidget:"inertia",
   goals:["<b>Знать:</b> определения инерции и инертности; что взаимодействие меняет скорости обоих тел.","<b>Уметь:</b> объяснять явления инерции, сравнивать массы по скоростям.","<b>Понимать:</b> инерция — явление, а не сила."],
@@ -1459,7 +1528,7 @@ function seedRecords(){return [
   {id:"speed",title:"Траектория и путь. Прямолинейное движение → Равномерное движение. Скорость",chapter:"motion",type:"new",status:"ready",date:"2026-10-17",minutes:45,fav:true,terms:["траектория", "путь", "скорость"],goals:["Траектория и путь; прямолинейное движение", "Скорость равномерного движения v = s/t"],formulas:["v = s/t"]},
   {id:"units",title:"Единицы скорости. Перевод единиц скорости → Расчёт пути при равномерном движении",chapter:"motion",type:"new",status:"ready",date:"2026-10-24",minutes:45,fav:false,terms:["м/с", "км/ч", "3,6", "расчёт пути"],goals:["Переводы м/с ↔ км/ч (1 м/с = 3,6 км/ч)", "Расчёт пути s = v·t в СИ"],formulas:["s = v·t","1 м/с = 3,6 км/ч"]},
   {id:"time",title:"Расчёт времени движения",chapter:"motion",type:"new",status:"ready",date:"2026-11-07",minutes:45,fav:false,terms:["время", "t = s/v", "с", "мин", "ч"],goals:["Расчёт времени t = s/v в одних единицах", "Переводы с ↔ мин ↔ ч"],formulas:["t = s/v"]},
-  {id:"avgcoord",title:"Средняя скорость → Координата тела. Описание положения тела",chapter:"motion",type:"new",status:"planned",date:"2026-11-14",minutes:45,fav:false,terms:["средняя скорость", "координата"],goals:["Средняя скорость = весь путь / всё время", "Координата и ось отсчёта"],formulas:["v ср = s общ / t общ"]},
+  {id:"avgcoord",title:"Средняя скорость → Координата тела. Описание положения тела",chapter:"motion",type:"new",status:"ready",date:"2026-11-14",minutes:45,fav:false,terms:["средняя скорость", "координата", "начало отсчёта", "путь"],goals:["Средняя скорость = весь путь / всё время", "Координата, ось O, путь и изменение координаты"],formulas:["v(ср) = s(весь) / t(всё)","x − x₀"]},
   {id:"graphs",title:"Графики движения и скорости. Контроль основных навыков → Инерция. Изменение скорости тела и действие других тел",chapter:"motion",type:"practice",status:"planned",date:"2026-11-21",minutes:45,fav:false,terms:["графики", "инерция"],goals:["Чтение графиков s(t) и v(t)", "Явление инерции"],formulas:[]},
   {id:"inertia",title:"Взаимодействие тел. Примеры взаимодействий → Инертность. Масса как мера инертности тела",chapter:"motion",type:"new",status:"ready",date:"2026-11-28",minutes:45,fav:false,terms:["взаимодействие", "инертность", "масса"],goals:["Примеры взаимодействий тел", "Масса — мера инертности"],formulas:["m₁/m₂ = v₂/v₁"]},
   {id:"mass",title:"Измерение массы. Весы и эталоны массы → Решение задач на взаимодействие тел и массу",chapter:"motion",type:"new",status:"ready",date:"2026-12-05",minutes:45,fav:true,terms:["масса", "эталон", "весы", "задачи"],goals:["Правила взвешивания и эталоны", "Алгоритм задач на взаимодействие и массу"],formulas:["m = m(гирь) ± Δm", "m₁/m₂ = v₂/v₁"]},
@@ -1835,6 +1904,9 @@ function widgetHTML(t){
   if(t==="trains")return trainsHTML();
   if(t==="conv")return convHTML();
   if(t==="timeconv")return timeconvHTML();
+  if(t==="coord")return coordHTML();
+  if(t==="avgdemo")return avgdemoHTML();
+  if(t==="coordpath")return coordpathHTML();
   if(t==="timecalc")return timecalcHTML();
   if(t==="timerace")return timeraceHTML();
   if(t==="pathcalc")return pathcalcHTML();
@@ -1855,6 +1927,9 @@ function mountWidget(t,root){
   if(t==="trains")return mountTrains(root);
   if(t==="conv")return mountConv(root);
   if(t==="timeconv")return mountTimeConv(root);
+  if(t==="coord")return mountCoord(root);
+  if(t==="avgdemo")return mountAvg(root);
+  if(t==="coordpath")return mountCoordPath(root);
   if(t==="timecalc")return mountTimeCalc(root);
   if(t==="timerace")return mountRace(root);
   if(t==="pathcalc")return mountPath(root);
@@ -1950,6 +2025,94 @@ function speedHTML(){
   +'<div class="dn-out" id="spOut"></div><div class="dn-id" id="spId"></div>'
   +'<div class="w-ctrl"><button class="sbtn sp-ex" data-s="900" data-t="10" data-su="m" data-tu="min">пешеход</button><button class="sbtn sp-ex" data-s="18" data-t="1" data-su="km" data-tu="h">велосипедист</button><button class="sbtn sp-ex" data-s="72" data-t="1" data-su="km" data-tu="h">авто 72 км/ч</button></div>'
   +'<div class="w-hint"><b>Переводы:</b> 1 м/с = 3,6 км/ч. Меняй единицы — значение пересчитается автоматически.</div></div>';
+}
+function coordHTML(){
+  var ticks="";for(var c=-5;c<=5;c++){var x=230+c*40;ticks+='<line x1="'+x+'" y1="56" x2="'+x+'" y2="64" stroke="#5E6C88" stroke-width="1"/><text x="'+x+'" y="78" font-size="8.5" fill="#8B96AD" text-anchor="middle">'+c+'</text>';}
+  return '<div class="widget">'+wHead("ТРЕНАЖЁР · КООРДИНАТА ТЕЛА")
+  +'<svg class="stage" viewBox="0 0 460 92" role="img" aria-label="Числовая ось с началом отсчёта O; точка задаёт координату тела">'
+  +'<line x1="20" y1="60" x2="436" y2="60" stroke="#5E6C88" stroke-width="1.4"/><path d="M436 60 l-8 -4 v8 z" fill="#5E6C88"/>'+ticks
+  +'<text x="230" y="78" font-size="9" fill="#46E0A6" text-anchor="middle">O</text><text x="440" y="50" font-size="9" fill="#8B96AD">x, м</text>'
+  +'<line id="coDrop" x1="230" y1="40" x2="230" y2="60" stroke="#8B96AD" stroke-width="1" stroke-dasharray="3 3"/>'
+  +'<circle id="coDot" cx="230" cy="40" r="6" fill="#F5B841"/><text id="coLbl" x="230" y="26" font-size="9.5" fill="#F5B841" text-anchor="middle">x = 0 м</text></svg>'
+  +'<div class="sliders"><div class="sl"><label>Положение тела на оси</label><input type="range" id="coX" min="-5" max="5" step="0.5" value="3"><output id="coXo">3 м</output></div></div>'
+  +'<div class="readouts"><div class="ro br"><small>Координата x</small><b id="coXout">3 м</b></div><div class="ro"><small>Где относительно O</small><b id="coPos">справа</b></div><div class="ro gr"><small>Расстояние до O, |x|</small><b id="coAbs">3 м</b></div></div>'
+  +'<div class="w-status" id="coStatus">Координата — число со знаком: плюс справа от O, минус слева. Модуль координаты — расстояние до начала отсчёта.</div>'
+  +'<div class="w-hint"><b>Смысл:</b> двигай ползунок — тело меняет положение на оси; координата, знак и расстояние до O пересчитываются сразу.</div></div>';
+}
+function mountCoord(root){
+  var q=function(s){return root.querySelector(s)};
+  function fmt(x){return (Math.round(x*10)/10).toString().replace(".",",")}
+  function upd(){
+    var x=parseFloat(q("#coX").value)||0;var px=230+x*40;
+    q("#coDot").setAttribute("cx",px);q("#coDrop").setAttribute("x1",px);q("#coDrop").setAttribute("x2",px);
+    q("#coLbl").setAttribute("x",px);q("#coLbl").textContent="x = "+fmt(x)+" м";
+    q("#coXo").textContent=fmt(x)+" м";
+    q("#coXout").textContent=fmt(x)+" м";
+    q("#coPos").textContent=x>0?"справа":x<0?"слева":"в начале O";
+    q("#coAbs").textContent=fmt(Math.abs(x))+" м";
+    q("#coStatus").textContent=x===0?"Тело в начале отсчёта: координата x = 0.":(x>0?"Тело справа от O на "+fmt(x)+" м: координата положительная.":"Тело слева от O на "+fmt(-x)+" м: координата отрицательная.");
+  }
+  q("#coX").addEventListener("input",upd);upd();
+  return {destroy:function(){}};
+}
+function avgdemoHTML(){
+  var ticks="";for(var i=0;i<=4;i++){var x=30+i*100;ticks+='<line x1="'+x+'" y1="56" x2="'+x+'" y2="64" stroke="#5E6C88" stroke-width="1"/><text x="'+x+'" y="78" font-size="8.5" fill="#8B96AD" text-anchor="middle">'+(i*60)+'</text>';}
+  return '<div class="widget">'+wHead("ДЕМО · СРЕДНЯЯ СКОРОСТЬ")
+  +'<svg class="stage" viewBox="0 0 460 92" role="img" aria-label="Тело проходит два участка по 120 м с разными скоростями; средняя скорость — весь путь на всё время">'
+  +'<line x1="30" y1="60" x2="436" y2="60" stroke="#5E6C88" stroke-width="1.4"/><path d="M436 60 l-8 -4 v8 z" fill="#5E6C88"/>'+ticks
+  +'<line x1="230" y1="40" x2="230" y2="60" stroke="#8B96AD" stroke-width="1" stroke-dasharray="3 3"/><text x="230" y="34" font-size="8.5" fill="#8B96AD" text-anchor="middle">граница участков</text>'
+  +'<text x="440" y="50" font-size="9" fill="#8B96AD">s, м</text>'
+  +'<circle id="avDot" cx="30" cy="60" r="5" fill="#F5B841"/></svg>'
+  +'<div class="readouts"><div class="ro"><small>Прошло t / путь s</small><b id="avTS">0 с / 0 м</b></div><div class="ro gr"><small>v(ср) = 240/80</small><b>3 м/с</b></div><div class="ro br"><small>(6+2)/2 — неверно</small><b>4 м/с</b></div></div>'
+  +'<div class="w-status">Участок 1: 120 м за 20 с (6 м/с). Участок 2: 120 м за 60 с (2 м/с). Весь путь 240 м, всё время 80 с → v(ср) = 3 м/с, а не 4. На медленном участке времени больше — он «весит» больше. Демо крутится само.</div>'
+  +'<div class="w-hint"><b>Смысл:</b> средняя скорость = весь путь / всё время. Среднее арифметическое скоростей даёт неверный ответ, если времена участков разные.</div></div>';
+}
+function mountAvg(root){
+  var q=function(s){return root.querySelector(s)};
+  var t=0,last=null,raf=null,dead=false,hold=0;
+  function draw(){
+    var s=t<=20?6*t:120+2*(t-20);
+    q("#avDot").setAttribute("cx",(30+(s/240)*400).toFixed(1));
+    q("#avTS").textContent=Math.round(t)+" с / "+Math.round(s)+" м";
+  }
+  if(reduced){t=80;draw();return {destroy:function(){}}}
+  function loop(ts){if(dead)return;if(last===null)last=ts;var dt=Math.min(.05,(ts-last)/1000);last=ts;
+    if(hold>0){hold-=dt;if(hold<=0){t=0;draw();}}
+    else{t+=dt*8;if(t>=80){t=80;draw();hold=1.2;}else draw();}
+    raf=requestAnimationFrame(loop);}
+  draw();raf=requestAnimationFrame(loop);
+  return {destroy:function(){dead=true;if(raf)cancelAnimationFrame(raf)}};
+}
+function coordpathHTML(){
+  var ticks="";for(var c=-5;c<=5;c++){var x=230+c*40;ticks+='<line x1="'+x+'" y1="66" x2="'+x+'" y2="74" stroke="#5E6C88" stroke-width="1"/><text x="'+x+'" y="88" font-size="8.5" fill="#8B96AD" text-anchor="middle">'+c+'</text>';}
+  return '<div class="widget">'+wHead("ДЕМО · ПУТЬ И ИЗМЕНЕНИЕ КООРДИНАТЫ")
+  +'<svg class="stage" viewBox="0 0 460 100" role="img" aria-label="Тело идёт +3 м затем −4 м; путь 7 м, изменение координаты −1 м">'
+  +'<line x1="20" y1="70" x2="436" y2="70" stroke="#5E6C88" stroke-width="1.4"/><path d="M436 70 l-8 -4 v8 z" fill="#5E6C88"/>'+ticks
+  +'<text x="230" y="88" font-size="9" fill="#46E0A6" text-anchor="middle">O</text><text x="440" y="60" font-size="9" fill="#8B96AD">x, м</text>'
+  +'<polyline id="cpTrace" points="" fill="none" stroke="#F5B841" stroke-width="1.6" opacity=".8"/>'
+  +'<circle id="cpDot" cx="230" cy="70" r="5" fill="#F5B841"/></svg>'
+  +'<div class="readouts"><div class="ro"><small>Координата x</small><b id="cpX">0 м</b></div><div class="ro br"><small>Путь s</small><b>7 м</b></div><div class="ro gr"><small>Изменение x − x₀</small><b>−1 м</b></div></div>'
+  +'<div class="w-status">Тело идёт от O на +3 м, затем назад на 4 м и оказывается в x = −1 м. Путь = 3 + 4 = 7 м, а изменение координаты = −1 м. Это разные величины! Демо крутится само.</div>'
+  +'<div class="w-hint"><b>Смысл:</b> путь — длина всей траектории (всегда ≥ 0); изменение координаты — разность конечной и начальной. При движении «туда-обратно» они не равны.</div></div>';
+}
+function mountCoordPath(root){
+  var q=function(s){return root.querySelector(s)};
+  var t=0,last=null,raf=null,dead=false,hold=0,pts=[];
+  function fmt(x){return (Math.round(x*10)/10).toString().replace(".",",")}
+  function draw(){
+    var x=t<=3?t:3-(t-3);
+    var px=230+x*40;
+    q("#cpDot").setAttribute("cx",px.toFixed(1));
+    pts.push(px.toFixed(1)+",46");q("#cpTrace").setAttribute("points",pts.join(" "));
+    q("#cpX").textContent=fmt(x)+" м";
+  }
+  if(reduced){t=7;draw();return {destroy:function(){}}}
+  function loop(ts){if(dead)return;if(last===null)last=ts;var dt=Math.min(.05,(ts-last)/1000);last=ts;
+    if(hold>0){hold-=dt;if(hold<=0){t=0;pts=[];q("#cpTrace").setAttribute("points","");draw();}}
+    else{t+=dt*1;if(t>=7){t=7;draw();hold=1.2;}else draw();}
+    raf=requestAnimationFrame(loop);}
+  draw();raf=requestAnimationFrame(loop);
+  return {destroy:function(){dead=true;if(raf)cancelAnimationFrame(raf)}};
 }
 function timeconvHTML(){
   return '<div class="widget">'+wHead("ТРЕНАЖЁР · ЕДИНИЦЫ ВРЕМЕНИ")
