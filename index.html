@@ -2255,27 +2255,40 @@ function speedHTML(){
 /* ---- симуляция: две тележки и пружина (регулируемые массы) ---- */
 /* ---- симуляция: две тележки и пружина (регулируемые массы) ---- */
 /* ---- визуализация задачи 10.7: выстрел и отдача ---- */
+/* ---- визуализация задачи 10.7: выстрел и отдача ---- */
 function cannonHTML(){
   return '<div class="widget">'+wHead("ВИЗУАЛИЗАЦИЯ · ЗАДАЧА 10.7: ВЫСТРЕЛ И ОТДАЧА")
   +'<svg class="stage" viewBox="0 0 460 230" role="img" aria-label="Орудие стреляет: снаряд летит вправо, орудие откатывается влево">'
   +'<defs>'
-  +'<linearGradient id="cnSteel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#DCE4F0"/><stop offset=".5" stop-color="#8B96AD"/><stop offset="1" stop-color="#4A5670"/></linearGradient>'
-  +'<linearGradient id="cnWood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a6a3d"/><stop offset="1" stop-color="#3c2a15"/></linearGradient>'
+  +'<linearGradient id="cnSteel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E6ECF5"/><stop offset=".45" stop-color="#9AA7BD"/><stop offset="1" stop-color="#3E4A63"/></linearGradient>'
+  +'<linearGradient id="cnWood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9a7443"/><stop offset=".5" stop-color="#6b4c26"/><stop offset="1" stop-color="#33220f"/></linearGradient>'
   +'<linearGradient id="cnBrass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE9A8"/><stop offset=".5" stop-color="#F5B841"/><stop offset="1" stop-color="#8A5A00"/></linearGradient>'
+  +'<radialGradient id="cnSmoke" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#E6ECF5" stop-opacity=".8"/><stop offset="1" stop-color="#E6ECF5" stop-opacity="0"/></radialGradient>'
   +'</defs>'
   +'<line x1="14" y1="190" x2="446" y2="190" stroke="#5E6C88" stroke-width="1.6"/>'
   +'<g stroke="#39466B" stroke-width="1">'+[40,80,120,160,200,240,280,320,360,400,440].map(function(x){return '<line x1="'+x+'" y1="190" x2="'+(x-7)+'" y2="200"/>'}).join("")+'</g>'
-  +'<line id="cnTrail" x1="280" y1="160" x2="280" y2="160" stroke="#F5B841" stroke-width="1.6" stroke-dasharray="4 4" opacity=".55"/>'
-  +'<g id="cnShell"><path d="M0 -5 L12 -5 Q21 0 12 5 L0 5 Z" fill="url(#cnBrass)" stroke="#8A5A00" stroke-width=".8"/><line x1="-8" y1="0" x2="-2" y2="0" stroke="#F5B841" stroke-width="2" opacity=".7"/></g>'
+  +'<line id="cnTrail" x1="278" y1="166" x2="278" y2="166" stroke="#F5B841" stroke-width="1.6" stroke-dasharray="4 4" opacity=".5"/>'
+  +'<g id="cnSmoke" opacity="0"><circle cx="0" cy="0" r="12" fill="url(#cnSmoke)"/><circle cx="9" cy="-4" r="8" fill="url(#cnSmoke)"/><circle cx="14" cy="3" r="6" fill="url(#cnSmoke)"/></g>'
+  +'<g id="cnShell"><path d="M0 -4.5 L11 -4.5 Q20 0 11 4.5 L0 4.5 Z" fill="url(#cnBrass)" stroke="#8A5A00" stroke-width=".8"/><line x1="-9" y1="0" x2="-2" y2="0" stroke="#F5B841" stroke-width="2" opacity=".65"/><line x1="2" y1="-2.5" x2="9" y2="-2.5" stroke="#FFE9A8" stroke-width="1" opacity=".8"/></g>'
   +'<g id="cnGun">'
-  +'<path d="M-32 -14 L16 -14 L26 -4 L-36 -4 Z" fill="url(#cnWood)" stroke="#2a1c0c" stroke-width="1"/>'
-  +'<rect x="-8" y="-30" width="52" height="12" rx="6" fill="url(#cnSteel)" stroke="#4A5670" stroke-width="1"/>'
-  +'<rect x="40" y="-32" width="6" height="16" rx="2" fill="url(#cnSteel)" stroke="#4A5670" stroke-width=".8"/>'
-  +'<circle cx="-8" cy="-24" r="7" fill="url(#cnSteel)" stroke="#4A5670" stroke-width="1"/>'
-  +'<line x1="-4" y1="-27" x2="38" y2="-27" stroke="#E6ECF5" stroke-width="1" opacity=".5"/>'
-  +'<circle cx="-18" cy="-9" r="9" fill="#241a05" stroke="#F5B841" stroke-width="1.4"/><circle cx="10" cy="-9" r="9" fill="#241a05" stroke="#F5B841" stroke-width="1.4"/>'
-  +'<g id="cnW1" stroke="#F5B841" stroke-width="1.3"><line x1="-18" y1="-16" x2="-18" y2="-2"/><line x1="-25" y1="-9" x2="-11" y2="-9"/><line x1="-23" y1="-14" x2="-13" y2="-4"/><line x1="-13" y1="-14" x2="-23" y2="-4"/><circle cx="-18" cy="-9" r="2.4" fill="#F5B841" stroke="none"/></g>'
-  +'<g id="cnW2" stroke="#F5B841" stroke-width="1.3"><line x1="10" y1="-16" x2="10" y2="-2"/><line x1="3" y1="-9" x2="17" y2="-9"/><line x1="5" y1="-14" x2="15" y2="-4"/><line x1="15" y1="-14" x2="5" y2="-4"/><circle cx="10" cy="-9" r="2.4" fill="#F5B841" stroke="none"/></g></g>'
+  +'<ellipse cx="-4" cy="1" rx="42" ry="5" fill="#000" opacity=".3"/>'
+  +'<path d="M-34 -12 L-6 -12 L2 -22 L18 -22 L26 -6 L-38 -6 Z" fill="url(#cnWood)" stroke="#241708" stroke-width="1.1"/>'
+  +'<line x1="-32" y1="-10" x2="22" y2="-10" stroke="#c9a06a" stroke-width="1" opacity=".5"/>'
+  +'<path d="M-34 -8 L-46 -2 L-42 0 L-32 -5 Z" fill="url(#cnWood)" stroke="#241708" stroke-width="1"/>'
+  +'<circle cx="-28" cy="-9" r="1.8" fill="#F5B841"/><circle cx="20" cy="-9" r="1.8" fill="#F5B841"/>'
+  +'<path d="M-10 -16 L2 -16 L-4 -10 Z" fill="url(#cnWood)" stroke="#241708" stroke-width=".8"/>'
+  +'<path d="M-14 -32 L30 -29 L44 -27 L44 -21 L30 -19 L-14 -16 Z" fill="url(#cnSteel)" stroke="#3E4A63" stroke-width="1"/>'
+  +'<line x1="-12" y1="-29" x2="40" y2="-25.5" stroke="#F2F6FC" stroke-width="1.1" opacity=".55"/>'
+  +'<rect x="-2" y="-31" width="3.5" height="14" rx="1" fill="#3E4A63" opacity=".8"/>'
+  +'<rect x="12" y="-30" width="3.5" height="12" rx="1" fill="#3E4A63" opacity=".8"/>'
+  +'<rect x="26" y="-29" width="3.5" height="10" rx="1" fill="#3E4A63" opacity=".8"/>'
+  +'<rect x="42" y="-28.5" width="5" height="9" rx="2" fill="url(#cnSteel)" stroke="#3E4A63" stroke-width=".8"/>'
+  +'<circle cx="-18" cy="-24" r="5" fill="url(#cnBrass)" stroke="#8A5A00" stroke-width=".8"/>'
+  +'<circle cx="6" cy="-24" r="3" fill="#3E4A63"/>'
+  +'<circle cx="-20" cy="-10" r="10" fill="#241a05" stroke="#F5B841" stroke-width="1.8"/><circle cx="-20" cy="-10" r="6.5" fill="none" stroke="#8A5A00" stroke-width="1"/>'
+  +'<circle cx="12" cy="-10" r="10" fill="#241a05" stroke="#F5B841" stroke-width="1.8"/><circle cx="12" cy="-10" r="6.5" fill="none" stroke="#8A5A00" stroke-width="1"/>'
+  +'<g id="cnW1" stroke="#F5B841" stroke-width="1.3"><line x1="-20" y1="-17" x2="-20" y2="-3"/><line x1="-27" y1="-10" x2="-13" y2="-10"/><line x1="-25" y1="-15" x2="-15" y2="-5"/><line x1="-15" y1="-15" x2="-25" y2="-5"/><line x1="-26.5" y1="-12.5" x2="-13.5" y2="-7.5"/><line x1="-13.5" y1="-12.5" x2="-26.5" y2="-7.5"/><circle cx="-20" cy="-10" r="2.6" fill="#F5B841" stroke="none"/></g>'
+  +'<g id="cnW2" stroke="#F5B841" stroke-width="1.3"><line x1="12" y1="-17" x2="12" y2="-3"/><line x1="5" y1="-10" x2="19" y2="-10"/><line x1="7" y1="-15" x2="17" y2="-5"/><line x1="17" y1="-15" x2="7" y2="-5"/><line x1="5.5" y1="-12.5" x2="18.5" y2="-7.5"/><line x1="18.5" y1="-12.5" x2="5.5" y2="-7.5"/><circle cx="12" cy="-10" r="2.6" fill="#F5B841" stroke="none"/></g></g>'
   +'<text x="20" y="150" font-size="9" fill="#F5B841">снаряд: 400 м/с</text>'
   +'<text x="20" y="215" font-size="9" fill="#7C8CFF">орудие: 2 м/с (отдача)</text>'
   +'<text x="440" y="150" text-anchor="end" font-size="8.5" fill="#8B96AD">масштаб снаряда: 1 px = 2 м</text>'
@@ -2286,20 +2299,23 @@ function cannonHTML(){
 }
 function mountCannon(root){
   var q=function(s){return root.querySelector(s)};
-  var gun=q("#cnGun"),shell=q("#cnShell"),trail=q("#cnTrail"),w1=q("#cnW1"),w2=q("#cnW2");
+  var gun=q("#cnGun"),shell=q("#cnShell"),trail=q("#cnTrail"),smoke=q("#cnSmoke"),w1=q("#cnW1"),w2=q("#cnW2");
   var raf=null,last=null,dead=false,paused=false,t=0,hold=0;
-  var KS=0.5,KC=20,SLOW=0.12,GX=230,MX=280;
+  var KS=0.5,KC=20,SLOW=0.12,GX=230,MX=278;
   function reset(){t=0;hold=0;last=null;draw();}
   function draw(){
     var ss=400*t,sc=2*t;
     var sx=Math.min(440,MX+ss*KS),cx=Math.max(60,GX-sc*KC);
     gun.setAttribute("transform","translate("+cx.toFixed(1)+",190)");
-    shell.setAttribute("transform","translate("+sx.toFixed(1)+",160)");
+    shell.setAttribute("transform","translate("+sx.toFixed(1)+",166)");
     shell.style.opacity=sx>=440?"0":"1";
     trail.setAttribute("x1",MX);trail.setAttribute("x2",sx);
-    var wa=((GX-cx)/9*180/Math.PI).toFixed(1);
-    w1.setAttribute("transform","rotate("+wa+" -18 -9)");
-    w2.setAttribute("transform","rotate("+wa+" 10 -9)");
+    var wa=((cx-GX)/10*180/Math.PI).toFixed(1);
+    w1.setAttribute("transform","rotate("+wa+" -20 -10)");
+    w2.setAttribute("transform","rotate("+wa+" 12 -10)");
+    var so=t<0.3?(1-t/0.3):0;
+    smoke.setAttribute("opacity",so.toFixed(2));
+    smoke.setAttribute("transform","translate("+MX+",166) scale("+(1+t*5).toFixed(2)+")");
     q("#cnT").textContent=ru2(t)+" с";
     q("#cnSs").textContent=ru2(ss)+" м";
     q("#cnSc").textContent=ru2(sc)+" м";
