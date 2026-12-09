@@ -1350,7 +1350,7 @@ LESSONS.inertia={
       {k:"nb",term:"Инертность",text:" — свойство тела <b>по-разному изменять скорость</b> при действии других тел: чем инертнее тело, тем меньше изменение скорости."},
       {k:"nb",term:"Масса",text:" — физическая величина, <b>мера инертности</b> тела. Обозначение m, единица в СИ — <b>килограмм (кг)</b>. Больше масса → больше инертность → меньше изменение скорости."},
       {k:"f",items:[{t:"m₁ / m₂ = v₂ / v₁",note:"тела отталкиваются из состояния покоя"}]},
-      {k:"widget",w:"massrace"},
+      {k:"widget",w:"carts"},
       {k:"co",tone:"brass",title:"Как читать формулу",text:"После взаимного толчка из покоя массы обратно пропорциональны скоростям: во сколько раз одно тело массивнее, во столько же раз его скорость меньше. По скоростям можно сравнить массы, не взвешивая."}
     ]},
     {id:"s3",acc:"acc-vio",kicker:"Связь с инерцией",title:"Инерция в жизни",blocks:[
@@ -2086,6 +2086,7 @@ function widgetHTML(t){
   if(t==="graphread")return graphreadHTML();
   if(t==="convcheck")return convcheckHTML();
   if(t==="negv")return negvHTML();
+  if(t==="carts")return cartsHTML();
   if(t==="massrace")return massraceHTML();
   if(t==="densdemo")return densdemoHTML();
   if(t==="timecheck")return timecheckHTML();
@@ -2119,6 +2120,7 @@ function mountWidget(t,root){
   if(t==="graphread")return mountGraphRead(root);
   if(t==="convcheck")return mountConvCheck(root);
   if(t==="negv")return mountNegV(root);
+  if(t==="carts")return mountCarts(root);
   if(t==="massrace")return mountMassRace(root);
   if(t==="densdemo")return mountDensDemo(root);
   if(t==="timecheck")return mountTimeCheck(root);
@@ -2221,6 +2223,113 @@ function speedHTML(){
   +'<div class="dn-out" id="spOut"></div><div class="dn-id" id="spId"></div>'
   +'<div class="w-ctrl"><button class="sbtn sp-ex" data-s="900" data-t="10" data-su="m" data-tu="min">пешеход</button><button class="sbtn sp-ex" data-s="18" data-t="1" data-su="km" data-tu="h">велосипедист</button><button class="sbtn sp-ex" data-s="72" data-t="1" data-su="km" data-tu="h">авто 72 км/ч</button></div>'
   +'<div class="w-hint"><b>Переводы:</b> 1 м/с = 3,6 км/ч. Меняй единицы — значение пересчитается автоматически.</div></div>';
+}
+/* ---- симуляция: две тележки и пружина (регулируемые массы) ---- */
+function cartsHTML(){
+  return '<div class="widget">'+wHead("СИМУЛЯЦИЯ · ДВЕ ТЕЛЕЖКИ И ПРУЖИНА")
+  +'<svg class="stage" viewBox="0 0 460 220" role="img" aria-label="Две тележки разных масс отталкиваются пружиной">'
+  +'<line x1="14" y1="176" x2="446" y2="176" stroke="#5E6C88" stroke-width="1.6"/>'
+  +'<g stroke="#39466B" stroke-width="1">'+[40,80,120,160,200,240,280,320,360,400,440].map(function(x){return '<line x1="'+x+'" y1="176" x2="'+(x-7)+'" y2="186"/>'}).join("")+'</g>'
+  +'<path id="ctSpring" d="" stroke="#F5B841" stroke-width="2.2" fill="none" stroke-linejoin="round"/>'
+  +'<g id="ctC1">'
+  +'<rect x="-34" y="-34" width="68" height="17" rx="3" fill="#5A6CF3" stroke="#AAB6FF" stroke-width="1.3"/>'
+  +'<line x1="-30" y1="-28" x2="30" y2="-28" stroke="#8f9dff" stroke-width="1" opacity=".7"/>'
+  +'<line x1="-30" y1="-23" x2="30" y2="-23" stroke="#3d4cc0" stroke-width="1" opacity=".8"/>'
+  +'<rect x="-34" y="-38" width="6" height="6" rx="1" fill="#AAB6FF"/><rect x="28" y="-38" width="6" height="6" rx="1" fill="#AAB6FF"/>'
+  +'<g stroke="#7C8CFF" stroke-width="1.4"><circle cx="-20" cy="-9" r="9" fill="#1B2440"/><circle cx="20" cy="-9" r="9" fill="#1B2440"/>'
+  +'<line x1="-20" y1="-16" x2="-20" y2="-2"/><line x1="-27" y1="-9" x2="-13" y2="-9"/><line x1="20" y1="-16" x2="20" y2="-2"/><line x1="13" y1="-9" x2="27" y2="-9"/></g>'
+  +'<circle cx="-20" cy="-9" r="2.6" fill="#AAB6FF"/><circle cx="20" cy="-9" r="2.6" fill="#AAB6FF"/>'
+  +'<text id="ctM1" x="0" y="-21" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">300 г</text>'
+  +'<line id="ctA1" x1="0" y1="-50" x2="0" y2="-50" stroke="#7C8CFF" stroke-width="2.4" stroke-linecap="round"/>'
+  +'<text id="ctV1" x="0" y="26" text-anchor="middle" font-size="10.5" fill="#7C8CFF">v₁</text></g>'
+  +'<g id="ctC2">'
+  +'<rect x="-34" y="-34" width="68" height="17" rx="3" fill="#B4770A" stroke="#F5B841" stroke-width="1.3"/>'
+  +'<line x1="-30" y1="-28" x2="30" y2="-28" stroke="#ffd77a" stroke-width="1" opacity=".7"/>'
+  +'<line x1="-30" y1="-23" x2="30" y2="-23" stroke="#8a5a00" stroke-width="1" opacity=".8"/>'
+  +'<rect x="-34" y="-38" width="6" height="6" rx="1" fill="#F5B841"/><rect x="28" y="-38" width="6" height="6" rx="1" fill="#F5B841"/>'
+  +'<g stroke="#F5B841" stroke-width="1.4"><circle cx="-20" cy="-9" r="9" fill="#241a05"/><circle cx="20" cy="-9" r="9" fill="#241a05"/>'
+  +'<line x1="-20" y1="-16" x2="-20" y2="-2"/><line x1="-27" y1="-9" x2="-13" y2="-9"/><line x1="20" y1="-16" x2="20" y2="-2"/><line x1="13" y1="-9" x2="27" y2="-9"/></g>'
+  +'<circle cx="-20" cy="-9" r="2.6" fill="#F5B841"/><circle cx="20" cy="-9" r="2.6" fill="#F5B841"/>'
+  +'<text id="ctM2" x="0" y="-21" text-anchor="middle" font-size="11" font-weight="700" fill="#FFE9A8">600 г</text>'
+  +'<line id="ctA2" x1="0" y1="-50" x2="0" y2="-50" stroke="#F5B841" stroke-width="2.4" stroke-linecap="round"/>'
+  +'<text id="ctV2" x="0" y="26" text-anchor="middle" font-size="10.5" fill="#F5B841">v₂</text></g></svg>'
+  +'<div class="sliders">'
+  +'<div class="sl"><label>m₁</label><input type="range" id="ctS1" min="100" max="900" step="50" value="300"><output id="ctO1">300 г</output></div>'
+  +'<div class="sl"><label>m₂</label><input type="range" id="ctS2" min="100" max="900" step="50" value="600"><output id="ctO2">600 г</output></div>'
+  +'<div class="sl"><label>Сжатие пружины</label><input type="range" id="ctS3" min="6" max="30" step="2" value="18"><output id="ctO3">18</output></div></div>'
+  +'<div class="readouts" style="padding-top:10px"><div class="ro"><small>v₁</small><b id="ctR1">—</b></div><div class="ro"><small>v₂</small><b id="ctR2">—</b></div><div class="ro br"><small>m₁ : m₂ = v₂ : v₁</small><b id="ctRatio">1 : 2</b></div></div>'
+  +'<div class="w-ctrl"><button class="sbtn go" id="ctRun">▶ Отпустить пружину</button><button class="sbtn" id="ctReset">⟲ Сброс</button></div>'
+  +'<p class="w-note" id="ctNote">Пружина сжата между тележками. Отпусти — и посмотри, какая достанется каждому скорость.</p></div>';
+}
+function mountCarts(root){
+  var q=function(s){return root.querySelector(s)};
+  var s1=q("#ctS1"),s2=q("#ctS2"),s3=q("#ctS3"),c1=q("#ctC1"),c2=q("#ctC2"),spring=q("#ctSpring");
+  var a1=q("#ctA1"),a2=q("#ctA2");
+  var raf=null,t0=null,dead=false,running=false;
+  var X1=184,X2=276,K=42;
+  function masses(){return {m1:+s1.value/1000,m2:+s2.value/1000,J:+s3.value/100};}
+  function speeds(){var m=masses();return {v1:m.J/m.m1,v2:m.J/m.m2};}
+  function springPath(l,r,y){
+    if(r-l<6)return "";
+    var n=6,seg=(r-l)/n,d="M"+l+" "+y;
+    for(var i=0;i<n;i++){d+=" L"+(l+seg*(i+0.5))+" "+(y+(i%2?7:-7));}
+    return d+" L"+r+" "+y;
+  }
+  function place(x1,x2,gap){
+    c1.setAttribute("transform","translate("+x1.toFixed(1)+",176)");
+    c2.setAttribute("transform","translate("+x2.toFixed(1)+",176)");
+    spring.setAttribute("d",springPath(x1+34,x2-34,150));
+    spring.style.opacity=gap>=70?"0":"1";
+  }
+  function arrows(v1,v2,on){
+    var l1=on?Math.min(46,v1*22):0,l2=on?Math.min(46,v2*22):0;
+    a1.setAttribute("x1",0);a1.setAttribute("x2",-l1);a1.setAttribute("y1",-50);a1.setAttribute("y2",-50);
+    a2.setAttribute("x1",0);a2.setAttribute("x2",l2);a2.setAttribute("y1",-50);a2.setAttribute("y2",-50);
+  }
+  function labels(){
+    var m=masses();
+    q("#ctO1").textContent=s1.value+" г";q("#ctO2").textContent=s2.value+" г";q("#ctO3").textContent=s3.value;
+    q("#ctM1").textContent=s1.value+" г";q("#ctM2").textContent=s2.value+" г";
+    var g=function(a,b){while(b){var t=a%b;a=b;b=t;}return a;};
+    var d=g(+s1.value,+s2.value);
+    q("#ctRatio").textContent=(+s1.value/d)+" : "+(+s2.value/d);
+  }
+  function reset(){
+    if(raf)cancelAnimationFrame(raf);raf=null;running=false;t0=null;
+    X1=184;X2=276;place(X1,X2,24);arrows(0,0,false);
+    q("#ctR1").textContent="—";q("#ctR2").textContent="—";
+    q("#ctV1").textContent="v₁";q("#ctV2").textContent="v₂";
+    q("#ctNote").textContent="Пружина сжата между тележками. Отпусти — и посмотри, какая достанется каждому скорость.";
+    labels();
+  }
+  function run(){
+    if(running)return;running=true;t0=null;
+    var v=speeds();
+    q("#ctR1").textContent=ru2(v.v1)+" м/с";q("#ctR2").textContent=ru2(v.v2)+" м/с";
+    q("#ctV1").textContent="v₁="+ru2(v.v1);q("#ctV2").textContent="v₂="+ru2(v.v2);
+    q("#ctNote").textContent="Пружина разжалась: лёгкая тележка уехала быстрее, тяжёлая — медленнее. m₁·v₁ = m₂·v₂.";
+    arrows(v.v1,v.v2,true);
+    function loop(ts){
+      if(dead)return;
+      if(t0===null)t0=ts;
+      var t=(ts-t0)/1000;
+      var gap=Math.min(70,24+t*220);
+      var extra=Math.max(0,t-0.21);
+      X1=Math.max(52,184-(gap-24)/2-v.v1*K*extra);
+      X2=Math.min(408,276+(gap-24)/2+v.v2*K*extra);
+      place(X1,X2,gap);
+      if(X1<=52&&X2>=408){running=false;return;}
+      raf=requestAnimationFrame(loop);
+    }
+    raf=requestAnimationFrame(loop);
+  }
+  s1.addEventListener("input",reset);
+  s2.addEventListener("input",reset);
+  s3.addEventListener("input",reset);
+  q("#ctRun").addEventListener("click",run);
+  q("#ctReset").addEventListener("click",reset);
+  reset();
+  return {destroy:function(){dead=true;if(raf)cancelAnimationFrame(raf);}};
 }
 function massraceHTML(){
   function lane(y,label){return '<text x="10" y="'+(y+3)+'" font-size="9.5" fill="#8B96AD">'+label+'</text><line x1="110" y1="'+y+'" x2="440" y2="'+y+'" stroke="#5E6C88" stroke-width="1.2"/>';}
