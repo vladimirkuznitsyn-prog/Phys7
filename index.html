@@ -1621,12 +1621,20 @@ function seedRecords(){return [
 
 /* ================= СОСТОЯНИЕ ================= */
 var KEY="konspektlab.site.v2";
+function migrateSeed(s){
+  var seeds=seedRecords();
+  seeds.forEach(function(sd){
+    var r=null;for(var i=0;i<s.records.length;i++){if(s.records[i].id===sd.id){r=s.records[i];break}}
+    if(!r){s.records.push(sd);if(s.order.indexOf(sd.id)<0)s.order.push(sd.id);return;}
+    ["title","chapter","type","status","date","minutes","terms","goals","formulas"].forEach(function(k){r[k]=sd[k]});
+  });
+}
 function load(){
-  try{var raw=localStorage.getItem(KEY);if(raw){var s=JSON.parse(raw);if(s&&s.v===1&&Array.isArray(s.records))return s}}catch(e){}
+  try{var raw=localStorage.getItem(KEY);if(raw){var s=JSON.parse(raw);if(s&&s.v===1&&Array.isArray(s.records)){migrateSeed(s);return s}}}catch(e){}
   var recs=seedRecords();return {v:1,records:recs,order:recs.map(function(r){return r.id}),views:[]};
 }
 function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}}
-var state=load();
+var state=load();save();
 var ui={q:"",status:"all",chapter:"all",type:"all",sort:"date",preset:null,selecting:false,selected:{}};
 var TEACHER=(function(){var p=/[?&]teacher=1(?:&|$)/.test(location.search);try{if(p){localStorage.setItem("phys7-teacher","1");return true}return localStorage.getItem("phys7-teacher")==="1"}catch(e){return p}})();
 if(!TEACHER)document.body.classList.add("ro");
@@ -3461,7 +3469,7 @@ applyTheme(document.documentElement.getAttribute("data-theme")==="coffee"?"coffe
 $("#resetData").addEventListener("click",function(){
   if(!window.confirm("Вернуть библиотеку к исходному состоянию?"))return;
   try{localStorage.removeItem(KEY)}catch(e){}
-  state=load();ui.selected={};ui.preset=null;
+  state=load();save();ui.selected={};ui.preset=null;
   renderStats();renderChapters();renderPresets();renderGrid();toast("Библиотека восстановлена");
 });
 renderStats();renderChapters();renderPresets();renderGrid();watchReveals();route();
