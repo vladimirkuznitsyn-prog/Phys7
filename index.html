@@ -2502,19 +2502,21 @@ function densdemoHTML(){
 }
 function mountDensDemo(root){
   var q=function(s){return root.querySelector(s)};
-  var mats=[["Пробка",0.24],["Лёд",0.9],["Алюминий",2.7],["Сталь",7.8]];
+  var mats=[["Воздух",0.00129],["Лёд",0.9],["Вода",1],["Алюминий",2.7],["Сталь",7.8]];
+  function halton(i,b){var f=1,r=0;while(i>0){f=f/b;r+=f*(i%b);i=Math.floor(i/b);}return r;}
   var idx=0,last=null,raf=null,dead=false,acc=0;
   function render(){
     var m=mats[idx],rho=m[1];
-    var n=Math.max(2,Math.round(rho/7.8*64));
+    var n=Math.max(1,Math.round(rho/7.8*64));
+    var mv=rho*100, mtxt=(mv>=1?Math.round(mv):String(Math.round(mv*100)/100).replace(".",","))+" г";
     var g=q("#ddDots");while(g.firstChild)g.removeChild(g.firstChild);
-    for(var i=0;i<n;i++){var cx=188+(i%8)*12.5, cy=33+Math.floor(i/8)*12.5;
-      var c=document.createElementNS(NS,"circle");c.setAttribute("cx",cx);c.setAttribute("cy",cy);c.setAttribute("r",2.4);c.setAttribute("fill","#F5B841");g.appendChild(c);}
+    for(var i=1;i<=n;i++){var cx=184+halton(i,2)*92, cy=29+halton(i,3)*92;
+      var c=document.createElementNS(NS,"circle");c.setAttribute("cx",cx.toFixed(1));c.setAttribute("cy",cy.toFixed(1));c.setAttribute("r",2.4);c.setAttribute("fill","#F5B841");g.appendChild(c);}
     q("#ddMat").textContent=m[0];q("#ddR").textContent=String(rho).replace(".",",");
-    q("#ddM").textContent=Math.round(rho*100)+" г";
-    q("#ddStatus").textContent=m[0]+": ρ = "+String(rho).replace(".",",")+" г/см³ → в 100 см³ масса "+Math.round(rho*100)+" г. Объём тот же, масса разная.";
+    q("#ddM").textContent=mtxt;
+    q("#ddStatus").textContent=m[0]+": ρ = "+String(rho).replace(".",",")+" г/см³ → в 100 см³ масса "+mtxt+". Объём тот же, масса разная.";
   }
-  if(reduced){idx=3;render();return {destroy:function(){}}}
+  if(reduced){idx=4;render();return {destroy:function(){}}}
   function loop(ts){if(dead)return;if(last===null)last=ts;var dt=Math.min(.05,(ts-last)/1000);last=ts;
     acc+=dt;if(acc>=2){acc=0;idx=(idx+1)%mats.length;render();}
     raf=requestAnimationFrame(loop);}
