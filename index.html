@@ -2256,7 +2256,14 @@ function speedHTML(){
 /* ---- симуляция: две тележки и пружина (регулируемые массы) ---- */
 /* ---- визуализация задачи 10.7: выстрел и отдача ---- */
 /* ---- визуализация задачи 10.7: выстрел и отдача ---- */
+/* ---- визуализация задачи 10.7: выстрел и отдача ---- */
 function cannonHTML(){
+  var spokes="",tyre="",spokesFar="";
+  for(var i=0;i<12;i++){var a=i*30;
+    spokes+='<line x1="0" y1="-7" x2="0" y2="-23" transform="rotate('+a+')" stroke="#9a7443" stroke-width="2.6"/>';
+    tyre+='<rect x="-3.4" y="-28.4" width="6.8" height="4.6" rx="1" transform="rotate('+a+')" fill="#8B96AD" stroke="#4A5670" stroke-width=".6"/>';
+    if(i%2===0)spokesFar+='<line x1="0" y1="-7" x2="0" y2="-23" transform="rotate('+a+')" stroke="#6b4c26" stroke-width="2.2"/>';
+  }
   return '<div class="widget">'+wHead("ВИЗУАЛИЗАЦИЯ · ЗАДАЧА 10.7: ВЫСТРЕЛ И ОТДАЧА")
   +'<svg class="stage" viewBox="0 0 460 230" role="img" aria-label="Орудие стреляет: снаряд летит вправо, орудие откатывается влево">'
   +'<defs>'
@@ -2267,55 +2274,58 @@ function cannonHTML(){
   +'</defs>'
   +'<line x1="14" y1="190" x2="446" y2="190" stroke="#5E6C88" stroke-width="1.6"/>'
   +'<g stroke="#39466B" stroke-width="1">'+[40,80,120,160,200,240,280,320,360,400,440].map(function(x){return '<line x1="'+x+'" y1="190" x2="'+(x-7)+'" y2="200"/>'}).join("")+'</g>'
-  +'<line id="cnTrail" x1="278" y1="166" x2="278" y2="166" stroke="#F5B841" stroke-width="1.6" stroke-dasharray="4 4" opacity=".5"/>'
+  +'<line id="cnTrail" x1="280" y1="133" x2="280" y2="133" stroke="#F5B841" stroke-width="1.6" stroke-dasharray="4 4" opacity=".5"/>'
   +'<g id="cnSmoke" opacity="0"><circle cx="0" cy="0" r="12" fill="url(#cnSmoke)"/><circle cx="9" cy="-4" r="8" fill="url(#cnSmoke)"/><circle cx="14" cy="3" r="6" fill="url(#cnSmoke)"/></g>'
   +'<g id="cnShell"><path d="M0 -4.5 L11 -4.5 Q20 0 11 4.5 L0 4.5 Z" fill="url(#cnBrass)" stroke="#8A5A00" stroke-width=".8"/><line x1="-9" y1="0" x2="-2" y2="0" stroke="#F5B841" stroke-width="2" opacity=".65"/><line x1="2" y1="-2.5" x2="9" y2="-2.5" stroke="#FFE9A8" stroke-width="1" opacity=".8"/></g>'
   +'<g id="cnGun">'
-  +'<ellipse cx="-4" cy="1" rx="42" ry="5" fill="#000" opacity=".3"/>'
-  +'<path d="M-34 -12 L-6 -12 L2 -22 L18 -22 L26 -6 L-38 -6 Z" fill="url(#cnWood)" stroke="#241708" stroke-width="1.1"/>'
-  +'<line x1="-32" y1="-10" x2="22" y2="-10" stroke="#c9a06a" stroke-width="1" opacity=".5"/>'
-  +'<path d="M-34 -8 L-46 -2 L-42 0 L-32 -5 Z" fill="url(#cnWood)" stroke="#241708" stroke-width="1"/>'
-  +'<circle cx="-28" cy="-9" r="1.8" fill="#F5B841"/><circle cx="20" cy="-9" r="1.8" fill="#F5B841"/>'
-  +'<path d="M-10 -16 L2 -16 L-4 -10 Z" fill="url(#cnWood)" stroke="#241708" stroke-width=".8"/>'
-  +'<path d="M-14 -32 L30 -29 L44 -27 L44 -21 L30 -19 L-14 -16 Z" fill="url(#cnSteel)" stroke="#3E4A63" stroke-width="1"/>'
-  +'<line x1="-12" y1="-29" x2="40" y2="-25.5" stroke="#F2F6FC" stroke-width="1.1" opacity=".55"/>'
-  +'<rect x="-2" y="-31" width="3.5" height="14" rx="1" fill="#3E4A63" opacity=".8"/>'
-  +'<rect x="12" y="-30" width="3.5" height="12" rx="1" fill="#3E4A63" opacity=".8"/>'
-  +'<rect x="26" y="-29" width="3.5" height="10" rx="1" fill="#3E4A63" opacity=".8"/>'
-  +'<rect x="42" y="-28.5" width="5" height="9" rx="2" fill="url(#cnSteel)" stroke="#3E4A63" stroke-width=".8"/>'
-  +'<circle cx="-18" cy="-24" r="5" fill="url(#cnBrass)" stroke="#8A5A00" stroke-width=".8"/>'
-  +'<circle cx="6" cy="-24" r="3" fill="#3E4A63"/>'
-  +'<circle cx="-20" cy="-10" r="10" fill="#241a05" stroke="#F5B841" stroke-width="1.8"/><circle cx="-20" cy="-10" r="6.5" fill="none" stroke="#8A5A00" stroke-width="1"/>'
-  +'<circle cx="12" cy="-10" r="10" fill="#241a05" stroke="#F5B841" stroke-width="1.8"/><circle cx="12" cy="-10" r="6.5" fill="none" stroke="#8A5A00" stroke-width="1"/>'
-  +'<g id="cnW1" stroke="#F5B841" stroke-width="1.3"><line x1="-20" y1="-17" x2="-20" y2="-3"/><line x1="-27" y1="-10" x2="-13" y2="-10"/><line x1="-25" y1="-15" x2="-15" y2="-5"/><line x1="-15" y1="-15" x2="-25" y2="-5"/><line x1="-26.5" y1="-12.5" x2="-13.5" y2="-7.5"/><line x1="-13.5" y1="-12.5" x2="-26.5" y2="-7.5"/><circle cx="-20" cy="-10" r="2.6" fill="#F5B841" stroke="none"/></g>'
-  +'<g id="cnW2" stroke="#F5B841" stroke-width="1.3"><line x1="12" y1="-17" x2="12" y2="-3"/><line x1="5" y1="-10" x2="19" y2="-10"/><line x1="7" y1="-15" x2="17" y2="-5"/><line x1="17" y1="-15" x2="7" y2="-5"/><line x1="5.5" y1="-12.5" x2="18.5" y2="-7.5"/><line x1="18.5" y1="-12.5" x2="5.5" y2="-7.5"/><circle cx="12" cy="-10" r="2.6" fill="#F5B841" stroke="none"/></g></g>'
-  +'<text x="20" y="150" font-size="9" fill="#F5B841">снаряд: 400 м/с</text>'
-  +'<text x="20" y="215" font-size="9" fill="#7C8CFF">орудие: 2 м/с (отдача)</text>'
-  +'<text x="440" y="150" text-anchor="end" font-size="8.5" fill="#8B96AD">масштаб снаряда: 1 px = 2 м</text>'
-  +'<text x="440" y="215" text-anchor="end" font-size="8.5" fill="#8B96AD">масштаб орудия: 1 px = 0,05 м</text></svg>'
+  +'<ellipse cx="-14" cy="27" rx="52" ry="5" fill="#000" opacity=".3"/>'
+  +'<g opacity=".5" transform="translate(-7,-3)"><circle cx="0" cy="0" r="26" fill="none" stroke="#6b4c26" stroke-width="4"/>'+spokesFar+'<circle cx="0" cy="0" r="6" fill="#33220f"/></g>'
+  +'<path d="M-4 0 L-64 22 L-64 26 L-4 6 Z" fill="url(#cnWood)" stroke="#241708" stroke-width="1.1"/>'
+  +'<path d="M-30 9 L-26 10.5 L-26 16 L-30 14.5 Z" fill="#8B96AD" stroke="#4A5670" stroke-width=".6"/>'
+  +'<path d="M-48 15.5 L-44 17 L-44 22.5 L-48 21 Z" fill="#8B96AD" stroke="#4A5670" stroke-width=".6"/>'
+  +'<path d="M-10 -2 L14 -2 L22 -14 L34 -14 L34 -22 L6 -22 L-4 -10 Z" fill="url(#cnWood)" stroke="#241708" stroke-width="1.1"/>'
+  +'<line x1="-6" y1="-5" x2="30" y2="-17" stroke="#c9a06a" stroke-width="1" opacity=".5"/>'
+  +'<circle cx="26" cy="-18" r="1.8" fill="#8B96AD"/>'
+  +'<g transform="rotate(-6 0 -26)">'
+  +'<path d="M-8 -34 L36 -30 L50 -28.5 L50 -23.5 L36 -22 L-8 -18 Z" fill="url(#cnSteel)" stroke="#3E4A63" stroke-width="1"/>'
+  +'<line x1="-6" y1="-31" x2="46" y2="-27" stroke="#F2F6FC" stroke-width="1.1" opacity=".55"/>'
+  +'<rect x="6" y="-32.5" width="3.5" height="13" rx="1" fill="#3E4A63" opacity=".8"/>'
+  +'<rect x="20" y="-31.5" width="3.5" height="11" rx="1" fill="#3E4A63" opacity=".8"/>'
+  +'<rect x="46" y="-30.5" width="6" height="11" rx="2.5" fill="url(#cnSteel)" stroke="#3E4A63" stroke-width=".8"/>'
+  +'<circle cx="-13" cy="-26" r="4.5" fill="url(#cnSteel)" stroke="#3E4A63" stroke-width=".8"/>'
+  +'<circle cx="4" cy="-26" r="3" fill="#3E4A63"/>'
+  +'</g>'
+  +'<circle cx="0" cy="0" r="26" fill="none" stroke="#9a7443" stroke-width="5"/>'
+  +'<circle cx="0" cy="0" r="23" fill="none" stroke="#6b4c26" stroke-width="1"/>'
+  +'<g id="cnW1">'+spokes+'</g>'
+  +tyre
+  +'<circle cx="0" cy="0" r="7" fill="#33220f" stroke="#241708" stroke-width="1"/>'
+  +'<rect x="-3.5" y="-3.5" width="7" height="7" fill="#8B96AD" stroke="#4A5670" stroke-width=".8"/>'
+  +'</g>'
+  +'<text x="20" y="40" font-size="9" fill="#F5B841">снаряд: 400 м/с</text>'
+  +'<text x="20" y="215" font-size="9" fill="#7C8CFF">орудие: 2 м/с (отдача)</text></svg>'
   +'<div class="readouts" style="padding-top:10px"><div class="ro"><small>t (замедленно)</small><b id="cnT">0 с</b></div><div class="ro br"><small>Путь снаряда</small><b id="cnSs">0 м</b></div><div class="ro gr"><small>Путь орудия</small><b id="cnSc">0 м</b></div><div class="ro"><small>Отношение путей</small><b id="cnRatio">200 : 1</b></div></div>'
   +'<div class="w-ctrl"><button class="sbtn go" id="cnRun">⏸ Пауза</button><button class="sbtn" id="cnReset">⟲ Сброс</button></div>'
-  +'<p class="w-note" id="cnNote">Выстрел: снаряд и орудие получают скорости обратно пропорционально массам. Масштабы разные, чтобы было видно оба движения; отношение путей всегда 200 : 1.</p></div>';
+  +'<p class="w-note" id="cnNote">Выстрел: снаряд и орудие получают скорости обратно пропорционально массам (400 и 2 м/с). Отдача показана в увеличенном масштабе, иначе её не видно; отношение путей всегда 200 : 1.</p></div>';
 }
 function mountCannon(root){
   var q=function(s){return root.querySelector(s)};
-  var gun=q("#cnGun"),shell=q("#cnShell"),trail=q("#cnTrail"),smoke=q("#cnSmoke"),w1=q("#cnW1"),w2=q("#cnW2");
+  var gun=q("#cnGun"),shell=q("#cnShell"),trail=q("#cnTrail"),smoke=q("#cnSmoke"),w1=q("#cnW1");
   var raf=null,last=null,dead=false,paused=false,t=0,hold=0;
-  var KS=0.5,KC=20,SLOW=0.12,GX=230,MX=278;
+  var KS=0.5,KC=20,SLOW=0.12,GX=230,MX=280,SY=133,WR=26;
   function reset(){t=0;hold=0;last=null;draw();}
   function draw(){
     var ss=400*t,sc=2*t;
-    var sx=Math.min(440,MX+ss*KS),cx=Math.max(60,GX-sc*KC);
-    gun.setAttribute("transform","translate("+cx.toFixed(1)+",190)");
-    shell.setAttribute("transform","translate("+sx.toFixed(1)+",166)");
+    var sx=Math.min(440,MX+ss*KS),cx=Math.max(70,GX-sc*KC);
+    gun.setAttribute("transform","translate("+cx.toFixed(1)+",164)");
+    shell.setAttribute("transform","translate("+sx.toFixed(1)+","+SY+")");
     shell.style.opacity=sx>=440?"0":"1";
     trail.setAttribute("x1",MX);trail.setAttribute("x2",sx);
-    var wa=((cx-GX)/10*180/Math.PI).toFixed(1);
-    w1.setAttribute("transform","rotate("+wa+" -20 -10)");
-    w2.setAttribute("transform","rotate("+wa+" 12 -10)");
+    var wa=((cx-GX)/WR*180/Math.PI).toFixed(1);
+    w1.setAttribute("transform","rotate("+wa+")");
     var so=t<0.3?(1-t/0.3):0;
     smoke.setAttribute("opacity",so.toFixed(2));
-    smoke.setAttribute("transform","translate("+MX+",166) scale("+(1+t*5).toFixed(2)+")");
+    smoke.setAttribute("transform","translate("+MX+","+SY+") scale("+(1+t*5).toFixed(2)+")");
     q("#cnT").textContent=ru2(t)+" с";
     q("#cnSs").textContent=ru2(ss)+" м";
     q("#cnSc").textContent=ru2(sc)+" м";
