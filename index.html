@@ -1284,7 +1284,10 @@ LESSONS.graphs={
         ['<span class="obj">s(t): горизонтальная</span>','тело покоится (путь не растёт)'],
         ['<span class="obj">v(t): горизонтальная ≠ 0</span>','равномерное движение'],
         ['<span class="obj">v(t): наклонная</span>','неравномерное движение'],
-        ['<span class="obj">v(t): на нуле</span>','тело покоится']],num:[]}
+        ['<span class="obj">v(t): на нуле</span>','тело покоится']],num:[]},
+      {k:"nb",term:"Отрицательная скорость",text:" — скорость меньше нуля, когда тело движется <b>против положительного направления оси</b>. Знак скорости задаёт направление, а не «величину пути»."},
+      {k:"widget",w:"negv"},
+      {k:"co",tone:"cyan",title:"Путь не убывает, координата — может",text:"При v &lt; 0 координата x уменьшается (тело идёт назад), но путь s продолжает расти: он накапливает модуль скорости. Поэтому график s(t) никогда не убывает, а x(t) при отрицательной скорости — убывает."}
     ]},
     {id:"s3",acc:"acc-vio",kicker:"Вторая тема пары",title:"Инерция",blocks:[
       {k:"nb",term:"Инерция",text:" — явление <b>сохранения скорости</b> тела, если на него <b>не действуют другие тела</b> (или их действия компенсируются)."},
@@ -1307,7 +1310,8 @@ LESSONS.graphs={
         {n:"№6",diff:"качественная",dc:"d-qual",q:"Почему пассажиров качает вперёд при торможении автобуса?",sol:["По <b>инерции</b> тела пассажиров стремятся сохранить прежнюю скорость, пока автобус замедляется."]},
         {n:"№7",diff:"качественная",dc:"d-qual",q:"Шайба скользит по льду почти равномерно. Почему она всё же останавливается?",sol:["На неё действуют <b>трение и сопротивление воздуха</b> — другие тела меняют её скорость."]},
         {n:"№8",diff:"повышенная",dc:"d-hard",q:"На v(t) тело: 0–2 с скорость 2 м/с, 2–5 с скорость 4 м/с. Найди весь путь.",sol:["Площади двух прямоугольников: 2·2 и 4·3."],lines:["s = 4 + 12 = <b>16 м</b>"],ans:"16 м"},
-        {n:"№9",diff:"качественная",dc:"d-qual",q:"Мяч катится по траве и останавливается. Нарушается ли инерция?",sol:["Нет: инерция — сохранение скорости <b>без действия</b> тел. Здесь действует трение, поэтому скорость меняется."]}]},
+        {n:"№9",diff:"качественная",dc:"d-qual",q:"Мяч катится по траве и останавливается. Нарушается ли инерция?",sol:["Нет: инерция — сохранение скорости <b>без действия</b> тел. Здесь действует трение, поэтому скорость меняется."]},
+        {n:"№10",diff:"качественная",dc:"d-qual",q:"На v(t) три участка: v > 0, v = 0, v < 0. Что происходит с координатой x и путём s на каждом?",sol:["v > 0: x растёт, s растёт. v = 0: x и s постоянны. v < 0: x убывает, s всё равно растёт."]}]},
       {k:"blitz",items:[
         {q:"Вид графика s(t) при равномерном движении?",a:"прямая из начала координат."},
         {q:"Что даёт наклон s(t)?",a:"скорость."},
@@ -1317,10 +1321,12 @@ LESSONS.graphs={
         {q:"Что такое инерция?",a:"сохранение скорости без действия других тел."},
         {q:"Когда меняется скорость тела?",a:"при действии других тел."},
         {q:"s(t) горизонтальная — что это?",a:"тело покоится."},
-        {q:"Почему пыль выбивают из ковра?",a:"пылинки по инерции остаются на месте при резком движении ковра."}]}
+        {q:"Почему пыль выбивают из ковра?",a:"пылинки по инерции остаются на месте при резком движении ковра."},
+        {q:"Что значит v < 0 на графике скорости?",a:"движение против положительного направления оси."},
+        {q:"Может ли график пути s(t) убывать?",a:"нет: путь только накапливается."}]}
     ]},
     {id:"s6",acc:"acc-brass",kicker:"Итоги · ДЗ",title:"Главные выводы урока",blocks:[
-      {k:"fin",check:["График s(t) равномерного движения — прямая из O; наклон = скорость.","График v(t) равномерного движения — горизонтальная прямая; площадь под ней = путь.","График — не траектория.","Инерция — сохранение скорости без действия других тел.","Скорость меняется только при действии других тел.","Читать график: подписи осей → вид линии → наклон/площадь → единицы."],
+      {k:"fin",check:["График s(t) равномерного движения — прямая из O; наклон = скорость.","График v(t) равномерного движения — горизонтальная прямая; площадь под ней = путь.","График — не траектория.","Инерция — сохранение скорости без действия других тел.","Скорость меняется только при действии других тел.","Читать график: подписи осей → вид линии → наклон/площадь → единицы.","v < 0 — движение против оси: x(t) убывает, s(t) продолжает расти."],
        kw:["график","s(t)","v(t)","наклон","площадь","инерция","действие тел"],
        hw:[{text:"Прочитать параграфы <b>«Графики движения и скорости»</b> и <b>«Инерция»</b>; выучить определения."},{text:"По графику s(t) через (5 с; 20 м) найди скорость и путь за 8 с. <i>(ответ: 4 м/с; 32 м)</i>"},{text:"Привести 2 примера инерции из жизни и объяснить, какие тела действуют."},{opt:true,text:"Нарисовать в тетради графики s(t) и v(t) для движения со скоростью 3 м/с за 6 с."}]}
     ]}
@@ -1976,6 +1982,7 @@ function widgetHTML(t){
   if(t==="graphsv")return graphsvHTML();
   if(t==="graphread")return graphreadHTML();
   if(t==="convcheck")return convcheckHTML();
+  if(t==="negv")return negvHTML();
   if(t==="timecheck")return timecheckHTML();
   if(t==="slope")return slopeHTML();
   if(t==="inertiademo")return inertiademoHTML();
@@ -2006,6 +2013,7 @@ function mountWidget(t,root){
   if(t==="graphsv")return mountGraphSV(root);
   if(t==="graphread")return mountGraphRead(root);
   if(t==="convcheck")return mountConvCheck(root);
+  if(t==="negv")return mountNegV(root);
   if(t==="timecheck")return mountTimeCheck(root);
   if(t==="slope")return mountSlope(root);
   if(t==="inertiademo")return mountInertiaDemo(root);
@@ -2106,6 +2114,48 @@ function speedHTML(){
   +'<div class="dn-out" id="spOut"></div><div class="dn-id" id="spId"></div>'
   +'<div class="w-ctrl"><button class="sbtn sp-ex" data-s="900" data-t="10" data-su="m" data-tu="min">пешеход</button><button class="sbtn sp-ex" data-s="18" data-t="1" data-su="km" data-tu="h">велосипедист</button><button class="sbtn sp-ex" data-s="72" data-t="1" data-su="km" data-tu="h">авто 72 км/ч</button></div>'
   +'<div class="w-hint"><b>Переводы:</b> 1 м/с = 3,6 км/ч. Меняй единицы — значение пересчитается автоматически.</div></div>';
+}
+function negvHTML(){
+  return '<div class="widget">'+wHead("ДЕМО · ОТРИЦАТЕЛЬНАЯ СКОРОСТЬ: v(t), s(t), x(t)")
+  +'<svg class="stage" viewBox="0 0 460 230" role="img" aria-label="Три участка: скорость положительна, нуль, отрицательна; путь не убывает, координата убывает">'
+  +'<line x1="168" y1="10" x2="168" y2="205" stroke="#8B96AD" stroke-width="0.8" stroke-dasharray="3 4" opacity=".35"/>'
+  +'<line x1="264" y1="10" x2="264" y2="205" stroke="#8B96AD" stroke-width="0.8" stroke-dasharray="3 4" opacity=".35"/>'
+  +'<line x1="40" y1="40" x2="420" y2="40" stroke="#5E6C88" stroke-width="1.2"/><line x1="40" y1="10" x2="40" y2="70" stroke="#5E6C88" stroke-width="1.2"/><text x="8" y="20" font-size="9" fill="#8B96AD">v, м/с</text>'
+  +'<polyline points="40,16 168,16 168,40 264,40 264,64 392,64" fill="none" stroke="#46E0A6" stroke-width="2"/>'
+  +'<line x1="40" y1="120" x2="420" y2="120" stroke="#5E6C88" stroke-width="1.2"/><line x1="40" y1="75" x2="40" y2="125" stroke="#5E6C88" stroke-width="1.2"/><text x="8" y="85" font-size="9" fill="#8B96AD">s, м</text>'
+  +'<polyline points="40,120 168,100 264,100 392,80" fill="none" stroke="#F5B841" stroke-width="2"/>'
+  +'<line x1="40" y1="200" x2="420" y2="200" stroke="#5E6C88" stroke-width="1.2"/><line x1="40" y1="155" x2="40" y2="205" stroke="#5E6C88" stroke-width="1.2"/><text x="8" y="165" font-size="9" fill="#8B96AD">x, м</text>'
+  +'<polyline points="40,200 168,180 264,180 392,200" fill="none" stroke="#7C8CFF" stroke-width="2"/>'
+  +'<line x1="40" y1="215" x2="420" y2="215" stroke="#5E6C88" stroke-width="1.2"/><text x="420" y="228" font-size="9" fill="#8B96AD">t, с</text>'
+  +'<text x="40" y="228" font-size="8.5" fill="#8B96AD" text-anchor="middle">0</text><text x="168" y="228" font-size="8.5" fill="#8B96AD" text-anchor="middle">4</text><text x="264" y="228" font-size="8.5" fill="#8B96AD" text-anchor="middle">7</text><text x="392" y="228" font-size="8.5" fill="#8B96AD" text-anchor="middle">11</text>'
+  +'<line id="ngSync" x1="40" y1="10" x2="40" y2="205" stroke="#EDF1F9" stroke-width="0.8" opacity=".4"/>'
+  +'<circle id="ngV" cx="40" cy="16" r="4.5" fill="#46E0A6"/><circle id="ngS" cx="40" cy="120" r="4.5" fill="#F5B841"/><circle id="ngX" cx="40" cy="200" r="4.5" fill="#7C8CFF"/></svg>'
+  +'<div class="readouts"><div class="ro"><small>t</small><b id="ngT">0 с</b></div><div class="ro gr"><small>v</small><b id="ngVo">2 м/с</b></div><div class="ro br"><small>Путь s</small><b id="ngSo">0 м</b></div><div class="ro"><small>Координата x</small><b id="ngXo">0 м</b></div></div>'
+  +'<div class="w-status" id="ngStatus">Участок 1 (v = +2): координата растёт, путь растёт. Участок 2 (v = 0): тело стоит, оба графика горизонтальны. Участок 3 (v = −2): координата убывает, а путь продолжает расти. Демо крутится само.</div>'
+  +'<div class="w-hint"><b>Смысл:</b> знак скорости — направление. При v &lt; 0 тело идёт против оси: x(t) убывает. Но путь s(t) накапливает модуль скорости и <b>никогда не убывает</b>.</div></div>';
+}
+function mountNegV(root){
+  var q=function(s){return root.querySelector(s)};
+  var t=0,last=null,raf=null,dead=false,hold=0;
+  function fmt(x){return (Math.round(x*10)/10).toString().replace(".",",")}
+  function vals(t){var v=t<4?2:t<7?0:-2;var x=t<4?2*t:t<7?8:8-2*(t-7);var s=t<4?2*t:t<7?8:8+2*(t-7);return [v,x,s];}
+  function draw(){
+    var r=vals(t),v=r[0],x=r[1],s=r[2];var px=40+t*32;
+    q("#ngSync").setAttribute("x1",px);q("#ngSync").setAttribute("x2",px);
+    q("#ngV").setAttribute("cx",px);q("#ngV").setAttribute("cy",40-v*12);
+    q("#ngS").setAttribute("cx",px);q("#ngS").setAttribute("cy",120-s*2.5);
+    q("#ngX").setAttribute("cx",px);q("#ngX").setAttribute("cy",200-x*2.5);
+    q("#ngT").textContent=fmt(t)+" с";q("#ngVo").textContent=fmt(v)+" м/с";
+    q("#ngSo").textContent=fmt(s)+" м";q("#ngXo").textContent=fmt(x)+" м";
+    q("#ngStatus").textContent=t<4?"Участок 1: v = +2 м/с — тело идёт по оси, координата и путь растут.":t<7?"Участок 2: v = 0 — тело стоит; s и x не меняются (горизонтальные участки).":"Участок 3: v = −2 м/с — тело идёт против оси: координата убывает, а путь продолжает расти.";
+  }
+  if(reduced){t=11;draw();return {destroy:function(){}}}
+  function loop(ts){if(dead)return;if(last===null)last=ts;var dt=Math.min(.05,(ts-last)/1000);last=ts;
+    if(hold>0){hold-=dt;if(hold<=0){t=0;draw();}}
+    else{t+=dt*1.5;if(t>=11){t=11;draw();hold=1.4;}else draw();}
+    raf=requestAnimationFrame(loop);}
+  draw();raf=requestAnimationFrame(loop);
+  return {destroy:function(){dead=true;if(raf)cancelAnimationFrame(raf)}};
 }
 function convcheckHTML(){
   return '<div class="widget">'+wHead("ТРЕНАЖЁР · ПЕРЕВЕДИ ЕДИНИЦЫ")
