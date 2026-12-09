@@ -2303,6 +2303,8 @@ function coordpathHTML(){
   +'<line x1="20" y1="70" x2="436" y2="70" stroke="#5E6C88" stroke-width="1.4"/><path d="M436 70 l-8 -4 v8 z" fill="#5E6C88"/>'+ticks
   +'<text x="230" y="88" font-size="9" fill="#46E0A6" text-anchor="middle">O</text><text x="440" y="60" font-size="9" fill="#8B96AD">x, м</text>'
   +'<polyline id="cpTrace" points="" fill="none" stroke="#F5B841" stroke-width="1.6" opacity=".8"/>'
+  +'<polyline id="cpTrace2" points="" fill="none" stroke="#F5B841" stroke-width="1.6" opacity=".8"/>'
+  +'<text x="360" y="41" font-size="8" fill="#8B96AD">обратно</text><text x="360" y="50" font-size="8" fill="#8B96AD">туда</text>'
   +'<circle id="cpDot" cx="230" cy="70" r="5" fill="#F5B841"/></svg>'
   +'<div class="readouts"><div class="ro"><small>Координата x</small><b id="cpX">0 м</b></div><div class="ro br"><small>Путь s</small><b>7 м</b></div><div class="ro gr"><small>Изменение x − x₀</small><b>−1 м</b></div></div>'
   +'<div class="w-status">Тело идёт от O на +3 м, затем назад на 4 м и оказывается в x = −1 м. Путь = 3 + 4 = 7 м, а изменение координаты = −1 м. Это разные величины! Демо крутится само.</div>'
@@ -2310,18 +2312,19 @@ function coordpathHTML(){
 }
 function mountCoordPath(root){
   var q=function(s){return root.querySelector(s)};
-  var t=0,last=null,raf=null,dead=false,hold=0,pts=[];
+  var t=0,last=null,raf=null,dead=false,hold=0,ptsF=[],ptsR=[];
   function fmt(x){return (Math.round(x*10)/10).toString().replace(".",",")}
+  function setTraces(){q("#cpTrace").setAttribute("points",ptsF.join(" "));q("#cpTrace2").setAttribute("points",ptsR.join(" "));}
   function draw(){
-    var x=t<=3?t:3-(t-3);
-    var px=230+x*40;
+    var fwd=t<=3;var x=fwd?t:3-(t-3);
+    var px=230+x*40;var y=fwd?46:38;
     q("#cpDot").setAttribute("cx",px.toFixed(1));
-    pts.push(px.toFixed(1)+",46");q("#cpTrace").setAttribute("points",pts.join(" "));
+    (fwd?ptsF:ptsR).push(px.toFixed(1)+","+y);setTraces();
     q("#cpX").textContent=fmt(x)+" м";
   }
-  if(reduced){t=7;draw();return {destroy:function(){}}}
+  if(reduced){ptsF=["230,46","350,46"];ptsR=["350,38","190,38"];setTraces();q("#cpDot").setAttribute("cx","190");q("#cpX").textContent="-1 м";return {destroy:function(){}}}
   function loop(ts){if(dead)return;if(last===null)last=ts;var dt=Math.min(.05,(ts-last)/1000);last=ts;
-    if(hold>0){hold-=dt;if(hold<=0){t=0;pts=[];q("#cpTrace").setAttribute("points","");draw();}}
+    if(hold>0){hold-=dt;if(hold<=0){t=0;ptsF=[];ptsR=[];setTraces();draw();}}
     else{t+=dt*1;if(t>=7){t=7;draw();hold=1.2;}else draw();}
     raf=requestAnimationFrame(loop);}
   draw();raf=requestAnimationFrame(loop);
