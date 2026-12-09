@@ -1052,6 +1052,73 @@ LESSONS.speed={
   ]
 };
 
+LESSONS.units={
+  grad:"м/с ↔ км/ч · расчёт пути",heroWidget:"conv",
+  goals:["<b>Знать:</b> единицы скорости (м/с — СИ, км/ч), правило 1 м/с = 3,6 км/ч; формулу пути s = v·t.","<b>Уметь:</b> переводить м/с ↔ км/ч, приводить v и t к СИ и рассчитывать путь; замечать ловушки единиц.","<b>Понимать:</b> коэффициент 3,6 = 3600/1000; прежде чем считать, все величины — в одних (СИ) единицах."],
+  sections:[
+    {id:"s0",acc:"acc-cyan",kicker:"Актуализация",title:"Опора: скорость и её единицы",blocks:[
+      {k:"facts",items:["Скорость равномерного движения: v = s/t — путь за единицу времени.","Единица скорости складывается из единиц пути и времени: метр/секунда (м/с), километр/час (км/ч).","В СИ скорость измеряют в <b>м/с</b>; км/ч — внесистемная, но привычная для транспорта."]},
+      {k:"p",text:"Вопрос классу: автобус едет 72 км/ч, а велосипедист 20 м/с. Кто быстрее? Чтобы сравнить, единицы нужно привести к одним."}
+    ]},
+    {id:"s1",acc:"acc-ind",kicker:"Основная теория · записать",title:"Единицы скорости. Перевод м/с ↔ км/ч",blocks:[
+      {k:"nb",term:"Единицы скорости",text:" — <b>метр в секунду (м/с)</b> в СИ и <b>километр в час (км/ч)</b> в быту и транспорте. Обе показывают путь за единицу времени."},
+      {k:"nb",term:"Правило перевода",text:" — <b>1 м/с = 3,6 км/ч.</b> м/с → км/ч: <b>умножаем на 3,6</b>; км/ч → м/с: <b>делим на 3,6</b>."},
+      {k:"widget",w:"conv"},
+      {k:"widget",w:"why36"},
+      {k:"co",tone:"cyan",title:"Откуда 3,6",text:"При 1 м/с за 1 с тело проходит 1 м. В часе 3600 с → за час 3600 м. В километре 1000 м → 3600 м = 3,6 км. Значит 1 м/с = 3,6 км/ч, а коэффициент 3,6 = 3600/1000."},
+      {k:"f",items:[{t:"72 км/ч = 20 м/с"},{t:"54 км/ч = 15 м/с"},{t:"5 м/с = 18 км/ч"},{t:"36 км/ч = 10 м/с"},{t:"90 км/ч = 25 м/с"}]}
+    ]},
+    {id:"s2",acc:"acc-cyan",kicker:"Вторая тема пары",title:"Расчёт пути при равномерном движении",blocks:[
+      {k:"nb",term:"Расчёт пути",text:" — из формулы скорости v = s/t получаем <b>s = v·t</b>: путь равен скорости, умноженной на время."},
+      {k:"f",items:[{t:"s = v · t"},{t:"v = s / t"},{t:"t = s / v"}]},
+      {k:"co",tone:"brass",title:"Сначала — СИ",text:"Прежде чем умножать, переведи скорость в <b>м/с</b>, а время в <b>с</b>. Тогда путь получится в <b>метрах</b>. Иначе ответ будет в «смешанных» единицах и неверным."},
+      {k:"widget",w:"pathcalc"},
+      {k:"co",tone:"red",title:"Ловушка единиц",text:"Нельзя умножать <b>км/ч на секунды</b> или <b>м/с на часы</b> напрямую: 36 км/ч · 20 с ≠ 720 м. Сначала 36 км/ч = 10 м/с, затем 10 · 20 = 200 м."}
+    ]},
+    {id:"s3",acc:"acc-vio",kicker:"Опорные таблицы",title:"Единицы пути и времени",blocks:[
+      {k:"table",head:["Путь","В метрах"],rows:[
+        ['<span class="obj">Километр (км)</span>',"1000 м"],
+        ['<span class="obj">Метр (м) · СИ</span>',"1 м"],
+        ['<span class="obj">Сантиметр (см)</span>',"0,01 м"],
+        ['<span class="obj">Миллиметр (мм)</span>',"0,001 м"]],num:[1]},
+      {k:"table",head:["Время","В секундах"],rows:[
+        ['<span class="obj">Час (ч)</span>',"3600 с"],
+        ['<span class="obj">Минута (мин)</span>',"60 с"],
+        ['<span class="obj">Секунда (с) · СИ</span>',"1 с"]],num:[1]},
+      {k:"co",tone:"cyan",title:"Памятка перевода времени",text:"ч → мин: ×60; мин → с: ×60; ч → с: ×3600. Обратно — делим. Время почти всегда приходится переводить в секунды."}
+    ]},
+    {id:"s4",acc:"acc-brass",kicker:"Прикидка и сравнение",title:"Сравниваем и прикидываем",blocks:[
+      {k:"facts",items:["Чтобы сравнить скорости, приведи их к <b>одним единицам</b> (удобно м/с).","Опорная пара для прикидок: <b>72 км/ч = 20 м/с</b>; от неё легко считать вдвое/втрое.","Пешеход ≈ 1,5 м/с (≈5 км/ч); велосипед ≈ 5 м/с (≈18 км/ч); автомобиль в городе ≈ 15 м/с (≈54 км/ч).","Прикидка порядка: 10 м/с за 1 мин (60 с) даёт ≈600 м — полезно проверять ответ на разумность."]},
+      {k:"co",tone:"brass",title:"Проверяй ответ",text:"Если получилось «пешеход прошёл 5 км за минуту» — где-то ошибка в единицах. Прикидка порядка величины спасает от ловушек перевода."}
+    ]},
+    {id:"s5",acc:"acc-green",kicker:"Закрепление",title:"Задачи и блиц",blocks:[
+      {k:"tasks",items:[
+        {n:"№1",diff:"база",dc:"d-base",q:"Переведи <b>54 км/ч</b> в м/с.",sol:["км/ч → м/с: ÷3,6."],lines:["54 / 3,6 = <b>15 м/с</b>"],ans:"15 м/с"},
+        {n:"№2",diff:"база",dc:"d-base",q:"Переведи <b>25 м/с</b> в км/ч.",sol:["м/с → км/ч: ×3,6."],lines:["25 · 3,6 = <b>90 км/ч</b>"],ans:"90 км/ч"},
+        {n:"№3",diff:"база",dc:"d-base",q:"Автобус едет <b>72 км/ч</b>. Какой путь он пройдёт за <b>10 мин</b>?",sol:["СИ: v = 20 м/с; t = 600 с."],lines:["s = 20 · 600 = 12000 м = <b>12 км</b>"],ans:"12 км"},
+        {n:"№4",diff:"база",dc:"d-base",q:"Велосипедист едет <b>5 м/с</b>. Путь за <b>2 мин</b>?",sol:["t = 120 с."],lines:["s = 5 · 120 = <b>600 м</b>"],ans:"600 м"},
+        {n:"№5",diff:"повышенная",dc:"d-hard",q:"Поезд идёт <b>90 км/ч</b>. Путь за <b>40 мин</b>?",sol:["v = 25 м/с; t = 2400 с."],lines:["s = 25 · 2400 = 60000 м = <b>60 км</b>"],ans:"60 км"},
+        {n:"№6",diff:"ловушка",dc:"d-trap",q:"Ученик посчитал: 36 км/ч · 20 с = 720 м. Найди ошибку и верный путь.",sol:["Нельзя умножать км/ч на с. Переведи: 36 км/ч = 10 м/с."],lines:["s = 10 · 20 = <b>200 м</b>, а не 720 м"],ans:"200 м"},
+        {n:"№7",diff:"качественная",dc:"d-qual",q:"Почему 1 м/с = 3,6 км/ч? Объясни через путь за час.",sol:["За 1 ч = 3600 с при 1 м/с тело проходит 3600 м = 3,6 км → 3,6 км/ч."]},
+        {n:"№8",diff:"повышенная",dc:"d-hard",q:"Кто быстрее: <b>15 м/с</b> или <b>50 км/ч</b>?",sol:["Приведи к м/с: 50 / 3,6 ≈ 13,9 м/с."],lines:["15 м/с &gt; 13,9 м/с → <b>первый быстрее</b>"],ans:"15 м/с"}]},
+      {k:"blitz",items:[
+        {q:"Единица скорости в СИ?",a:"метр в секунду (м/с)."},
+        {q:"1 м/с — сколько км/ч?",a:"3,6 км/ч."},
+        {q:"м/с → км/ч?",a:"умножить на 3,6."},
+        {q:"км/ч → м/с?",a:"разделить на 3,6."},
+        {q:"Формула пути при равномерном движении?",a:"s = v·t."},
+        {q:"Что сделать перед расчётом пути?",a:"перевести v в м/с и t в с."},
+        {q:"72 км/ч — сколько м/с?",a:"20 м/с."},
+        {q:"Можно ли умножать км/ч на секунды?",a:"Нет: сначала привести к одним (СИ) единицам."}]}
+    ]},
+    {id:"s6",acc:"acc-brass",kicker:"Итоги · ДЗ",title:"Главные выводы урока",blocks:[
+      {k:"fin",check:["Единицы скорости: м/с (СИ) и км/ч; 1 м/с = 3,6 км/ч.","м/с → км/ч: ×3,6; км/ч → м/с: ÷3,6; коэффициент 3,6 = 3600/1000.","Путь при равномерном движении: s = v·t.","Перед расчётом — v в м/с, t в с; тогда s в метрах.","Сравнивать скорости и проверять ответ — в одних единицах и по порядку величины."],
+       kw:["м/с","км/ч","перевод","3,6","путь","s = v·t","СИ"],
+       hw:[{text:"Прочитать параграф <b>«Единицы скорости. Перевод единиц скорости. Расчёт пути»</b>; выучить правило и формулу."},{text:"Перевести: <b>108 км/ч</b> в м/с; <b>12 м/с</b> в км/ч. <i>(ответы: 30 м/с; 43,2 км/ч)</i>"},{text:"Задача: v = 54 км/ч, t = 20 мин. Найди путь. <i>(ответ: 18 км)</i>"},{opt:true,text:"Прикинуть по дороге в школу: свою скорость в м/с и км/ч и путь за 10 мин."}]}
+    ]}
+  ]
+};
+
 LESSONS.inertia={
   grad:"взаимодействие тел",heroWidget:"inertia",
   goals:["<b>Знать:</b> определения инерции и инертности; что взаимодействие меняет скорости обоих тел.","<b>Уметь:</b> объяснять явления инерции, сравнивать массы по скоростям.","<b>Понимать:</b> инерция — явление, а не сила."],
@@ -1318,7 +1385,7 @@ LESSONS.mass.sections=LESSONS.mass.sections.slice(0,-1).concat(_mp).concat(LESSO
 function seedRecords(){return [
   {id:"motion",title:"Механическое движение. Тело отсчёта. Относительность движения",chapter:"motion",type:"new",status:"ready",date:"2026-10-10",minutes:45,fav:false,terms:["движение", "тело отсчёта", "относительность"],goals:["Определения движения и тела отсчёта", "Относительность движения и покоя"],formulas:["s — путь, [s] = м"]},
   {id:"speed",title:"Траектория и путь. Прямолинейное движение → Равномерное движение. Скорость",chapter:"motion",type:"new",status:"ready",date:"2026-10-17",minutes:45,fav:true,terms:["траектория", "путь", "скорость"],goals:["Траектория и путь; прямолинейное движение", "Скорость равномерного движения v = s/t"],formulas:["v = s/t"]},
-  {id:"units",title:"Единицы скорости. Перевод единиц скорости → Расчёт пути при равномерном движении",chapter:"motion",type:"new",status:"planned",date:"2026-10-24",minutes:45,fav:false,terms:["м/с", "км/ч", "расчёт пути"],goals:["Переводы м/с ↔ км/ч", "Расчёт пути s = vt"],formulas:["s = vt"]},
+  {id:"units",title:"Единицы скорости. Перевод единиц скорости → Расчёт пути при равномерном движении",chapter:"motion",type:"new",status:"ready",date:"2026-10-24",minutes:45,fav:false,terms:["м/с", "км/ч", "3,6", "расчёт пути"],goals:["Переводы м/с ↔ км/ч (1 м/с = 3,6 км/ч)", "Расчёт пути s = v·t в СИ"],formulas:["s = v·t","1 м/с = 3,6 км/ч"]},
   {id:"time",title:"Расчёт времени движения",chapter:"motion",type:"new",status:"planned",date:"2026-11-07",minutes:45,fav:false,terms:["время", "t = s/v"],goals:["Нахождение времени t = s/v"],formulas:["t = s/v"]},
   {id:"avgcoord",title:"Средняя скорость → Координата тела. Описание положения тела",chapter:"motion",type:"new",status:"planned",date:"2026-11-14",minutes:45,fav:false,terms:["средняя скорость", "координата"],goals:["Средняя скорость = весь путь / всё время", "Координата и ось отсчёта"],formulas:["v ср = s общ / t общ"]},
   {id:"graphs",title:"Графики движения и скорости. Контроль основных навыков → Инерция. Изменение скорости тела и действие других тел",chapter:"motion",type:"practice",status:"planned",date:"2026-11-21",minutes:45,fav:false,terms:["графики", "инерция"],goals:["Чтение графиков s(t) и v(t)", "Явление инерции"],formulas:[]},
@@ -1694,6 +1761,9 @@ function widgetHTML(t){
   if(t==="relativity")return relativityHTML();
   if(t==="drop")return dropHTML();
   if(t==="trains")return trainsHTML();
+  if(t==="conv")return convHTML();
+  if(t==="pathcalc")return pathcalcHTML();
+  if(t==="why36")return why36HTML();
   return "";
 }
 function mountWidget(t,root){
@@ -1708,6 +1778,9 @@ function mountWidget(t,root){
   if(t==="relativity")return mountRelativity(root);
   if(t==="drop")return mountDrop(root);
   if(t==="trains")return mountTrains(root);
+  if(t==="conv")return mountConv(root);
+  if(t==="pathcalc")return mountPath(root);
+  if(t==="why36")return mountWhy36(root);
   return null;
 }
 function destroyWidgets(){widgets.forEach(function(w){if(w&&w.destroy)w.destroy()});widgets=[]}
@@ -1799,6 +1872,104 @@ function speedHTML(){
   +'<div class="dn-out" id="spOut"></div><div class="dn-id" id="spId"></div>'
   +'<div class="w-ctrl"><button class="sbtn sp-ex" data-s="900" data-t="10" data-su="m" data-tu="min">пешеход</button><button class="sbtn sp-ex" data-s="18" data-t="1" data-su="km" data-tu="h">велосипедист</button><button class="sbtn sp-ex" data-s="72" data-t="1" data-su="km" data-tu="h">авто 72 км/ч</button></div>'
   +'<div class="w-hint"><b>Переводы:</b> 1 м/с = 3,6 км/ч. Меняй единицы — значение пересчитается автоматически.</div></div>';
+}
+function convHTML(){
+  return '<div class="widget">'+wHead("ТРЕНАЖЁР · ПЕРЕВОД М/С ↔ КМ/Ч")
+  +'<div class="w-controls"><label class="wc"><span>Значение</span><input id="cvVal" type="number" value="20" step="any"></label>'
+  +'<div class="wc"><span>Исходная единица</span><div class="seg"><button id="cvMs" class="on">м/с</button><button id="cvKmh">км/ч</button></div></div></div>'
+  +'<div class="readouts"><div class="ro"><small>м/с</small><b id="cvMsOut">20</b></div><div class="ro br"><small>км/ч</small><b id="cvKmhOut">72</b></div><div class="ro gr"><small>Правило</small><b id="cvRule">× 3,6</b></div></div>'
+  +'<div class="w-hint"><b>Правило:</b> м/с → км/ч — умножаем на 3,6; км/ч → м/с — делим на 3,6. Меняй значение и единицу — вторая пересчитывается сразу.</div></div>';
+}
+function mountConv(root){
+  var q=function(s){return root.querySelector(s)};
+  var unit="ms";
+  function fmt(x){return (Math.round(x*1000)/1000).toString().replace(".",",")}
+  function upd(){
+    var v=parseFloat(q("#cvVal").value);if(!isFinite(v))v=0;
+    var ms=unit==="ms"?v:v/3.6, kmh=unit==="ms"?v*3.6:v;
+    q("#cvMsOut").textContent=fmt(ms);q("#cvKmhOut").textContent=fmt(kmh);
+    q("#cvRule").textContent=unit==="ms"?"× 3,6":"÷ 3,6";
+    q("#cvMs").classList.toggle("on",unit==="ms");q("#cvKmh").classList.toggle("on",unit==="kmh");
+  }
+  q("#cvVal").addEventListener("input",upd);
+  q("#cvMs").addEventListener("click",function(){unit="ms";upd()});
+  q("#cvKmh").addEventListener("click",function(){unit="kmh";upd()});
+  upd();return {destroy:function(){}};
+}
+function pathcalcHTML(){
+  var ticks="";for(var i=0;i<=10;i++){ticks+='<line x1="'+(30+i*40)+'" y1="36" x2="'+(30+i*40)+'" y2="44" stroke="#5E6C88" stroke-width="1"/><text id="pcT'+i+'" x="'+(30+i*40)+'" y="58" font-size="8.5" fill="#8B96AD" text-anchor="middle">'+i+'</text>';}
+  return '<div class="widget">'+wHead("ТРЕНАЖЁР · РАСЧЁТ ПУТИ s = v·t")
+  +'<div class="w-controls"><label class="wc"><span>Скорость v</span><input id="pvVal" type="number" value="5" step="any"></label>'
+  +'<label class="wc"><span>Единица v</span><select id="pvUnit"><option value="ms">м/с</option><option value="kmh">км/ч</option></select></label>'
+  +'<label class="wc"><span>Время t</span><input id="ptVal" type="number" value="10" step="any"></label>'
+  +'<label class="wc"><span>Единица t</span><select id="ptUnit"><option value="s">с</option><option value="min">мин</option><option value="h">ч</option></select></label></div>'
+  +'<svg class="stage" viewBox="0 0 460 64" role="img" aria-label="Числовая ось пути; точка проходит рассчитанный путь">'
+  +'<line x1="30" y1="40" x2="436" y2="40" stroke="#5E6C88" stroke-width="1.4"/><path d="M436 40 l-8 -4 v8 z" fill="#5E6C88"/>'+ticks
+  +'<text x="440" y="30" font-size="9" fill="#8B96AD">s, м</text><text x="26" y="30" font-size="9" fill="#8B96AD">O</text>'
+  +'<circle id="pcDot" cx="30" cy="40" r="5" fill="#F5B841"/><text id="pcLbl" x="30" y="20" font-size="9.5" fill="#F5B841" text-anchor="middle">s = 0 м</text></svg>'
+  +'<div class="readouts"><div class="ro br"><small>Путь s, м</small><b id="pcM">50</b></div><div class="ro"><small>Путь s, км</small><b id="pcKm">0,05</b></div><div class="ro gr"><small>v в СИ, м/с</small><b id="pcV">5</b></div><div class="ro gr"><small>t в СИ, с</small><b id="pcT">10</b></div></div>'
+  +'<div class="w-hint"><b>Порядок:</b> переведи v в м/с и t в с, затем s = v·t. Точка на оси показывает рассчитанный путь; шкала подстраивается под ответ.</div></div>';
+}
+function mountPath(root){
+  var q=function(s){return root.querySelector(s)};
+  var dot=q("#pcDot"),lbl=q("#pcLbl");
+  var target=0,cur=0,last=null,raf=null,dead=false;
+  function fmt(x){return (Math.round(x*1000)/1000).toString().replace(".",",")}
+  function niceMax(s){if(s<=0)return 10;var p=Math.pow(10,Math.floor(Math.log10(s)));var m=s/p;var n=m<=1?1:m<=2?2:m<=5?5:10;return n*p;}
+  function calc(){
+    var v=parseFloat(q("#pvVal").value)||0, t=parseFloat(q("#ptVal").value)||0;
+    var vSI=q("#pvUnit").value==="kmh"?v/3.6:v;
+    var tSI=q("#ptUnit").value==="h"?t*3600:q("#ptUnit").value==="min"?t*60:t;
+    var s=vSI*tSI;target=s;cur=0;
+    var max=niceMax(s);
+    for(var i=0;i<=10;i++){q("#pcT"+i).textContent=fmt(max*i/10);}
+    q("#pcM").textContent=fmt(s);q("#pcKm").textContent=fmt(s/1000);
+    q("#pcV").textContent=fmt(vSI);q("#pcT").textContent=fmt(tSI);
+    if(reduced){cur=target;draw();}
+  }
+  function draw(){
+    var max=niceMax(target);var x=30+(max>0?Math.min(1,cur/max):0)*400;
+    dot.setAttribute("cx",x.toFixed(1));lbl.setAttribute("x",x.toFixed(1));
+    lbl.textContent="s = "+fmt(cur)+" м";
+  }
+  function loop(ts){if(dead)return;if(last===null)last=ts;var dt=Math.min(.05,(ts-last)/1000);last=ts;
+    if(cur<target){cur=Math.min(target,cur+target*dt/1.2);draw();}
+    raf=requestAnimationFrame(loop);}
+  ["pvVal","pvUnit","ptVal","ptUnit"].forEach(function(id){q("#"+id).addEventListener("input",calc);q("#"+id).addEventListener("change",calc);});
+  calc();draw();if(!reduced)raf=requestAnimationFrame(loop);
+  return {destroy:function(){dead=true;if(raf)cancelAnimationFrame(raf)}};
+}
+function why36HTML(){
+  function axis(y,labels,unit){var s='<line x1="30" y1="'+y+'" x2="436" y2="'+y+'" stroke="#5E6C88" stroke-width="1.4"/><path d="M436 '+y+' l-8 -4 v8 z" fill="#5E6C88"/><text x="440" y="'+(y-10)+'" font-size="9" fill="#8B96AD">'+unit+'</text>';
+    for(var i=0;i<=6;i++){var x=30+i*67.7;s+='<line x1="'+x+'" y1="'+(y-4)+'" x2="'+x+'" y2="'+(y+4)+'" stroke="#5E6C88" stroke-width="1"/><text x="'+x+'" y="'+(y+16)+'" font-size="8.5" fill="#8B96AD" text-anchor="middle">'+labels[i]+'</text>';}return s;}
+  return '<div class="widget">'+wHead("ДЕМО · ОТКУДА БЕРЁТСЯ 3,6")
+  +'<svg class="stage" viewBox="0 0 460 120" role="img" aria-label="Две шкалы: метры и километры; точка проходит 3600 м = 3,6 км за 1 час при 1 м/с">'
+  +axis(40,["0","600","1200","1800","2400","3000","3600"],"s, м")
+  +axis(92,["0","0,6","1,2","1,8","2,4","3,0","3,6"],"s, км")
+  +'<line id="wLink" x1="30" y1="40" x2="30" y2="92" stroke="#8B96AD" stroke-width="1" stroke-dasharray="3 3"/>'
+  +'<circle id="wM" cx="30" cy="40" r="5" fill="#F5B841"/><circle id="wK" cx="30" cy="92" r="5" fill="#46E0A6"/></svg>'
+  +'<div class="readouts"><div class="ro"><small>Время t</small><b id="wT">0 с</b></div><div class="ro br"><small>Путь, м</small><b id="wMout">0</b></div><div class="ro gr"><small>Путь, км</small><b id="wKout">0</b></div></div>'
+  +'<div class="w-status">Скорость 1 м/с: за каждую секунду — 1 метр. За 1 час (3600 с) набегает 3600 м = 3,6 км. Поэтому 1 м/с = 3,6 км/ч. Демо крутится само (время ускорено).</div>'
+  +'<div class="w-hint"><b>Смысл:</b> коэффициент 3,6 — это 3600/1000: секунд в часе больше, чем метров в километре, ровно в 3,6 раза.</div></div>';
+}
+function mountWhy36(root){
+  var q=function(s){return root.querySelector(s)};
+  var t=0,last=null,raf=null,dead=false,hold=0;
+  function fmt(x){return (Math.round(x*100)/100).toString().replace(".",",")}
+  function draw(){
+    var x=30+(t/3600)*406;
+    q("#wM").setAttribute("cx",x.toFixed(1));q("#wK").setAttribute("cx",x.toFixed(1));
+    q("#wLink").setAttribute("x1",x.toFixed(1));q("#wLink").setAttribute("x2",x.toFixed(1));
+    q("#wT").textContent=Math.round(t)+" с = "+fmt(t/3600)+" ч";
+    q("#wMout").textContent=Math.round(t);q("#wKout").textContent=fmt(t/1000);
+  }
+  if(reduced){t=3600;draw();return {destroy:function(){}}}
+  function loop(ts){if(dead)return;if(last===null)last=ts;var dt=Math.min(.05,(ts-last)/1000);last=ts;
+    if(hold>0){hold-=dt;if(hold<=0){t=0;draw();}}
+    else{t+=dt*600;if(t>=3600){t=3600;draw();hold=1.2;}else draw();}
+    raf=requestAnimationFrame(loop);}
+  draw();raf=requestAnimationFrame(loop);
+  return {destroy:function(){dead=true;if(raf)cancelAnimationFrame(raf)}};
 }
 function trainsHTML(){
   var grid="";for(var x=110;x<=440;x+=30){grid+='<line x1="'+x+'" y1="30" x2="'+x+'" y2="155" stroke="#8B96AD" stroke-width="0.6" opacity=".12"/>';}
