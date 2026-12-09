@@ -1072,7 +1072,7 @@ LESSONS.units={
     {id:"s1",acc:"acc-ind",kicker:"Основная теория · записать",title:"Единицы скорости. Перевод м/с ↔ км/ч",blocks:[
       {k:"nb",term:"Единицы скорости",text:" — <b>метр в секунду (м/с)</b> в СИ и <b>километр в час (км/ч)</b> в быту и транспорте. Обе показывают путь за единицу времени."},
       {k:"nb",term:"Правило перевода",text:" — <b>1 м/с = 3,6 км/ч.</b> м/с → км/ч: <b>умножаем на 3,6</b>; км/ч → м/с: <b>делим на 3,6</b>."},
-      {k:"widget",w:"conv"},
+      {k:"widget",w:"convcheck"},
       {k:"widget",w:"why36"},
       {k:"co",tone:"cyan",title:"Откуда 3,6",text:"При 1 м/с за 1 с тело проходит 1 м. В часе 3600 с → за час 3600 м. В километре 1000 м → 3600 м = 3,6 км. Значит 1 м/с = 3,6 км/ч, а коэффициент 3,6 = 3600/1000."},
       {k:"f",items:[{t:"72 км/ч = 20 м/с"},{t:"54 км/ч = 15 м/с"},{t:"5 м/с = 18 км/ч"},{t:"36 км/ч = 10 м/с"},{t:"90 км/ч = 25 м/с"}]}
@@ -1140,7 +1140,7 @@ LESSONS.time={
       {k:"nb",term:"Расчёт времени",text:" — из формулы скорости v = s/t получаем <b>t = s/v</b>: время равно пути, делённому на скорость."},
       {k:"f",items:[{t:"t = s / v"},{t:"s = v · t"},{t:"v = s / t"}]},
       {k:"co",tone:"brass",title:"Сначала — одни единицы",text:"Переведи путь в <b>метры</b>, скорость в <b>м/с</b> — тогда время в <b>секундах</b>. Либо держи согласованную пару: км и км/ч дадут время в <b>часах</b>. Смешивать нельзя."},
-      {k:"widget",w:"timecalc"},
+      {k:"widget",w:"timecheck"},
       {k:"co",tone:"red",title:"Ловушка единиц и нуля",text:"2 км / 5 м/с ≠ 0,4 с: сначала 2 км = 2000 м, затем 2000/5 = 400 с. И помни: <b>скорость не может быть нулём</b> в этой формуле — на ноль делить нельзя (стоящее тело путь не пройдёт)."}
     ]},
     {id:"s2",acc:"acc-vio",kicker:"Единицы · переводы",title:"Единицы времени",blocks:[
@@ -1975,6 +1975,8 @@ function widgetHTML(t){
   if(t==="coordcheck")return coordcheckHTML();
   if(t==="graphsv")return graphsvHTML();
   if(t==="graphread")return graphreadHTML();
+  if(t==="convcheck")return convcheckHTML();
+  if(t==="timecheck")return timecheckHTML();
   if(t==="slope")return slopeHTML();
   if(t==="inertiademo")return inertiademoHTML();
   if(t==="avgdemo")return avgdemoHTML();
@@ -2003,6 +2005,8 @@ function mountWidget(t,root){
   if(t==="coordcheck")return mountCoordCheck(root);
   if(t==="graphsv")return mountGraphSV(root);
   if(t==="graphread")return mountGraphRead(root);
+  if(t==="convcheck")return mountConvCheck(root);
+  if(t==="timecheck")return mountTimeCheck(root);
   if(t==="slope")return mountSlope(root);
   if(t==="inertiademo")return mountInertiaDemo(root);
   if(t==="avgdemo")return mountAvg(root);
@@ -2102,6 +2106,75 @@ function speedHTML(){
   +'<div class="dn-out" id="spOut"></div><div class="dn-id" id="spId"></div>'
   +'<div class="w-ctrl"><button class="sbtn sp-ex" data-s="900" data-t="10" data-su="m" data-tu="min">пешеход</button><button class="sbtn sp-ex" data-s="18" data-t="1" data-su="km" data-tu="h">велосипедист</button><button class="sbtn sp-ex" data-s="72" data-t="1" data-su="km" data-tu="h">авто 72 км/ч</button></div>'
   +'<div class="w-hint"><b>Переводы:</b> 1 м/с = 3,6 км/ч. Меняй единицы — значение пересчитается автоматически.</div></div>';
+}
+function convcheckHTML(){
+  return '<div class="widget">'+wHead("ТРЕНАЖЁР · ПЕРЕВЕДИ ЕДИНИЦЫ")
+  +'<div class="w-status" id="ccTask">Переведи значение в другую единицу.</div>'
+  +'<div class="w-controls"><label class="wc"><span>Твой ответ</span><input id="ccVal" type="number" step="any" placeholder="число"></label>'
+  +'<div class="wc"><span>Действие</span><div class="seg"><button id="ccCheck">Проверить</button><button id="ccNew">Новый пример</button></div></div></div>'
+  +'<div class="readouts"><div class="ro"><small>Дано</small><b id="ccGiven">—</b></div><div class="ro br"><small>Найти</small><b id="ccTarget">—</b></div><div class="ro gr"><small>Верный ответ</small><b id="ccAns">—</b></div></div>'
+  +'<div class="w-hint"><b>Правило:</b> м/с → км/ч умножь на 3,6; км/ч → м/с раздели на 3,6. Округляй до десятых.</div></div>';
+}
+function mountConvCheck(root){
+  var q=function(s){return root.querySelector(s)};
+  var from="ms",val=20,ans=72;
+  function fmt(x){return (Math.round(x*10)/10).toString().replace(".",",")}
+  function place(){
+    from=Math.random()<0.5?"ms":"kmh";
+    var pool=from==="ms"?[2,5,10,15,20,25]:[18,36,54,72,90,108];
+    val=pool[Math.floor(Math.random()*pool.length)];
+    ans=from==="ms"?val*3.6:val/3.6;
+    q("#ccGiven").textContent=fmt(val)+(from==="ms"?" м/с":" км/ч");
+    q("#ccTarget").textContent=from==="ms"?"км/ч":"м/с";
+    q("#ccAns").textContent="—";q("#ccVal").value="";
+    var st=q("#ccTask");st.className="w-status";
+    st.textContent="Переведи "+fmt(val)+(from==="ms"?" м/с в км/ч":" км/ч в м/с")+". Введи ответ и нажми «Проверить».";
+  }
+  function check(){
+    var u=parseFloat(q("#ccVal").value);var st=q("#ccTask");
+    if(!isFinite(u)){st.className="w-status warn";st.textContent="Введи число.";return;}
+    var ok=Math.abs(u-ans)<0.05;
+    q("#ccAns").textContent=fmt(ans)+(from==="ms"?" км/ч":" м/с");
+    st.className="w-status "+(ok?"good":"bad");
+    st.textContent=ok?"Верно! "+fmt(val)+(from==="ms"?" м/с = ":" км/ч = ")+fmt(ans)+(from==="ms"?" км/ч":" м/с")+".":"Неверно: верный ответ "+fmt(ans)+(from==="ms"?" км/ч":" м/с")+". "+(from==="ms"?"Умножай на 3,6.":"Дели на 3,6.");
+  }
+  q("#ccCheck").addEventListener("click",check);
+  q("#ccNew").addEventListener("click",place);
+  q("#ccVal").addEventListener("keydown",function(e){if(e.key==="Enter")check();});
+  place();return {destroy:function(){}};
+}
+function timecheckHTML(){
+  return '<div class="widget">'+wHead("ТРЕНАЖЁР · НАЙДИ ВРЕМЯ")
+  +'<div class="w-status" id="tcTask">По пути и скорости найди время.</div>'
+  +'<div class="w-controls"><label class="wc"><span>Твоё время t, с</span><input id="tkVal" type="number" step="any" placeholder="число"></label>'
+  +'<div class="wc"><span>Действие</span><div class="seg"><button id="tkCheck">Проверить</button><button id="tkNew">Новый пример</button></div></div></div>'
+  +'<div class="readouts"><div class="ro"><small>Путь s</small><b id="tkS">—</b></div><div class="ro br"><small>Скорость v</small><b id="tkV">—</b></div><div class="ro gr"><small>Верное время</small><b id="tkAns">—</b></div></div>'
+  +'<div class="w-hint"><b>Формула:</b> t = s/v. Путь в метрах, скорость в м/с → время в секундах.</div></div>';
+}
+function mountTimeCheck(root){
+  var q=function(s){return root.querySelector(s)};
+  var s=600,v=2,ans=300;
+  function fmt(x){return (Math.round(x*10)/10).toString().replace(".",",")}
+  function place(){
+    var vs=[2,3,5,10];v=vs[Math.floor(Math.random()*vs.length)];
+    var ts=[60,120,300,600];var t=ts[Math.floor(Math.random()*ts.length)];
+    s=v*t;ans=t;
+    q("#tkS").textContent=fmt(s)+" м";q("#tkV").textContent=fmt(v)+" м/с";q("#tkAns").textContent="—";q("#tkVal").value="";
+    var st=q("#tcTask");st.className="w-status";
+    st.textContent="Путь "+fmt(s)+" м, скорость "+fmt(v)+" м/с. Найди время в секундах и нажми «Проверить».";
+  }
+  function check(){
+    var u=parseFloat(q("#tkVal").value);var st=q("#tcTask");
+    if(!isFinite(u)){st.className="w-status warn";st.textContent="Введи число.";return;}
+    var ok=Math.abs(u-ans)<0.05;
+    q("#tkAns").textContent=fmt(ans)+" с";
+    st.className="w-status "+(ok?"good":"bad");
+    st.textContent=ok?"Верно! t = s/v = "+fmt(s)+"/"+fmt(v)+" = "+fmt(ans)+" с.":"Неверно: t = s/v = "+fmt(s)+"/"+fmt(v)+" = "+fmt(ans)+" с.";
+  }
+  q("#tkCheck").addEventListener("click",check);
+  q("#tkNew").addEventListener("click",place);
+  q("#tkVal").addEventListener("keydown",function(e){if(e.key==="Enter")check();});
+  place();return {destroy:function(){}};
 }
 function graphreadHTML(){
   return '<div class="widget">'+wHead("ТРЕНАЖЁР · ПРОЧИТАЙ ГРАФИК s(t)")
