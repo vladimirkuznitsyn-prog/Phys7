@@ -1789,39 +1789,37 @@ function speedHTML(){
   +'<div class="w-hint"><b>Переводы:</b> 1 м/с = 3,6 км/ч. Меняй единицы — значение пересчитается автоматически.</div></div>';
 }
 function trainsHTML(){
-  var grid="";for(var x=20;x<=440;x+=30){grid+='<line x1="'+x+'" y1="20" x2="'+x+'" y2="130" stroke="#8B96AD" stroke-width="0.6" opacity=".12"/>';}
-  function lane(y,label){return '<line x1="20" y1="'+y+'" x2="440" y2="'+y+'" stroke="#5E6C88" stroke-width="1.2"/><text x="24" y="'+(y-6)+'" font-size="9" fill="#8B96AD">'+label+'</text>';}
+  var grid="";for(var x=110;x<=440;x+=30){grid+='<line x1="'+x+'" y1="30" x2="'+x+'" y2="155" stroke="#8B96AD" stroke-width="0.6" opacity=".12"/>';}
+  function lane(y,label){return '<text x="10" y="'+(y+3)+'" font-size="9.5" fill="#8B96AD">'+label+'</text><line x1="110" y1="'+y+'" x2="445" y2="'+y+'" stroke="#5E6C88" stroke-width="1.2"/>';}
   return '<div class="widget">'+wHead("ДЕМО · ИЛЛЮЗИЯ ВСТРЕЧНОГО ПОЕЗДА")
-  +'<svg class="stage" viewBox="0 0 460 150" role="img" aria-label="Перрон, твой поезд и соседний поезд; относительно друг друга поезда движутся, относительно перрона — только соседний">'
-  +grid+lane(40,"перрон")+lane(80,"твой поезд")+lane(120,"соседний поезд")
-  +'<g id="trP"><line x1="-5" y1="35" x2="5" y2="45" stroke="#46E0A6" stroke-width="2"/><line x1="-5" y1="45" x2="5" y2="35" stroke="#46E0A6" stroke-width="2"/></g>'
-  +'<g id="trA"><rect x="-30" y="72" width="60" height="12" fill="none" stroke="#7C8CFF" stroke-width="1.6"/></g>'
-  +'<g id="trB"><rect x="-30" y="112" width="60" height="12" fill="none" stroke="#F5B841" stroke-width="1.6"/></g>'
+  +'<svg class="stage" viewBox="0 0 460 170" role="img" aria-label="Три дорожки: перрон, твой поезд, соседний поезд; тела выровнены по общей шкале">'
+  +grid+lane(50,"перрон")+lane(95,"твой поезд")+lane(140,"соседний поезд")
+  +'<g id="trP"><line x1="125" y1="45" x2="135" y2="55" stroke="#46E0A6" stroke-width="2"/><line x1="125" y1="55" x2="135" y2="45" stroke="#46E0A6" stroke-width="2"/></g>'
+  +'<g id="trA"><rect x="100" y="89" width="60" height="12" fill="none" stroke="#7C8CFF" stroke-width="1.6"/></g>'
+  +'<g id="trB"><rect x="100" y="134" width="60" height="12" fill="none" stroke="#F5B841" stroke-width="1.6"/></g>'
   +'</svg>'
-  +'<div class="readouts"><div class="ro gr"><small>Твой ↔ перрон</small><b id="trAP">покоится</b></div><div class="ro br"><small>Соседний ↔ перрон</small><b id="trBP">движется</b></div><div class="ro"><small>Соседний ↔ твой</small><b id="trBA">движется</b></div><div class="ro"><small>Твой ↔ соседний</small><b id="trAB">движется</b></div></div>'
+  +'<div class="readouts"><div class="ro gr"><small>Твой поезд относительно перрона</small><b id="trAP">покоится</b></div><div class="ro br"><small>Соседний относительно перрона</small><b id="trBP">движется</b></div><div class="ro"><small>Соседний относительно твоего</small><b id="trBA">движется</b></div><div class="ro"><small>Твой относительно соседнего</small><b id="trAB">движется назад</b></div></div>'
   +'<div class="w-status" id="trStatus">Соседний поезд трогается. Относительно твоего он движется — и может казаться, что едет твой. Смотрим на перрон: относительно него движется только соседний.</div>'
   +'<div class="w-hint"><b>Смысл:</b> относительно друг друга оба поезда «движутся», но чтобы понять, кто едет на самом деле, нужно третье тело отсчёта — перрон (земля). Демо крутится само.</div></div>';
 }
 function mountTrains(root){
   var q=function(s){return root.querySelector(s)};
-  var gP=q("#trP"),gA=q("#trA"),gB=q("#trB");
-  var xB=60,last=null,raf=null,dead=false,hold=0;
+  var gB=q("#trB");
+  var xB=0,last=null,raf=null,dead=false,hold=0;
   function draw(){
-    gP.setAttribute("transform","translate(60,0)");
-    gA.setAttribute("transform","translate(60,0)");
     gB.setAttribute("transform","translate("+xB.toFixed(1)+",0)");
-    var moving=xB>60.5;
+    var moving=xB>0.5;
     q("#trAP").textContent="покоится";
     q("#trBP").textContent=moving?"движется":"покоится";
     q("#trBA").textContent=moving?"движется":"покоится";
-    q("#trAB").textContent=moving?"← движется":"покоится";
+    q("#trAB").textContent=moving?"движется назад":"покоится";
   }
   if(reduced){xB=200;draw();return {destroy:function(){}}}
   function loop(ts){
     if(dead)return;
     if(last===null)last=ts;var dt=Math.min(.05,(ts-last)/1000);last=ts;
-    if(hold>0){hold-=dt;if(hold<=0){xB=60;draw();}}
-    else{xB+=60*dt;if(xB>400){xB=400;draw();hold=1.0;}else draw();}
+    if(hold>0){hold-=dt;if(hold<=0){xB=0;draw();}}
+    else{xB+=60*dt;if(xB>280){xB=280;draw();hold=1.0;}else draw();}
     raf=requestAnimationFrame(loop);
   }
   draw();raf=requestAnimationFrame(loop);
