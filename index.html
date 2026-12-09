@@ -1671,6 +1671,45 @@ LESSONS.review={
   ]
 };
 
+function seedRecords(){return [
+  {id:"motion",title:"Механическое движение. Тело отсчёта. Относительность движения",chapter:"motion",type:"new",status:"ready",date:"2026-10-10",minutes:45,fav:false,terms:["движение", "тело отсчёта", "относительность"],goals:["Определения движения и тела отсчёта", "Относительность движения и покоя"],formulas:["s — путь, [s] = м"]},
+  {id:"speed",title:"Траектория и путь. Прямолинейное движение → Равномерное движение. Скорость",chapter:"motion",type:"new",status:"ready",date:"2026-10-17",minutes:45,fav:true,terms:["траектория", "путь", "скорость"],goals:["Траектория и путь; прямолинейное движение", "Скорость равномерного движения v = s/t"],formulas:["v = s/t"]},
+  {id:"units",title:"Единицы скорости. Перевод единиц скорости → Расчёт пути при равномерном движении",chapter:"motion",type:"new",status:"ready",date:"2026-10-24",minutes:45,fav:false,terms:["м/с", "км/ч", "3,6", "расчёт пути"],goals:["Переводы м/с ↔ км/ч (1 м/с = 3,6 км/ч)", "Расчёт пути s = v·t в СИ"],formulas:["s = v·t","1 м/с = 3,6 км/ч"]},
+  {id:"time",title:"Расчёт времени движения",chapter:"motion",type:"new",status:"ready",date:"2026-11-07",minutes:45,fav:false,terms:["время", "t = s/v", "с", "мин", "ч"],goals:["Расчёт времени t = s/v в одних единицах", "Переводы с ↔ мин ↔ ч"],formulas:["t = s/v"]},
+  {id:"avgcoord",title:"Средняя скорость → Координата тела. Описание положения тела",chapter:"motion",type:"new",status:"ready",date:"2026-11-14",minutes:45,fav:false,terms:["средняя скорость", "координата", "начало отсчёта", "путь"],goals:["Средняя скорость = весь путь / всё время", "Координата, ось O, путь и изменение координаты"],formulas:["v(ср) = s(весь) / t(всё)","x − x₀"]},
+  {id:"graphs",title:"Графики движения и скорости. Контроль основных навыков → Инерция. Изменение скорости тела и действие других тел",chapter:"motion",type:"practice",status:"ready",date:"2026-11-21",minutes:45,fav:false,terms:["графики", "s(t)", "v(t)", "инерция"],goals:["Чтение графиков s(t) и v(t): наклон и площадь", "Инерция и изменение скорости при действии тел"],formulas:["v = Δs/Δt","s = площадь под v(t)"]},
+  {id:"inertia",title:"Взаимодействие тел. Примеры взаимодействий → Инертность. Масса как мера инертности тела",chapter:"motion",type:"new",status:"ready",date:"2026-11-28",minutes:45,fav:false,terms:["взаимодействие", "инертность", "масса"],goals:["Примеры взаимодействий тел", "Масса — мера инертности"],formulas:["m₁/m₂ = v₂/v₁"]},
+  {id:"mass",title:"Измерение массы. Весы и эталоны массы → Решение задач на взаимодействие тел и массу",chapter:"motion",type:"new",status:"ready",date:"2026-12-05",minutes:45,fav:true,terms:["масса", "эталон", "весы", "задачи"],goals:["Правила взвешивания и эталоны", "Алгоритм задач на взаимодействие и массу"],formulas:["m = m(гирь) ± Δm", "m₁/m₂ = v₂/v₁"]},
+  {id:"density",title:"Плотность вещества → Единицы плотности. Перевод единиц плотности",chapter:"motion",type:"new",status:"ready",date:"2026-12-12",minutes:45,fav:true,terms:["плотность", "кг/м³", "г/см³"],goals:["Определение плотности ρ = m/V", "Переводы г/см³ ↔ кг/м³"],formulas:["ρ = m/V"]},
+  {id:"dcalc",title:"Определение плотности по массе и объёму → Нахождение массы по плотности и объёму",chapter:"motion",type:"practice",status:"ready",date:"2026-12-19",minutes:45,fav:false,terms:["плотность", "расчёт", "таблица"],goals:["Задачи на ρ = m/V и m = ρV", "Нахождение массы и объёма"],formulas:["m = ρV", "V = m/ρ"]},
+  {id:"review",title:"Обобщение по главе «Движение и взаимодействие»",chapter:"motion",type:"practice",status:"ready",date:"2026-12-26",minutes:45,fav:true,terms:["обобщение", "тест", "контрольная"],goals:["Повторение главы", "Итоговый тест 10 вопросов"],formulas:["все формулы главы"]},
+  {id:"force",title:"Сила. Графическое изображение силы",chapter:"forces",type:"new",status:"planned",date:"2026-12-26",minutes:45,fav:false,terms:["сила","ньютон","вектор"],goals:["Сила — мера взаимодействия"],formulas:["[F] = Н"]},
+  {id:"gravity",title:"Сила тяжести",chapter:"forces",type:"new",status:"planned",date:"2026-12-26",minutes:45,fav:false,terms:["сила тяжести","g"],goals:["Расчёт силы тяжести"],formulas:["F = mg"]},
+  {id:"weight",title:"Вес тела. Единицы силы",chapter:"forces",type:"new",status:"planned",date:"2027-01-09",minutes:45,fav:false,terms:["вес","опора"],goals:["Вес — сила давления"],formulas:["P = mg"]},
+  {id:"friction",title:"Сила трения",chapter:"forces",type:"new",status:"planned",date:"2027-01-09",minutes:45,fav:false,terms:["трение"],goals:["Виды трения"],formulas:[]},
+  {id:"pressure",title:"Давление твёрдых тел. Единицы давления",chapter:"pressure",type:"new",status:"planned",date:"2027-01-16",minutes:45,fav:false,terms:["давление","паскаль"],goals:["p = F/S"],formulas:["p = F/S"]},
+  {id:"pascal",title:"Закон Паскаля. Сообщающиеся сосуды",chapter:"pressure",type:"new",status:"planned",date:"2027-01-23",minutes:45,fav:false,terms:["Паскаль","сосуды"],goals:["Передача давления"],formulas:["p = ρgh"]},
+  {id:"archimedes",title:"Архимедова сила. Плавание тел",chapter:"pressure",type:"new",status:"planned",date:"2027-01-30",minutes:45,fav:false,terms:["Архимед","плавание"],goals:["Выталкивающая сила"],formulas:["F(A) = ρgV"]},
+  {id:"work",title:"Механическая работа. Мощность",chapter:"work",type:"new",status:"planned",date:"2027-02-06",minutes:45,fav:false,terms:["работа","мощность"],goals:["A = Fs; N = A/t"],formulas:["A = F·s","N = A/t"]},
+  {id:"lever",title:"Рычаг. Момент силы",chapter:"work",type:"new",status:"planned",date:"2027-02-13",minutes:45,fav:false,terms:["рычаг","момент"],goals:["Равновесие рычага"],formulas:["M = F·l"]}
+]}
+
+/* ================= СОСТОЯНИЕ ================= */
+var KEY="konspektlab.site.v2";
+function migrateSeed(s){
+  var seeds=seedRecords();
+  seeds.forEach(function(sd){
+    var r=null;for(var i=0;i<s.records.length;i++){if(s.records[i].id===sd.id){r=s.records[i];break}}
+    if(!r){s.records.push(sd);if(s.order.indexOf(sd.id)<0)s.order.push(sd.id);return;}
+    ["title","chapter","type","status","date","minutes","terms","goals","formulas"].forEach(function(k){r[k]=sd[k]});
+  });
+}
+function load(){
+  try{var raw=localStorage.getItem(KEY);if(raw){var s=JSON.parse(raw);if(s&&s.v===1&&Array.isArray(s.records)){migrateSeed(s);return s}}}catch(e){}
+  var recs=seedRecords();return {v:1,records:recs,order:recs.map(function(r){return r.id}),views:[]};
+}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}}
+var state=load();save();
 var ui={q:"",status:"all",chapter:"all",type:"all",sort:"date",preset:null,selecting:false,selected:{}};
 var TEACHER=(function(){var p=/[?&]teacher=1(?:&|$)/.test(location.search);try{if(p){localStorage.setItem("phys7-teacher","1");return true}return localStorage.getItem("phys7-teacher")==="1"}catch(e){return p}})();
 if(!TEACHER)document.body.classList.add("ro");
