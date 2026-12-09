@@ -674,6 +674,20 @@ body.ro #btnNew,body.ro #selMode,body.ro #bulkBar,body.ro #resetData,body.ro #dr
 .frac{display:inline-block;vertical-align:middle;text-align:center;margin:0 .14em;font-size:.94em;line-height:1.25}
 .frac .top{display:block;padding:0 .28em;border-bottom:1.4px solid currentColor}
 .frac .bot{display:block;padding:0 .28em}
+.worked{border:1px solid var(--line);border-radius:14px;background:linear-gradient(160deg,var(--surf),var(--bg2));overflow:hidden;margin:16px 0}
+.worked-h{display:flex;align-items:center;gap:10px;padding:11px 16px;border-bottom:1px solid var(--line);font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--cyan)}
+.worked-src{margin-left:auto;font-size:11px;font-weight:500;letter-spacing:0;text-transform:none;color:var(--mut)}
+.worked-q{padding:13px 16px;font-size:14.5px;line-height:1.6;border-bottom:1px solid var(--line)}
+.worked-cols{display:grid;grid-template-columns:210px 1fr}
+.worked-d{padding:13px 16px;border-right:1px solid var(--line);font-family:'JetBrains Mono',monospace;font-size:12.5px}
+.worked-d .wt,.worked-s .wt{font-family:'IBM Plex Sans';font-weight:700;font-style:italic;font-size:13.5px;margin-bottom:7px;color:var(--ink)}
+.worked-d div{margin:3px 0;color:var(--mut)}
+.worked-d div i{color:var(--ink);font-style:normal}
+.worked-s{padding:13px 16px;font-size:14px;line-height:1.6}
+.worked-s p{margin:6px 0}
+.worked-f{font-family:'JetBrains Mono',monospace;font-size:14px;color:var(--brass)}
+.worked-a{padding:11px 16px;border-top:1px solid var(--line);font-weight:700;color:var(--green);font-size:14px}
+@media(max-width:640px){.worked-cols{grid-template-columns:1fr}.worked-d{border-right:0;border-bottom:1px solid var(--line)}}
 @media print{
   @page{margin:14mm}
   body{background:#fff;color:#111;font-size:11.5pt}
@@ -1442,6 +1456,19 @@ LESSONS.mass={
         ['<span class="obj">Слон</span>',"3–5 т"]],num:[]},
       {k:"facts",items:["Ориентиры помогают прикидывать ответ: яблоко ~150 г, а не 150 кг.","Прикидка порядка спасает от ошибок перевода единиц."]}
     ]},
+    {id:"sW",acc:"acc-cyan",kicker:"Задачник · разбор",title:"Разбор задачи из задачника · Кирик 7–9, №10.7",blocks:[
+      {k:"worked",title:"Разбор задачи из задачника",src:"Генденштейн, Кирик, Гельфгат · задачник 7–9 кл. · №10.7",
+       q:"Из орудия массой <b>5 т</b> вылетел в горизонтальном направлении снаряд массой <b>25 кг</b>. При этом снаряд получил скорость <b>400 м/с</b> относительно земли. Какую скорость получило орудие при отдаче?",
+       dado:[["m₁ (орудие)","5 т = 5000 кг"],["m₂ (снаряд)","25 кг"],["v₂ (снаряд)","400 м/с"],["v₁ (орудие)","?"]],
+       sol:["До выстрела орудие и снаряд покоились — скорости обоих равны нулю.",
+        "При выстреле тела взаимодействуют: изменения скоростей обратно пропорциональны массам, поэтому m₁·v₁ = m₂·v₂.",
+        "Выражаем скорость орудия: v₁ = m₂·v₂ / m₁.",
+        "Подставляем числа (массы — в килограммах):"],
+       frac:{a:"25 · 400",b:"5000",res:"2 м/с"},
+       ans:"v₁ = 2 м/с. Орудие откатывается назад — это отдача."},
+      {k:"co",tone:"brass",title:"Почему отдача мала",text:"Орудие в 200 раз массивнее снаряда (5000 / 25 = 200), поэтому его скорость в 200 раз меньше: 400 / 200 = 2 м/с. Чем тяжелее орудие, тем слабее отдача — поэтому стволы делают массивными."},
+      {k:"co",tone:"cyan",title:"Связь с тренажёром",text:"Это та же закономерность, что и в симуляции тележек с пружиной и в весах: при взаимодействии лёгкое тело получает большую скорость, тяжёлое — меньшую (m₁/m₂ = v₂/v₁)."}
+    ]},
     {id:"s6",acc:"acc-green",kicker:"Закрепление",title:"Задачи и блиц",blocks:[
       {k:"tasks",items:[
         {n:"№1",diff:"база",dc:"d-base",q:"m₁ = <b>400 г</b>, v₁ = <b>0,5 м/с</b>, v₂ = <b>2 м/с</b>. Найди m₂.",sol:["m₂ = m₁·v₁/v₂."],lines:["400·0,5/2 = <b>100 г</b>"],ans:"m₂ = 0,1 кг"},
@@ -2045,6 +2072,13 @@ function blockHTML(b){
       +'<div class="traj-c"><svg viewBox="0 0 140 86"><path d="M12 66 L128 26" stroke="#7C8CFF" stroke-width="2.4" fill="none" stroke-dasharray="5 4"/><circle cx="12" cy="66" r="5" fill="#F5B841"/><circle cx="128" cy="26" r="5" fill="#46E0A6"/></svg><b>Прямая</b><small>прямолинейное движение</small></div>'
       +'<div class="traj-c"><svg viewBox="0 0 140 86"><path d="M12 66 C 45 10, 95 80, 128 22" stroke="#A78BFA" stroke-width="2.4" fill="none" stroke-dasharray="5 4"/><circle cx="12" cy="66" r="5" fill="#F5B841"/><circle cx="128" cy="22" r="5" fill="#46E0A6"/></svg><b>Кривая</b><small>криволинейное движение</small></div>'
       +'<div class="traj-c"><svg viewBox="0 0 140 86"><circle cx="70" cy="43" r="28" stroke="#3BC9F2" stroke-width="2.4" fill="none" stroke-dasharray="5 4"/><circle cx="98" cy="43" r="5" fill="#F5B841"/></svg><b>Окружность</b><small>движение по кругу</small></div></div>';
+    case "worked":return '<div class="worked">'
+      +'<div class="worked-h">'+esc(b.title)+'<span class="worked-src">'+esc(b.src)+'</span></div>'
+      +'<div class="worked-q">'+b.q+'</div>'
+      +'<div class="worked-cols"><div class="worked-d"><div class="wt">Дано / СИ:</div>'+b.dado.map(function(r){return '<div><i>'+esc(r[0])+'</i> = '+esc(r[1])+'</div>'}).join("")+'</div>'
+      +'<div class="worked-s"><div class="wt">Решение:</div>'+b.sol.map(function(s){return '<p>'+s+'</p>'}).join("")
+      +(b.frac?'<p class="worked-f">v₁ = '+frac(b.frac.a,b.frac.b)+' = '+esc(b.frac.res)+'</p>':"")+'</div></div>'
+      +'<div class="worked-a">Ответ: '+b.ans+'</div></div>';
     case "steps":
       var s='<div class="rules-grid"><ol class="steps">'+b.items.map(function(i){return "<li><span>"+i+"</span></li>"}).join("")+"</ol>";
       if(b.dont)s+='<div class="dont"><h4>✕ '+esc(b.dont.title)+"</h4><ul>"+b.dont.items.map(function(i){return "<li>"+esc(i)+"</li>"}).join("")+"</ul></div>";
