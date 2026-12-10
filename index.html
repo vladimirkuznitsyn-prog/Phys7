@@ -1772,9 +1772,65 @@ LESSONS.review={
 
 
 
+LESSONS.vec0={
+  grad:"вектор · построение · операции",heroWidget:"vecops",
+  goals:["<b>Знать:</b> что такое вектор и скаляр, модуль, равные и противоположные векторы; операции переноса, проекции и умножения на число.","<b>Уметь:</b> строить вектор стрелкой от заданной точки в выбранном масштабе; переносить его параллельно; находить проекцию на ось; умножать на число.","<b>Понимать:</b> перенос не меняет вектор; умножение на число меняет длину и, при отрицательном множителе, направление."],
+  sections:[
+    {id:"s0",acc:"acc-red",kicker:"Актуализация",title:"С самого начала: скаляр и вектор",blocks:[
+      {k:"facts",items:["Скаляр — величина, у которой есть только числовое значение: масса, время, путь, температура, плотность.","Вектор — величина, у которой есть и числовое значение, и направление: скорость, сила, перемещение.","В физике мы уже встречали векторы: скорость и сила имеют направление."]},
+      {k:"p",text:"Вопрос классу: «пройти 5 м» и «пройти 5 м на восток» — одинаковые ли это указания? Чем они отличаются?"}
+    ]},
+    {id:"s1",acc:"acc-red",kicker:"Основная теория · записать",title:"Что такое вектор",blocks:[
+      {k:"nb",term:"Вектор",text:" — величина, которая характеризуется <b>числовым значением (модулем) и направлением</b>. Обозначается буквой со стрелкой: <span class='vec'>a</span>, или отрезком со стрелкой на конце."},
+      {k:"nb",term:"Модуль вектора",text:" — длина вектора, его числовое значение; обозначается |<span class='vec'>a</span>| или просто a. Модуль — неотрицательное число (скаляр)."},
+      {k:"nb",term:"Равные векторы",text:" — векторы с <b>одинаковыми модулями и одинаковым направлением</b>. Противоположные — равные по модулю, но противоположные по направлению."},
+      {k:"nb",term:"Нулевой вектор",text:" — вектор, у которого начало и конец совпадают; модуль равен 0, направление не определено."},
+      {k:"co",tone:"red",title:"Направление — часть вектора",text:"Два вектора одинаковой длины, но разного направления — НЕ равны. Поэтому «скорость 5 м/с» без указания направления — неполное описание вектора скорости."}
+    ]},
+    {id:"s2",acc:"acc-brass",kicker:"Построение",title:"Как строить вектор",blocks:[
+      {k:"nb",term:"Точка приложения",text:" — точка, от которой отложен вектор (начало стрелки). Конец стрелки показывает, куда направлена величина."},
+      {k:"steps",items:["Выбрать точку приложения (начало вектора).","Выбрать масштаб: например, 1 клетка = 1 м/с или 1 Н.","Отложить от начала отрезок нужной длины в нужном направлении.","Поставить на конце стрелку — это и есть вектор.","Подписать буквой со стрелкой и указать модуль."]},
+      {k:"table",head:["Величина","Скаляр или вектор","Почему"],rows:[
+        ['<span class="obj">Масса</span>','скаляр','только значение'],
+        ['<span class="obj">Время</span>','скаляр','только значение'],
+        ['<span class="obj">Путь</span>','скаляр','длина траектории, без направления'],
+        ['<span class="obj">Скорость</span>','вектор','значение + направление движения'],
+        ['<span class="obj">Сила</span>','вектор','значение + направление действия']],num:[]},
+      {k:"co",tone:"cyan",title:"Вектор ≠ просто отрезок",text:"Отрезок имеет только длину. Вектор — направленный отрезок: у него есть начало, конец и направление (стрелка). Длина стрелки в выбранном масштабе равна модулю."}
+    ]},
+    {id:"s3",acc:"acc-green",kicker:"Операции · записать",title:"Перенос, проекция, умножение",blocks:[
+      {k:"nb",term:"Параллельный перенос",text:" — перемещение вектора так, что он остаётся параллелен самому себе. <b>Вектор при этом не меняется</b>: модуль и направление те же. Поэтому равные векторы можно откладывать от любой точки."},
+      {k:"nb",term:"Проекция на ось",text:" — числовое значение «тени» вектора на оси: aₓ = |<span class='vec'>a</span>|·cos α, где α — угол между вектором и осью. Проекция может быть положительной, отрицательной или нулевой (при α = 90°)."},
+      {k:"nb",term:"Умножение на число",text:" — вектор k·<span class='vec'>a</span>: модуль равен |k|·|<span class='vec'>a</span>|; направление то же при k &gt; 0 и противоположное при k &lt; 0. При k = 0 получается нулевой вектор."},
+      {k:"f",items:[{t:"aₓ = |a|·cos α",note:"проекция на ось x"},{t:"|k·a| = |k|·|a|",note:"модуль при умножении на число"}]},
+      {k:"widget",w:"vecops"},
+      {k:"co",tone:"brass",title:"Что меняется, а что нет",text:"Перенос не меняет ни модуль, ни направление. Умножение на число меняет модуль (в |k| раз) и, если k отрицательное, разворачивает вектор. Проекция — это уже скаляр: число со знаком."}
+    ]},
+    {id:"s4",acc:"acc-cyan",kicker:"Закрепление",title:"Задачи и блиц",blocks:[
+      {k:"tasks",items:[
+        {n:"№1",diff:"база",dc:"d-base",q:"Вектор длины 4 перенесли параллельно самому себе на 3 клетки вправо. Чему равен модуль нового вектора?",sol:["Перенос не меняет вектор."],lines:["|a| = <b>4</b>"],ans:"4"},
+        {n:"№2",diff:"база",dc:"d-base",q:"|a| = 6, угол с осью x равен 60°. Найди проекцию на ось x.",sol:["aₓ = 6·cos 60° = 6·0,5."],lines:["aₓ = <b>3</b>"],ans:"3"},
+        {n:"№3",diff:"база",dc:"d-base",q:"|a| = 5, вектор перпендикулярен оси x. Чему равна проекция на ось x?",sol:["cos 90° = 0."],lines:["aₓ = <b>0</b>"],ans:"0"},
+        {n:"№4",diff:"повышенная",dc:"d-hard",q:"Вектор <span class='vec'>a</span> длины 3 умножили на k = −2. Каков модуль и направление результата?",sol:["|k·a| = 2·3 = 6; k&lt;0 → направление противоположное."],lines:["|k·a| = <b>6</b>, направление обратное"],ans:"6, противоположное"},
+        {n:"№5",diff:"качественная",dc:"d-qual",q:"Два вектора одинаковой длины отложены от разных точек, но параллельны и сонаправлены. Равны ли они?",sol:["Да: модуль и направление совпадают, точка приложения не важна для свободного вектора."]}]},
+      {k:"blitz",items:[
+        {q:"Что такое вектор?",a:"величина со значением и направлением."},
+        {q:"Что такое модуль?",a:"длина (числовое значение) вектора."},
+        {q:"Меняет ли перенос вектор?",a:"нет: модуль и направление те же."},
+        {q:"Проекция вектора на ось — это?",a:"|a|·cos α, число со знаком."},
+        {q:"Что делает умножение на −1?",a:"разворачивает вектор, модуль тот же."},
+        {q:"Проекция при α = 90°?",a:"нуль."}]}
+    ]},
+    {id:"s5",acc:"acc-red",kicker:"Итоги",title:"Главные выводы урока",blocks:[
+      {k:"fin",check:["Вектор — значение + направление; скаляр — только значение.","Модуль |a| — длина вектора, неотрицательный скаляр.","Строим вектор стрелкой от точки приложения в выбранном масштабе.","Параллельный перенос не меняет вектор.","Проекция aₓ = |a|·cos α; умножение k·a меняет длину в |k| раз и разворачивает при k<0."],
+       kw:["вектор","скаляр","модуль","направление","перенос","проекция","умножение на число"],
+       hw:[{text:"Выучить определения вектора, модуля, равных и противоположных векторов, переноса, проекции, умножения на число."},{text:"|a| = 8, α = 60°: найти проекцию на ось x. <i>(ответ: 4)</i>"},{text:"Вектор длины 2 умножить на 3 и на −0,5: указать модули и направления. <i>(ответы: 6 то же; 1 обратное)</i>"},{opt:true,text:"Нарисовать в тетради вектор от заданной точки и его параллельный перенос; подписать модули."}]}
+    ]}
+  ]
+};
 LESSONS.vec1={
-  grad:"вектор · модуль · направление",heroWidget:"vector",
-  goals:["<b>Знать:</b> определения вектора, модуля, равных и противоположных векторов; отличие вектора от скаляра.","<b>Уметь:</b> изображать вектор стрелкой, задавать координатами, находить модуль по теореме Пифагора.","<b>Понимать:</b> вектор имеет длину и направление; в физике это скорость, сила, перемещение."],
+  grad:"координаты · проекции · модуль · 3D",heroWidget:"vector",
+  goals:["<b>Знать:</b> определения вектора, модуля, равных и противоположных векторов; отличие вектора от скаляра.","<b>Уметь:</b> задавать вектор координатами, находить проекции и модуль по теореме Пифагора; понимать трёхмерный случай.","<b>Понимать:</b> вектор имеет длину и направление; в физике это скорость, сила, перемещение."],
   sections:[
     {id:"s0",acc:"acc-red",kicker:"Актуализация",title:"Опора: скаляры и векторы",blocks:[
       {k:"facts",items:["Скаляр — величина, у которой есть только числовое значение: масса, время, путь, температура, плотность.","Вектор — величина, у которой есть и значение, и направление: скорость, сила, перемещение.","В физике мы уже встречали векторы: скорость и сила имеют направление."]},
@@ -1785,7 +1841,6 @@ LESSONS.vec1={
       {k:"nb",term:"Модуль вектора",text:" — длина вектора, его числовое значение; обозначается |<span class='vec'>a</span>| или просто a. Модуль — неотрицательное число (скаляр)."},
       {k:"nb",term:"Равные векторы",text:" — векторы с <b>одинаковыми модулями и одинаковым направлением</b>. Противоположные — равные по модулю, но противоположные по направлению."},
       {k:"f",items:[{t:"|a| = √(aₓ² + aᵧ²)",note:"модуль по координатам (теорема Пифагора)"}]},
-      {k:"widget",w:"vector"},
       {k:"co",tone:"red",title:"Направление — часть вектора",text:"Два вектора одинаковой длины, но разного направления — НЕ равны. Поэтому «скорость 5 м/с» без указания направления — неполное описание вектора скорости."}
     ]},
     {id:"s2",acc:"acc-brass",kicker:"Изображение",title:"Стрелка и координаты",blocks:[
@@ -1814,9 +1869,16 @@ LESSONS.vec1={
         {q:"Равные векторы — это?",a:"одинаковый модуль и направление."},
         {q:"Как найти модуль по координатам?",a:"√(aₓ²+aᵧ²)."}]}
     ]},
+    {id:"s5",acc:"acc-cyan",kicker:"Обобщение",title:"Трёхмерный случай",blocks:[
+      {k:"nb",term:"Вектор в пространстве",text:" — задаётся <b>тремя</b> координатами (aₓ; aᵧ; a_z): ось z перпендикулярна плоскости xy. Вектор «выходит» из плоскости чертежа."},
+      {k:"f",items:[{t:"|a| = √(aₓ² + aᵧ² + a_z²)",note:"модуль в пространстве: Пифагор дважды"}]},
+      {k:"steps",items:["Отложить aₓ по оси x.","Из полученной точки отложить aᵧ по оси y.","Из новой точки отложить a_z по оси z.","Соединить начало с концом — это вектор в пространстве.","Модуль — корень из суммы квадратов трёх координат."]},
+      {k:"widget",w:"vec3"},
+      {k:"co",tone:"cyan",title:"Пифагор дважды",text:"Сначала находим диагональ в плоскости xy: d = √(aₓ²+aᵧ²). Затем достраиваем прямоугольный треугольник с катетом a_z: |a| = √(d²+a_z²) = √(aₓ²+aᵧ²+a_z²)."}
+    ]},
     {id:"s4",acc:"acc-red",kicker:"Итоги",title:"Главные выводы урока",blocks:[
-      {k:"fin",check:["Вектор — значение + направление; скаляр — только значение.","Модуль |a| — длина вектора, неотрицательный скаляр.","Равные векторы: одинаковые модуль и направление; противоположные: тот же модуль, обратное направление.","Координаты (aₓ; aᵧ) задают вектор на плоскости.","|a| = √(aₓ²+aᵧ²) — теорема Пифагора."],
-       kw:["вектор","скаляр","модуль","направление","координаты","равные векторы"],
+      {k:"fin",check:["Вектор — значение + направление; скаляр — только значение.","Модуль |a| — длина вектора, неотрицательный скаляр.","Равные векторы: одинаковые модуль и направление; противоположные: тот же модуль, обратное направление.","Координаты (aₓ; aᵧ) задают вектор на плоскости; (aₓ; aᵧ; a_z) — в пространстве.","|a| = √(aₓ²+aᵧ²) на плоскости и √(aₓ²+aᵧ²+a_z²) в пространстве."],
+       kw:["вектор","координаты","проекции","модуль","Пифагор","трёхмерный случай"],
        hw:[{text:"Выучить определения вектора, модуля, равных и противоположных векторов."},{text:"Найти модули векторов (3;4), (−3;4), (0;−5). <i>(ответы: 5; 5; 5)</i>"},{opt:true,text:"Привести 3 примера скаляров и 3 примеров векторов из физики и жизни."}]}
     ]}
   ]
@@ -1838,7 +1900,8 @@ function seedRecords(){return [
   {id:"density",title:"Плотность вещества → Единицы плотности. Перевод единиц плотности",chapter:"motion",type:"new",status:"ready",date:"2026-12-12",minutes:45,fav:true,terms:["плотность", "кг/м³", "г/см³"],goals:["Определение плотности ρ = m/V", "Переводы г/см³ ↔ кг/м³"],formulas:["ρ = m/V"]},
   {id:"dcalc",title:"Плотность вещества → нахождение массы и объёма",chapter:"motion",type:"practice",status:"ready",date:"2026-12-19",minutes:45,fav:false,terms:["плотность", "расчёт", "таблица"],goals:["Задачи на ρ = m/V и m = ρV", "Нахождение массы и объёма"],formulas:["m = ρV", "V = m/ρ"]},
   {id:"review",title:"Обобщение по главе «Движение и взаимодействие»",chapter:"motion",type:"practice",status:"ready",date:"2026-12-26",minutes:45,fav:true,terms:["обобщение", "тест", "контрольная"],goals:["Повторение главы", "Итоговый тест 10 вопросов"],formulas:["все формулы главы"]},
-  {id:"vec1",title:"Что такое вектор",chapter:"math",block:"Векторы",type:"new",status:"ready",date:"",minutes:30,fav:false,terms:["вектор","скаляр","модуль","направление"],goals:["Определения вектора и модуля","Координаты и модуль по Пифагору"],formulas:["|a| = √(aₓ²+aᵧ²)"]},
+  {id:"vec0",title:"Вектор: основы и операции",chapter:"math",block:"Векторы",type:"new",status:"ready",date:"",minutes:30,fav:false,terms:["вектор","скаляр","модуль","перенос","проекция","умножение на число"],goals:["Знать определения вектора и операций над ним.","Уметь строить, переносить, проецировать и умножать вектор на число."],formulas:["aₓ = |a|·cos α","|k·a| = |k|·|a|"]},
+  {id:"vec1",title:"Вектор на координатной плоскости",chapter:"math",block:"Векторы",type:"new",status:"ready",date:"",minutes:30,fav:false,terms:["вектор","скаляр","модуль","направление"],goals:["Определения вектора и модуля","Координаты и модуль по Пифагору"],formulas:["|a| = √(aₓ²+aᵧ²)"]},
   {id:"force",title:"Сила. Графическое изображение силы",chapter:"forces",type:"new",status:"planned",date:"2026-12-26",minutes:45,fav:false,terms:["сила","ньютон","вектор"],goals:["Сила — мера взаимодействия"],formulas:["[F] = Н"]},
   {id:"gravity",title:"Сила тяжести",chapter:"forces",type:"new",status:"planned",date:"2026-12-26",minutes:45,fav:false,terms:["сила тяжести","g"],goals:["Расчёт силы тяжести"],formulas:["F = mg"]},
   {id:"weight",title:"Вес тела. Единицы силы",chapter:"forces",type:"new",status:"planned",date:"2027-01-09",minutes:45,fav:false,terms:["вес","опора"],goals:["Вес — сила давления"],formulas:["P = mg"]},
@@ -2250,6 +2313,8 @@ function widgetHTML(t){
   if(t==="convcheck")return convcheckHTML();
   if(t==="negv")return negvHTML();
   if(t==="vector")return vectorHTML();
+  if(t==="vecops")return vecopsHTML();
+  if(t==="vec3")return vec3HTML();
   if(t==="cannon")return cannonHTML();
   if(t==="carts")return cartsHTML();
   if(t==="massrace")return massraceHTML();
@@ -2286,6 +2351,8 @@ function mountWidget(t,root){
   if(t==="convcheck")return mountConvCheck(root);
   if(t==="negv")return mountNegV(root);
   if(t==="vector")return mountVector(root);
+  if(t==="vecops")return mountVecops(root);
+  if(t==="vec3")return mountVec3(root);
   if(t==="cannon")return mountCannon(root);
   if(t==="carts")return mountCarts(root);
   if(t==="massrace")return mountMassRace(root);
@@ -2438,6 +2505,102 @@ function mountVector(root){
   }
   sx.addEventListener("input",draw);sy.addEventListener("input",draw);
   q("#vcProjT").addEventListener("click",function(){var on=this.getAttribute("aria-pressed")==="true";this.setAttribute("aria-pressed",on?"false":"true");proj.style.display=on?"none":"";});
+  draw();
+  return {destroy:function(){}};
+}
+function vecopsHTML(){
+  return '<div class="widget">'+wHead("ТРЕНАЖЁР · ОПЕРАЦИИ НАД ВЕКТОРОМ")
+  +'<svg class="stage" viewBox="0 0 460 320" role="img" aria-label="Вектор, его параллельный перенос, умножение на число и проекция на ось">'
+  +'<defs><marker id="voArr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#FF6166"/></marker>'
+  +'<marker id="voArrS" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#FF6166"/></marker>'
+  +'<marker id="voArrC" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#3BC9F2"/></marker>'
+  +'<marker id="voArrG" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#46E0A6"/></marker>'
+  +'<marker id="voAx" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#8B96AD"/></marker></defs>'
+  +'<line x1="20" y1="160" x2="440" y2="160" stroke="#8B96AD" stroke-width="1.2" marker-end="url(#voAx)"/>'
+  +'<text x="446" y="164" font-size="10" fill="#8B96AD">x</text>'
+  +'<g id="voProjG"><line id="voPl" x1="0" y1="0" x2="0" y2="0" stroke="#F5B841" stroke-width="1.2" stroke-dasharray="4 4"/><text id="voPlT" x="0" y="0" font-size="10" fill="#F5B841" text-anchor="middle"></text></g>'
+  +'<g id="voTransG"><line id="voTl" x1="0" y1="0" x2="0" y2="0" stroke="#3BC9F2" stroke-width="2.2" marker-end="url(#voArrC)"/><circle id="voTc" cx="0" cy="0" r="3" fill="#3BC9F2"/></g>'
+  +'<line id="voKl" x1="150" y1="160" x2="150" y2="160" stroke="#46E0A6" stroke-width="2.2" marker-end="url(#voArrG)"/>'
+  +'<line id="voAl" x1="150" y1="160" x2="150" y2="160" stroke="#FF6166" stroke-width="2.6" marker-end="url(#voArr)"/>'
+  +'<circle cx="150" cy="160" r="3" fill="#FF6166"/>'
+  +'<text id="voLa" x="0" y="0" font-size="12" font-weight="700" font-style="italic" fill="#FF6166">a</text><path id="voLaA" d="" stroke="#FF6166" stroke-width="1.3" fill="none" marker-end="url(#voArrS)"/>'
+  +'</svg>'
+  +'<div class="sliders"><div class="sl"><label style="text-transform:none">|a| (длина)</label><input type="range" id="voL" min="1" max="5" step="1" value="3"><output id="voLo">3</output></div>'
+  +'<div class="sl"><label style="text-transform:none">угол α, °</label><input type="range" id="voAng" min="0" max="360" step="15" value="30"><output id="voAo">30</output></div>'
+  +'<div class="sl"><label style="text-transform:none">множитель k</label><input type="range" id="voK" min="-1.5" max="1.5" step="0.5" value="1"><output id="voKo">1</output></div>'
+  +'<div class="sl"><label style="text-transform:none">перенос вправо, кл.</label><input type="range" id="voT" min="0" max="8" step="1" value="5"><output id="voTo">5</output></div></div>'
+  +'<div class="readouts" style="padding-top:10px"><div class="ro"><small style="text-transform:none">|<span class="vec">a</span>|</small><b id="voRm">3</b></div><div class="ro"><small style="text-transform:none">проекция aₓ</small><b id="voRp">2,6</b></div><div class="ro br"><small style="text-transform:none">|k·<span class="vec">a</span>|</small><b id="voRk">3</b></div></div>'
+  +'<div class="w-ctrl"><button class="sbtn" id="voBtnT" aria-pressed="true">Перенос</button><button class="sbtn" id="voBtnK" aria-pressed="true">Умножение</button><button class="sbtn" id="voBtnP" aria-pressed="true">Проекция</button></div>'
+  +'<p class="w-note">Красный — исходный вектор <span class="vec">a</span>. Голубой — его <b>параллельный перенос</b> (вектор не меняется). Зелёный — <b>k·<span class="vec">a</span></b>: длина ×|k|, при k&lt;0 направление обратное. Пунктир — <b>проекция</b> на ось x: aₓ = |<span class="vec">a</span>|·cos α.</p>'
+  +'</div>';
+}
+function mountVecops(root){
+  var q=function(s){return root.querySelector(s)};
+  var L=q("#voL"),A=q("#voAng"),K=q("#voK"),T=q("#voT");
+  function draw(){
+    var l=+L.value,ang=+A.value,k=+K.value,t=+T.value;
+    var rad=ang*Math.PI/180,ux=Math.cos(rad),uy=-Math.sin(rad),S=16;
+    var X=150+l*S*ux,Y=160+l*S*uy;
+    q("#voAl").setAttribute("x2",X);q("#voAl").setAttribute("y2",Y);
+    q("#voLa").setAttribute("x",X+8);q("#voLa").setAttribute("y",Y-6);
+    q("#voLaA").setAttribute("d","M"+(X+7)+" "+(Y-16)+" L"+(X+16)+" "+(Y-16));
+    q("#voPl").setAttribute("x1",X);q("#voPl").setAttribute("y1",Y);q("#voPl").setAttribute("x2",X);q("#voPl").setAttribute("y2",160);
+    q("#voPlT").setAttribute("x",X);q("#voPlT").setAttribute("y",174);
+    q("#voPlT").textContent=String(Math.round(l*ux*100)/100).replace(".",",");
+    var sx=150+t*S,ex=sx+l*S*ux,ey=160+l*S*uy;
+    q("#voTl").setAttribute("x1",sx);q("#voTl").setAttribute("y1",160);q("#voTl").setAttribute("x2",ex);q("#voTl").setAttribute("y2",ey);
+    q("#voTc").setAttribute("cx",sx);q("#voTc").setAttribute("cy",160);
+    q("#voKl").setAttribute("x2",150+k*l*S*ux);q("#voKl").setAttribute("y2",160+k*l*S*uy);
+    q("#voLo").textContent=l;q("#voAo").textContent=ang;
+    q("#voKo").textContent=String(k).replace(".",",");q("#voTo").textContent=t;
+    q("#voRm").textContent=l;
+    q("#voRp").textContent=String(Math.round(l*ux*100)/100).replace(".",",");
+    q("#voRk").textContent=String(Math.round(Math.abs(k)*l*100)/100).replace(".",",");
+  }
+  [L,A,K,T].forEach(function(s){s.addEventListener("input",draw)});
+  function tog(btn,sel){q(btn).addEventListener("click",function(){var on=this.getAttribute("aria-pressed")==="true";this.setAttribute("aria-pressed",on?"false":"true");q(sel).style.display=on?"none":"";});}
+  tog("#voBtnT","#voTransG");tog("#voBtnK","#voKl");tog("#voBtnP","#voProjG");
+  draw();
+  return {destroy:function(){}};
+}
+function vec3HTML(){
+  return '<div class="widget">'+wHead("ТРЕНАЖЁР · ВЕКТОР В ПРОСТРАНСТВЕ (3D)")
+  +'<svg class="stage" viewBox="0 0 460 360" role="img" aria-label="Трёхмерный вектор на осях x, y, z">'
+  +'<defs><marker id="v3Arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#FF6166"/></marker>'
+  +'<marker id="v3Ax" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#8B96AD"/></marker></defs>'
+  +'<line x1="331" y1="148" x2="129" y2="252" stroke="#8B96AD" stroke-width="1.2" marker-end="url(#v3Ax)"/>'
+  +'<line x1="129" y1="148" x2="331" y2="252" stroke="#8B96AD" stroke-width="1.2" marker-end="url(#v3Ax)"/>'
+  +'<line x1="230" y1="300" x2="230" y2="60" stroke="#8B96AD" stroke-width="1.2" marker-end="url(#v3Ax)"/>'
+  +'<text x="120" y="262" font-size="11" fill="#8B96AD">x</text><text x="336" y="262" font-size="11" fill="#8B96AD">y</text><text x="236" y="56" font-size="11" fill="#8B96AD">z</text>'
+  +'<path id="v3Path" d="" stroke="#9AA7BD" stroke-width="1.2" stroke-dasharray="4 4" fill="none"/>'
+  +'<line id="v3Vec" x1="230" y1="200" x2="230" y2="200" stroke="#FF6166" stroke-width="2.6" marker-end="url(#v3Arr)"/>'
+  +'<circle cx="230" cy="200" r="3" fill="#FF6166"/>'
+  +'<text id="v3La" x="0" y="0" font-size="12" font-weight="700" font-style="italic" fill="#FF6166">a</text>'
+  +'</svg>'
+  +'<div class="sliders"><div class="sl"><label style="text-transform:none">aₓ</label><input type="range" id="v3x" min="-3" max="3" step="1" value="2"><output id="v3xo">2</output></div>'
+  +'<div class="sl"><label style="text-transform:none">aᵧ</label><input type="range" id="v3y" min="-3" max="3" step="1" value="2"><output id="v3yo">2</output></div>'
+  +'<div class="sl"><label style="text-transform:none">a_z</label><input type="range" id="v3z" min="-3" max="3" step="1" value="2"><output id="v3zo">2</output></div></div>'
+  +'<div class="readouts" style="padding-top:10px"><div class="ro"><small style="text-transform:none">aₓ</small><b id="v3Rx">2</b></div><div class="ro"><small style="text-transform:none">aᵧ</small><b id="v3Ry">2</b></div><div class="ro"><small style="text-transform:none">a_z</small><b id="v3Rz">2</b></div><div class="ro br"><small style="text-transform:none">|<span class="vec">a</span>|</small><b id="v3Rm">3,46</b></div></div>'
+  +'<p class="w-note">Пунктир — построение по трём координатам: сначала aₓ по оси x, затем aᵧ по оси y, затем a_z по оси z. Красная стрелка — сам вектор. Модуль: |<span class="vec">a</span>| = √(aₓ² + aᵧ² + a_z²) — теорема Пифагора, применённая дважды.</p>'
+  +'</div>';
+}
+function mountVec3(root){
+  var q=function(s){return root.querySelector(s)};
+  var X=q("#v3x"),Y=q("#v3y"),Z=q("#v3z");
+  var ex=[-0.87,0.5],ey=[0.87,0.5],ez=[0,-1],S=26,OX=230,OY=200;
+  function draw(){
+    var x=+X.value,y=+Y.value,z=+Z.value;
+    var p1=[OX+x*S*ex[0],OY+x*S*ex[1]];
+    var p2=[p1[0]+y*S*ey[0],p1[1]+y*S*ey[1]];
+    var p3=[p2[0]+z*S*ez[0],p2[1]+z*S*ez[1]];
+    q("#v3Path").setAttribute("d","M"+OX+" "+OY+" L"+p1[0]+" "+p1[1]+" L"+p2[0]+" "+p2[1]+" L"+p3[0]+" "+p3[1]);
+    q("#v3Vec").setAttribute("x2",p3[0]);q("#v3Vec").setAttribute("y2",p3[1]);
+    q("#v3La").setAttribute("x",p3[0]+8);q("#v3La").setAttribute("y",p3[1]-6);
+    q("#v3xo").textContent=x;q("#v3yo").textContent=y;q("#v3zo").textContent=z;
+    q("#v3Rx").textContent=x;q("#v3Ry").textContent=y;q("#v3Rz").textContent=z;
+    q("#v3Rm").textContent=String(Math.round(Math.sqrt(x*x+y*y+z*z)*100)/100).replace(".",",");
+  }
+  [X,Y,Z].forEach(function(s){s.addEventListener("input",draw)});
   draw();
   return {destroy:function(){}};
 }
