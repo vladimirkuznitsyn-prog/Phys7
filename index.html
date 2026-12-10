@@ -199,7 +199,7 @@ h1,h2,h3.disp{font-family:'Russo One';font-weight:400}
 .c-meta .cm-date{color:var(--cyan);border-color:rgba(59,201,242,.35)}
 .c-terms{display:flex;gap:5px;flex-wrap:wrap}
 .c-terms span{font-size:10.5px;color:var(--vio);background:rgba(167,139,250,.08);border-radius:5px;padding:2px 7px}
-.c-form{font-family:'JetBrains Mono';font-size:11.5px;color:var(--brass);background:rgba(245,184,65,.05);border:1px dashed rgba(245,184,65,.25);border-radius:8px;padding:6px 10px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.c-form{font-family:'JetBrains Mono';font-size:13px;color:var(--brass);background:rgba(245,184,65,.05);border:1px dashed rgba(245,184,65,.25);border-radius:8px;padding:6px 10px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .c-foot{display:flex;align-items:center;gap:8px;margin-top:auto;padding-top:4px}
 .c-open{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:7px;font-size:12.5px;font-weight:700;padding:8px 10px;border-radius:9px;cursor:pointer;transition:.2s;border:1px solid}
 .c-open.ready{background:var(--grad-brass);border-color:transparent;color:#221503}
@@ -253,7 +253,7 @@ footer button:hover{color:var(--red)}
 .dr-sec ul{list-style:none}
 .dr-sec ul li{display:flex;gap:9px;font-size:.9em;color:var(--warm);padding:5px 0}
 .dr-sec ul li::before{content:"";width:7px;height:7px;border-radius:2px;background:var(--ind);flex-shrink:0;margin-top:8px}
-.dr-formula{font-family:'JetBrains Mono';font-size:13px;color:var(--brass);border:1px dashed rgba(245,184,65,.3);border-radius:9px;padding:7px 12px;margin-bottom:6px}
+.dr-formula{font-family:'JetBrains Mono';font-size:14.5px;color:var(--brass);border:1px dashed rgba(245,184,65,.3);border-radius:9px;padding:7px 12px;margin-bottom:6px}
 .dr-note{border:1px dashed var(--line);border-radius:12px;padding:12px 15px;font-size:.85em;color:var(--mut);margin-top:16px}
 .dr-note.amber{border-color:rgba(245,184,65,.4);color:var(--brass)}
 .dr-note.green{border-color:rgba(70,224,166,.45);color:var(--green)}
@@ -307,7 +307,7 @@ body[data-view="reader"] #readerView{display:block}
 .nb-badge{position:absolute;top:-11px;right:16px;display:inline-flex;align-items:center;gap:6px;background:var(--bg);border:1px solid rgba(245,184,65,.6);color:var(--brass);font-size:10px;font-weight:700;letter-spacing:.16em;padding:3px 11px;border-radius:99px;text-transform:uppercase}
 .notebook .term{color:var(--brass);font-weight:700}
 .nb-sub{font-size:.85em!important;color:var(--mut)!important;margin-top:7px}
-.fchip{display:inline-flex;align-items:center;gap:9px;font-family:'JetBrains Mono';font-weight:600;font-size:.93em;color:var(--cyan);background:rgba(59,201,242,.07);border:1px solid rgba(59,201,242,.35);border-radius:10px;padding:8px 14px;margin:5px 8px 5px 0;cursor:copy;transition:.2s}
+.fchip{display:inline-flex;align-items:center;gap:9px;font-family:'JetBrains Mono';font-weight:600;font-size:1.18em;color:var(--cyan);background:rgba(59,201,242,.07);border:1px solid rgba(59,201,242,.35);border-radius:10px;padding:10px 16px;margin:5px 8px 5px 0;cursor:copy;transition:.2s}
 .fchip:hover{border-color:var(--cyan);box-shadow:0 4px 16px rgba(59,201,242,.2);transform:translateY(-1px)}
 .fchip sub{font-size:.7em}
 .frow{margin:9px 0}
@@ -714,8 +714,10 @@ body.ro #btnNew,body.ro #selMode,body.ro #bulkBar,body.ro #resetData,body.ro #dr
 .btn-red{background:linear-gradient(90deg,var(--red),#ff8a8e);color:#2a0b0d;border-color:transparent}
 body[data-math="1"] .r-hero{background:linear-gradient(160deg,rgba(255,97,102,.12),transparent 70%)}
 body[data-math="1"] .r-hero h1 .tg{color:var(--red)}
-.vec{position:relative;display:inline-block;font-style:italic;font-weight:700}
-.vec::after{content:"\2192";position:absolute;left:0;right:0;top:-.75em;text-align:center;font-size:.8em;line-height:1;font-style:normal;font-weight:400;color:inherit}
+.vec{position:relative;display:inline-block;font-style:italic;font-weight:700;line-height:1}
+.vec::after{content:"\2192";position:absolute;left:0;right:0;top:-.34em;text-align:center;font-size:.66em;line-height:1;font-style:normal;font-weight:400;color:inherit}
+.sqrt{white-space:nowrap}
+.sqrt .rad{border-top:1.5px solid currentColor;padding:1px 3px 0 2px;margin-left:1px}
 @media print{
   @page{margin:14mm}
   body{background:#fff;color:#111;font-size:11.5pt}
@@ -1803,7 +1805,7 @@ LESSONS.vec0={
       {k:"nb",term:"Проекция на ось",text:" — числовое значение «тени» вектора на оси: aₓ = |<span class='vec'>a</span>|·cos α, где α — угол между вектором и осью. Проекция может быть положительной, отрицательной или нулевой (при α = 90°)."},
       {k:"nb",term:"Умножение на число",text:" — вектор k·<span class='vec'>a</span>: модуль равен |k|·|<span class='vec'>a</span>|; направление то же при k &gt; 0 и противоположное при k &lt; 0. При k = 0 получается нулевой вектор."},
       {k:"f",items:[{t:"aₓ = |a|·cos α",note:"проекция на ось x"},{t:"|k·a| = |k|·|a|",note:"модуль при умножении на число"}]},
-      {k:"p",text:"Тренажёр «Операции над вектором» — в шапке урока: двигай ползунки длины, угла, множителя k и переноса; кнопки включают/выключают перенос, умножение и проекцию."},
+      {k:"p",text:"Тренажёр «Операции над вектором» — в шапке урока: длина вектора фиксирована (5 кл.), ползунки задают угол α, множитель k и перенос; кнопки включают/выключают перенос и проекцию."},
       {k:"co",tone:"brass",title:"Что меняется, а что нет",text:"Перенос не меняет ни модуль, ни направление. Умножение на число меняет модуль (в |k| раз) и, если k отрицательное, разворачивает вектор. Проекция — это уже скаляр: число со знаком."}
     ]},
     {id:"s4",acc:"acc-cyan",kicker:"Закрепление",title:"Задачи и блиц",blocks:[
@@ -2250,7 +2252,7 @@ function blockHTML(b){
   switch(b.k){
     case "nb":return '<div class="notebook"><span class="nb-badge">✎ В тетрадь</span><p>'+(b.term?'<span class="term">'+esc(b.term)+"</span>":"")+b.text+"</p>"+(b.sub?'<p class="nb-sub">'+b.sub+"</p>":"")+"</div>";
     case "facts":return '<ul class="facts">'+b.items.map(function(i){return "<li><span>"+i+"</span></li>"}).join("")+"</ul>";
-    case "f":return '<div class="frow">'+b.items.map(function(i){return '<button class="fchip" title="Скопировать формулу">'+esc(i.t)+"</button>"+(i.note?'<span style="font-size:.85em;color:var(--mut)">— '+esc(i.note)+"</span>":"")}).join("")+"</div>";
+    case "f":return '<div class="frow">'+b.items.map(function(i){return '<button class="fchip" title="Скопировать формулу">'+typeset(esc(i.t))+"</button>"+(i.note?'<span style="font-size:.85em;color:var(--mut)">— '+esc(i.note)+"</span>":"")}).join("")+"</div>";
     case "co":return '<div class="callout co-'+b.tone+'"><div><span class="co-t">'+esc(b.title)+"</span><p>"+b.text+"</p></div></div>";
     case "table":return '<div class="tblwrap"><table><thead><tr>'+b.head.map(function(h){return "<th>"+esc(h)+"</th>"}).join("")+"</tr></thead><tbody>"+b.rows.map(function(r){return "<tr>"+r.map(function(c,i){return "<td"+(b.num&&b.num.indexOf(i)>=0?' class="num"':"")+">"+c+"</td>"}).join("")+"</tr>"}).join("")+"</tbody></table></div>";
     case "ladder":
@@ -2509,57 +2511,74 @@ function mountVector(root){
   return {destroy:function(){}};
 }
 function vecopsHTML(){
+  var grid="";
+  for(var i=-7;i<=18;i++){var gx=140+i*16;grid+='<line x1="'+gx+'" y1="26" x2="'+gx+'" y2="314" stroke="#8B96AD" stroke-width="0.5" opacity=".13"/>';}
+  for(var j=-9;j<=9;j++){var gy=170+j*16;grid+='<line x1="28" y1="'+gy+'" x2="428" y2="'+gy+'" stroke="#8B96AD" stroke-width="0.5" opacity=".13"/>';}
+  var ticks="";
+  for(var i2=-7;i2<=18;i2++){var tx=140+i2*16;ticks+='<line x1="'+tx+'" y1="167" x2="'+tx+'" y2="173" stroke="#8B96AD" stroke-width="1"/>';if(i2%2===0){ticks+='<text x="'+tx+'" y="184" font-size="8" fill="#8B96AD" text-anchor="middle">'+i2+'</text>';}}
   return '<div class="widget">'+wHead("ТРЕНАЖЁР · ОПЕРАЦИИ НАД ВЕКТОРОМ")
-  +'<svg class="stage" viewBox="0 0 460 320" role="img" aria-label="Вектор, его параллельный перенос, умножение на число и проекция на ось">'
+  +'<svg class="stage" viewBox="0 0 460 320" role="img" aria-label="Вектор из начала координат, его перенос, умножение на число и проекция на ось">'
   +'<defs><marker id="voArr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#FF6166"/></marker>'
+  +'<marker id="voArrT" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#FF6166" fill-opacity=".5"/></marker>'
   +'<marker id="voArrS" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#FF6166"/></marker>'
-  +'<marker id="voArrC" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#3BC9F2"/></marker>'
-  +'<marker id="voArrG" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#46E0A6"/></marker>'
   +'<marker id="voAx" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#8B96AD"/></marker></defs>'
-  +'<line x1="20" y1="160" x2="440" y2="160" stroke="#8B96AD" stroke-width="1.2" marker-end="url(#voAx)"/>'
-  +'<text x="446" y="164" font-size="10" fill="#8B96AD">x</text>'
-  +'<g id="voProjG"><line id="voPl" x1="0" y1="0" x2="0" y2="0" stroke="#F5B841" stroke-width="1.2" stroke-dasharray="4 4"/><text id="voPlT" x="0" y="0" font-size="10" fill="#F5B841" text-anchor="middle"></text></g>'
-  +'<g id="voTransG"><line id="voTl" x1="0" y1="0" x2="0" y2="0" stroke="#3BC9F2" stroke-width="2.2" marker-end="url(#voArrC)"/><circle id="voTc" cx="0" cy="0" r="3" fill="#3BC9F2"/></g>'
-  +'<line id="voKl" x1="150" y1="160" x2="150" y2="160" stroke="#46E0A6" stroke-width="2.2" marker-end="url(#voArrG)"/>'
-  +'<line id="voAl" x1="150" y1="160" x2="150" y2="160" stroke="#FF6166" stroke-width="2.6" marker-end="url(#voArr)"/>'
-  +'<circle cx="150" cy="160" r="3" fill="#FF6166"/>'
+  +grid
+  +'<line x1="20" y1="170" x2="440" y2="170" stroke="#8B96AD" stroke-width="1.2" marker-end="url(#voAx)"/>'
+  +'<text x="446" y="174" font-size="10" fill="#8B96AD">x</text>'
+  +ticks
+  +'<path id="voArc" d="" stroke="#F5B841" stroke-width="1.3" fill="none"/>'
+  +'<text id="voArcT" x="0" y="0" font-size="10" fill="#F5B841" text-anchor="middle"></text>'
+  +'<g id="voProjG"><line id="voPl" x1="0" y1="0" x2="0" y2="0" stroke="#F5B841" stroke-width="1.2" stroke-dasharray="4 4"/><text id="voPlT" x="0" y="0" font-size="10" fill="#F5B841"></text></g>'
+  +'<g id="voTransG"><line id="voC1" x1="0" y1="0" x2="0" y2="0" stroke="#9AA7BD" stroke-width="1" stroke-dasharray="3 3"/><line id="voC2" x1="0" y1="0" x2="0" y2="0" stroke="#9AA7BD" stroke-width="1" stroke-dasharray="3 3"/><line id="voTl" x1="0" y1="0" x2="0" y2="0" stroke="#FF6166" stroke-opacity=".5" stroke-width="2.6" marker-end="url(#voArrT)"/><circle id="voTc" cx="0" cy="0" r="3" fill="#FF6166" fill-opacity=".5"/></g>'
+  +'<line id="voAl" x1="140" y1="170" x2="140" y2="170" stroke="#FF6166" stroke-width="2.6" marker-end="url(#voArr)"/>'
+  +'<circle cx="140" cy="170" r="3" fill="#FF6166"/>'
   +'<text id="voLa" x="0" y="0" font-size="12" font-weight="700" font-style="italic" fill="#FF6166">a</text><path id="voLaA" d="" stroke="#FF6166" stroke-width="1.3" fill="none" marker-end="url(#voArrS)"/>'
   +'</svg>'
-  +'<div class="sliders"><div class="sl"><label style="text-transform:none">|a| (длина)</label><input type="range" id="voL" min="1" max="5" step="1" value="3"><output id="voLo">3</output></div>'
-  +'<div class="sl"><label style="text-transform:none">угол α, °</label><input type="range" id="voAng" min="0" max="360" step="15" value="30"><output id="voAo">30</output></div>'
+  +'<div class="sliders"><div class="sl"><label style="text-transform:none">угол α, °</label><input type="range" id="voAng" min="0" max="360" step="15" value="30"><output id="voAo">30</output></div>'
   +'<div class="sl"><label style="text-transform:none">множитель k</label><input type="range" id="voK" min="-1.5" max="1.5" step="0.5" value="1"><output id="voKo">1</output></div>'
-  +'<div class="sl"><label style="text-transform:none">перенос вправо, кл.</label><input type="range" id="voT" min="0" max="8" step="1" value="5"><output id="voTo">5</output></div></div>'
-  +'<div class="readouts" style="padding-top:10px"><div class="ro"><small style="text-transform:none">|<span class="vec">a</span>|</small><b id="voRm">3</b></div><div class="ro"><small style="text-transform:none">проекция aₓ</small><b id="voRp">2,6</b></div><div class="ro br"><small style="text-transform:none">|k·<span class="vec">a</span>|</small><b id="voRk">3</b></div></div>'
-  +'<div class="w-ctrl"><button class="sbtn" id="voBtnT" aria-pressed="true">Перенос</button><button class="sbtn" id="voBtnK" aria-pressed="true">Умножение</button><button class="sbtn" id="voBtnP" aria-pressed="true">Проекция</button></div>'
-  +'<p class="w-note">Красный — исходный вектор <span class="vec">a</span>. Голубой — его <b>параллельный перенос</b> (вектор не меняется). Зелёный — <b>k·<span class="vec">a</span></b>: длина ×|k|, при k&lt;0 направление обратное. Пунктир — <b>проекция</b> на ось x: aₓ = |<span class="vec">a</span>|·cos α.</p>'
+  +'<div class="sl"><label style="text-transform:none">перенос вправо, кл.</label><input type="range" id="voT" min="0" max="8" step="1" value="0"><output id="voTo">0</output></div></div>'
+  +'<div class="readouts" style="padding-top:10px"><div class="ro"><small style="text-transform:none">|<span class="vec">a</span>|</small><b id="voRm">5</b></div><div class="ro"><small style="text-transform:none">|k·<span class="vec">a</span>|</small><b id="voRk">5</b></div><div class="ro br"><small style="text-transform:none">проекция (k·a)ₓ</small><b id="voRp">4,33</b></div></div>'
+  +'<div class="w-ctrl"><button class="sbtn" id="voBtnT" aria-pressed="true">Перенос</button><button class="sbtn" id="voBtnP" aria-pressed="true">Проекция</button></div>'
+  +'<p class="w-note">Длина исходного вектора фиксирована: |<span class="vec">a</span>| = 5 кл., начало в точке 0. Ползунок <b>k</b> меняет сам вектор: k·<span class="vec">a</span> (длина ×|k|, при k&lt;0 — разворот). Ползунок <b>переноса</b> «выезжает» копию того же вектора (полупрозрачная) из-за исходного; пунктир соединяет начала и концы. Дуга — угол α. Пунктир к оси — проекция.</p>'
   +'</div>';
 }
 function mountVecops(root){
   var q=function(s){return root.querySelector(s)};
-  var L=q("#voL"),A=q("#voAng"),K=q("#voK"),T=q("#voT");
+  var A=q("#voAng"),K=q("#voK"),T=q("#voT");
+  var OX=140,OY=170,S=16,BASE=5;
   function draw(){
-    var l=+L.value,ang=+A.value,k=+K.value,t=+T.value;
-    var rad=ang*Math.PI/180,ux=Math.cos(rad),uy=-Math.sin(rad),S=16;
-    var X=150+l*S*ux,Y=160+l*S*uy;
+    var ang=+A.value,k=+K.value,t=+T.value;
+    var vl=BASE*k,rad=ang*Math.PI/180,ux=Math.cos(rad),uy=-Math.sin(rad);
+    var X=OX+vl*S*ux,Y=OY+vl*S*uy;
     q("#voAl").setAttribute("x2",X);q("#voAl").setAttribute("y2",Y);
-    q("#voLa").setAttribute("x",X+8);q("#voLa").setAttribute("y",Y-6);
-    q("#voLaA").setAttribute("d","M"+(X+7)+" "+(Y-16)+" L"+(X+16)+" "+(Y-16));
-    q("#voPl").setAttribute("x1",X);q("#voPl").setAttribute("y1",Y);q("#voPl").setAttribute("x2",X);q("#voPl").setAttribute("y2",160);
-    q("#voPlT").setAttribute("x",X);q("#voPlT").setAttribute("y",174);
-    q("#voPlT").textContent=String(Math.round(l*ux*100)/100).replace(".",",");
-    var sx=150+t*S,ex=sx+l*S*ux,ey=160+l*S*uy;
-    q("#voTl").setAttribute("x1",sx);q("#voTl").setAttribute("y1",160);q("#voTl").setAttribute("x2",ex);q("#voTl").setAttribute("y2",ey);
-    q("#voTc").setAttribute("cx",sx);q("#voTc").setAttribute("cy",160);
-    q("#voKl").setAttribute("x2",150+k*l*S*ux);q("#voKl").setAttribute("y2",160+k*l*S*uy);
-    q("#voLo").textContent=l;q("#voAo").textContent=ang;
-    q("#voKo").textContent=String(k).replace(".",",");q("#voTo").textContent=t;
-    q("#voRm").textContent=l;
-    q("#voRp").textContent=String(Math.round(l*ux*100)/100).replace(".",",");
-    q("#voRk").textContent=String(Math.round(Math.abs(k)*l*100)/100).replace(".",",");
+    var show=vl!==0;
+    q("#voLa").setAttribute("x",X+8);q("#voLa").setAttribute("y",Y-6);q("#voLa").textContent=show?"a":"";
+    q("#voLaA").setAttribute("d",show?("M"+(X+7)+" "+(Y-14)+" L"+(X+16)+" "+(Y-14)):"");
+    q("#voPl").setAttribute("x1",X);q("#voPl").setAttribute("y1",Y);q("#voPl").setAttribute("x2",X);q("#voPl").setAttribute("y2",OY);
+    q("#voPlT").setAttribute("x",X+6);q("#voPlT").setAttribute("y",(Y+OY)/2);
+    q("#voPlT").textContent=String(Math.round(vl*ux*100)/100).replace(".",",");
+    var sx=OX+t*S,ex=sx+vl*S*ux,ey=OY+vl*S*uy;
+    q("#voTl").setAttribute("x1",sx);q("#voTl").setAttribute("y1",OY);q("#voTl").setAttribute("x2",ex);q("#voTl").setAttribute("y2",ey);
+    q("#voTc").setAttribute("cx",sx);q("#voTc").setAttribute("cy",OY);
+    q("#voC1").setAttribute("x1",OX);q("#voC1").setAttribute("y1",OY);q("#voC1").setAttribute("x2",sx);q("#voC1").setAttribute("y2",OY);
+    q("#voC2").setAttribute("x1",X);q("#voC2").setAttribute("y1",Y);q("#voC2").setAttribute("x2",ex);q("#voC2").setAttribute("y2",ey);
+    var deg=k>=0?ang:(ang+180)%360;
+    if(show){
+      var dr=deg*Math.PI/180,r=30;
+      var ax0=OX+r,ay0=OY,ax1=OX+r*Math.cos(dr),ay1=OY-r*Math.sin(dr);
+      q("#voArc").setAttribute("d","M"+ax0+" "+ay0+" A"+r+" "+r+" 0 "+(deg>180?1:0)+" 0 "+ax1+" "+ay1);
+      var mr=(deg/2)*Math.PI/180;
+      q("#voArcT").setAttribute("x",OX+44*Math.cos(mr));q("#voArcT").setAttribute("y",OY-44*Math.sin(mr)+3);
+      q("#voArcT").textContent=deg+"°";
+    } else {q("#voArc").setAttribute("d","");q("#voArcT").textContent="";}
+    q("#voAo").textContent=ang;q("#voKo").textContent=String(k).replace(".",",");q("#voTo").textContent=t;
+    q("#voRm").textContent=BASE;
+    q("#voRk").textContent=String(Math.round(Math.abs(k)*BASE*100)/100).replace(".",",");
+    q("#voRp").textContent=String(Math.round(vl*ux*100)/100).replace(".",",");
   }
-  [L,A,K,T].forEach(function(s){s.addEventListener("input",draw)});
+  [A,K,T].forEach(function(s){s.addEventListener("input",draw)});
   function tog(btn,sel){q(btn).addEventListener("click",function(){var on=this.getAttribute("aria-pressed")==="true";this.setAttribute("aria-pressed",on?"false":"true");q(sel).style.display=on?"none":"";});}
-  tog("#voBtnT","#voTransG");tog("#voBtnK","#voKl");tog("#voBtnP","#voProjG");
+  tog("#voBtnT","#voTransG");tog("#voBtnP","#voProjG");
   draw();
   return {destroy:function(){}};
 }
@@ -4123,6 +4142,7 @@ function lessonText(rec,L){
 function frac(a,b){return '<span class="frac"><span class="top">'+a+'</span><span class="bot">'+b+'</span></span>';}
 function typeset(h){
   if(!h)return h;
+  h=h.replace(/\u221a\(([^)]*)\)/g,function(m,a){return '<span class="sqrt">\u221a<span class="rad">'+a+'</span></span>';});
   h=h.split("весь путь / всё время").join(frac("весь путь","всё время"));
   h=h.split("путь / время").join(frac("путь","время"));
   h=h.split("s общ / t общ").join(frac("s общ","t общ"));
