@@ -697,6 +697,14 @@ body.ro #btnNew,body.ro #selMode,body.ro #bulkBar,body.ro #resetData,body.ro #dr
 .c-group.ch-work .cg-dot{background:var(--green)}
 .cg-count{font-size:11px;color:var(--mut);border:1px solid var(--line);border-radius:999px;padding:2px 9px;flex:none}
 .cg-line{flex:1;height:1px;background:var(--line)}
+.card-final{border-color:var(--brass);background:linear-gradient(160deg,rgba(245,184,65,.14),var(--surf) 55%,var(--bg2));box-shadow:0 0 0 1px rgba(245,184,65,.35),0 10px 30px rgba(245,184,65,.12)}
+.card-final h3{color:var(--brass)}
+.c-final{font-size:10px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:#241a05;background:linear-gradient(90deg,var(--brass),#ffd77a);border-radius:999px;padding:3px 9px}
+.open-tasks{display:flex;flex-direction:column;gap:10px;margin:14px 0}
+.otask{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-left:3px solid var(--cyan);border-radius:12px;padding:12px 15px;background:linear-gradient(160deg,var(--surf),var(--bg2))}
+.otask .tnum{flex:none;width:26px;height:26px;border-radius:8px;background:var(--bg2);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--cyan)}
+.otask p{margin:0;font-size:14px;line-height:1.55}
+.ohint{display:block;margin-top:6px;font-size:12px;color:var(--mut)}
 @media print{
   @page{margin:14mm}
   body{background:#fff;color:#111;font-size:11.5pt}
@@ -1683,7 +1691,7 @@ var QUIZ=[
 ];
 LESSONS.review={
   grad:"обобщение главы · тест",heroWidget:"quiz",
-  goals:["<b>Повторить:</b> все определения и формулы главы «Движение и взаимодействие».","<b>Проверить:</b> себя итоговым тестом (10 вопросов) и блицем.","<b>Увидеть:</b> типичные ошибки и как их не делать."],
+  goals:["<b>Повторить:</b> все определения и формулы главы «Движение и взаимодействие».","<b>Проверить:</b> себя итоговым тестом (10 вопросов), блицем и открытыми задачами без вариантов ответа.","<b>Увидеть:</b> типичные ошибки и как их не делать."],
   sections:[
     {id:"s0",acc:"acc-ind",kicker:"Все формулы",title:"Формулы главы на одном экране",blocks:[
       {k:"f",items:[{t:"v = s / t"},{t:"s = v · t"},{t:"t = s / v"},{t:"v(ср) = s(весь) / t(всё)"},{t:"m₁ / m₂ = v₂ / v₁"},{t:"ρ = m / V"},{t:"m = ρ · V"},{t:"V = m / ρ"},{t:"1 м/с = 3,6 км/ч"},{t:"1 г/см³ = 1000 кг/м³"}]},
@@ -1725,6 +1733,21 @@ LESSONS.review={
         {q:"ρ = ?",a:"m/V."},
         {q:"1 г/см³ в кг/м³?",a:"1000."},
         {q:"Масса на Луне?",a:"та же."}]}
+    ]},
+    {id:"sP",acc:"acc-cyan",kicker:"Открытые задачи",title:"Задачи без вариантов ответа — реши сам",blocks:[
+      {k:"p",text:"Задачи по всем пройденным темам главы. Вариантов ответа нет — решай в тетради с полным оформлением (Дано → СИ → Решение → Ответ). Подсказки — только напоминание формулы, не ответ."},
+      {k:"open",items:[
+        {q:"Пассажир сидит в вагоне идущего поезда. Относительно каких тел он покоится, а относительно каких движется? Приведи по два примера и объясни.",hint:"движение и покой относительны — зависит от тела отсчёта"},
+        {q:"Тело прошло по прямой 300 м вправо, затем 100 м влево. Найди путь и изменение координаты. Почему они не равны?",hint:"путь — длина траектории; изменение координаты — со знаком"},
+        {q:"Скорость поезда 72 км/ч. Переведи её в м/с и найди путь, который поезд проходит за 20 с.",hint:"1 м/с = 3,6 км/ч; s = v·t"},
+        {q:"Расстояние между станциями 1,5 км, скорость велосипедиста 5 м/с. Найди время движения в секундах и в минутах.",hint:"t = s/v; держи одни единицы"},
+        {q:"Первые 100 м спортсмен пробежал за 20 с, следующие 100 м — за 25 с. Найди среднюю скорость на всей дистанции. Можно ли усреднить скорости арифметически?",hint:"v(ср) = весь путь / всё время"},
+        {q:"График пути — прямая из начала координат через точку (4 с; 12 м). Найди скорость и запиши зависимость s(t). Какой была бы скорость, если бы прямая шла через (4 с; 20 м)?"},
+        {q:"Две тележки оттолкнулись из покоя: лёгкая получила 4 м/с, тяжёлая — 1 м/с. Во сколько раз различаются их массы? Какая тележка инертнее?",hint:"m₁/m₂ = v₂/v₁"},
+        {q:"Тело массой 270 г имеет объём 100 см³. Найди плотность в г/см³ и кг/м³ и предположи, что это за вещество.",hint:"ρ = m/V; 1 г/см³ = 1000 кг/м³"},
+        {q:"Масса керосина в баке 800 г, плотность керосина 0,8 г/см³. Найди объём керосина в см³ и в литрах.",hint:"V = m/ρ; 1 л = 1000 см³"}
+      ]},
+      {k:"co",tone:"brass",title:"Как проверять себя",text:"После решения сверься с конспектами соответствующих тем и с интерактивными тренажёрами: они показывают правильные соотношения и величины. Ответы здесь намеренно не приведены."}
     ]},
     {id:"s4",acc:"acc-brass",kicker:"Итог",title:"Глава завершена",blocks:[
       {k:"fin",check:["Пройден интерактивный тест (10 вопросов) — оценка и разбор ошибок.","Повторены все формулы и понятия главы.","Разобраны типичные ошибки: средняя, единицы, путь/координата, график/траектория, масса/вес.","Готов к переходу к главе «Силы в природе»."],
@@ -1923,10 +1946,10 @@ function renderGrid(){
   if(showDone){var n=state.records.filter(function(r){return r.chapter==="motion"}).length;$("#doneSub").textContent=n+" из "+n+" конспектов готовы · интерактивный тест в конце главы"}
   var cards=list.map(function(r){
     var ch=CHAPTERS[r.chapter],st=STATUS[r.status],canOpen=r.status==="ready"&&LESSONS[r.id];
-    return '<article class="card '+ch.cls+'" data-id="'+r.id+'"'+(ui.sort==="custom"&&!ui.selecting&&TEACHER?' draggable="true"':'')+' tabindex="0" aria-label="'+esc(r.title)+'">'
-      +'<div class="c-top"><span class="c-chap">'+esc(ch.name)+'</span><span class="c-status '+st.cls+'">'+st.label+'</span><input type="checkbox" class="c-check" '+(ui.selected[r.id]?"checked":"")+' aria-label="Выбрать"></div>'
+    return '<article class="card '+ch.cls+(r.id==="review"?" card-final":"")+'" data-id="'+r.id+'"'+(ui.sort==="custom"&&!ui.selecting&&TEACHER?' draggable="true"':'')+' tabindex="0" aria-label="'+esc(r.title)+'">'
+      +'<div class="c-top"><span class="c-chap">'+esc(ch.name)+'</span>'+(r.id==="review"?'<span class="c-final">Итог главы</span>':"")+'<span class="c-status '+st.cls+'">'+st.label+'</span><input type="checkbox" class="c-check" '+(ui.selected[r.id]?"checked":"")+' aria-label="Выбрать"></div>'
       +"<h3>"+esc(r.title)+"</h3>"
-      +'<div class="c-meta"><span class="cm-date">'+fmtD(r.date)+"</span><span>"+esc(TYPES[r.type])+"</span><span>"+r.minutes+" мин</span></div>"
+      +'<div class="c-meta">'+(r.id==="review"?"":'<span class="cm-date">'+fmtD(r.date)+"</span>")+'<span>'+esc(TYPES[r.type])+"</span><span>"+r.minutes+" мин</span></div>"
       +'<div class="c-terms">'+r.terms.slice(0,4).map(function(t){return "<span>"+typeset(esc(t))+"</span>"}).join("")+"</div>"
       +(r.formulas.length?'<div class="c-form">'+typeset(esc(r.formulas[0]))+"</div>":"")
       +'<div class="c-foot"><button class="c-open '+(canOpen?"ready":"other")+'">'
@@ -2033,7 +2056,7 @@ function openDrawer(mode,id){
     var r=state.records.filter(function(x){return x.id===id})[0];if(!r)return;
     var ch=CHAPTERS[r.chapter],st=STATUS[r.status],canOpen=r.status==="ready"&&LESSONS[r.id];
     $("#drawerTitle").textContent="Паспорт урока";
-    body.innerHTML='<div class="dr-status"><span class="c-status '+st.cls+'">'+st.label+'</span><span class="mchip">'+esc(ch.name)+'</span><span class="mchip">'+esc(TYPES[r.type])+'</span><span class="mchip hot">'+fmtD(r.date)+" · "+r.minutes+" мин</span></div>"
+    body.innerHTML='<div class="dr-status"><span class="c-status '+st.cls+'">'+st.label+'</span><span class="mchip">'+esc(ch.name)+'</span><span class="mchip">'+esc(TYPES[r.type])+'</span><span class="mchip hot">'+(r.id==="review"?r.minutes+" мин":fmtD(r.date)+" · "+r.minutes+" мин")+'</span></div>'
       +'<div class="dr-title">'+esc(r.title)+"</div>"
       +(r.goals.length?'<div class="dr-sec"><div class="dl">Цели и содержание</div><ul>'+r.goals.map(function(g){return "<li>"+typeset(esc(g))+"</li>"}).join("")+"</ul></div>":"")
       +(r.terms.length?'<div class="dr-sec"><div class="dl">Ключевые термины</div><div class="kw">'+r.terms.map(function(t){return "<span>"+typeset(esc(t))+"</span>"}).join("")+"</div></div>":"")
@@ -2123,6 +2146,7 @@ function blockHTML(b){
           var sol='<div class="sol"><div class="sol-in"><div class="sol-pad">'+(t.sol||[]).map(function(p){return "<p>"+p+"</p>"}).join("")+(t.lines?'<ul>'+t.lines.map(function(l){return "<li>"+l+"</li>"}).join("")+"</ul>":"")+(t.ans?'<span class="ans">'+esc(t.ans)+"</span>":"")+"</div></div></div>";
           return '<div class="task"><div class="task-top"><span class="tnum">'+esc(t.n)+'</span><span class="tdiff '+t.dc+'">'+esc(t.diff)+'</span><button class="task-toggle" aria-expanded="false"><span>Решение</span>'+CHEV+'</button></div><p class="task-q">'+t.q+"</p>"+sol+"</div>";
         }).join("");
+    case "open":return '<div class="open-tasks">'+b.items.map(function(t,i){return '<div class="otask"><span class="tnum">'+(i+1)+'</span><div><p>'+t.q+'</p>'+(t.hint?'<span class="ohint">Подсказка: '+t.hint+'</span>':"")+'</div></div>'}).join("")+'</div>';
     case "blitz":return '<div class="blitz">'+b.items.map(function(i){return '<div class="flip"><button class="flip-q" aria-expanded="false"><i>?</i>'+esc(i.q)+CHEV+'</button><div class="sol"><div class="sol-in"><div class="sol-pad"><p>'+esc(i.a)+"</p></div></div></div></div>"}).join("")+"</div>";
     case "fin":
       return '<div class="fin"><div class="panel"><h3 style="color:var(--green)">Выводы — проговорить с классом</h3><ul class="check">'+b.check.map(function(c){return "<li><span>"+esc(c)+"</span></li>"}).join("")+'</ul><div class="kw">'+b.kw.map(function(k){return "<span>"+esc(k)+"</span>"}).join("")+"</div></div>"
@@ -3838,7 +3862,7 @@ function mountReader(id){
   var parts=rec.title.split(". ");
   var h1=parts.length>1?esc(parts[0])+'<span class="tg">'+esc(parts.slice(1).join(". "))+"</span>":esc(rec.title)+(L.grad?'<span class="tg">'+esc(L.grad)+"</span>":"");
   var html='<div class="r-hero'+(L.heroWidget?"":" single")+'"><div><span class="kicker">'+esc(CHAPTERS[rec.chapter].name)+" · "+esc(TYPES[rec.type])+"</span><h1>"+h1+'</h1><div class="h1bar"></div>'
-    +'<div class="meta"><span class="mchip hot">'+fmtD(rec.date)+'</span><span class="mchip">'+rec.minutes+' минут</span><span class="mchip">Физика · 7 класс</span></div>'
+    +'<div class="meta">'+(rec.id==="review"?"":'<span class="mchip hot">'+fmtD(rec.date)+'</span>')+'<span class="mchip">'+rec.minutes+' минут</span><span class="mchip">Физика · 7 класс</span></div>'
     +'<div class="goals"><h3>Цели урока</h3><ul>'+L.goals.map(function(g){return "<li><span>"+g+"</span></li>"}).join("")+"</ul></div></div>"
     +(L.heroWidget?widgetHTML(L.heroWidget):"")+"</div>";
   L.sections.forEach(function(s,i){
