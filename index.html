@@ -688,6 +688,15 @@ body.ro #btnNew,body.ro #selMode,body.ro #bulkBar,body.ro #resetData,body.ro #dr
 .worked-f{font-family:'JetBrains Mono',monospace;font-size:14px;color:var(--brass)}
 .worked-a{padding:11px 16px;border-top:1px solid var(--line);font-weight:700;color:var(--green);font-size:14px}
 @media(max-width:640px){.worked-cols{grid-template-columns:1fr}.worked-d{border-right:0;border-bottom:1px solid var(--line)}}
+.c-group{grid-column:1/-1;display:flex;align-items:center;gap:10px;margin:20px 0 6px;padding-top:16px;border-top:1px solid var(--line)}
+.c-group.first{margin-top:2px;padding-top:0;border-top:0}
+.c-group h4{font-family:'Russo One',sans-serif;font-size:15px;font-weight:400;letter-spacing:.02em;color:var(--ink);margin:0}
+.cg-dot{width:10px;height:10px;border-radius:3px;background:var(--ind);flex:none}
+.c-group.ch-forces .cg-dot{background:var(--brass)}
+.c-group.ch-pressure .cg-dot{background:var(--cyan)}
+.c-group.ch-work .cg-dot{background:var(--green)}
+.cg-count{font-size:11px;color:var(--mut);border:1px solid var(--line);border-radius:999px;padding:2px 9px;flex:none}
+.cg-line{flex:1;height:1px;background:var(--line)}
 @media print{
   @page{margin:14mm}
   body{background:#fff;color:#111;font-size:11.5pt}
@@ -1912,7 +1921,7 @@ function renderGrid(){
   var showDone=motionDone()&&(ui.chapter==="all"||ui.chapter==="motion");
   $("#doneBanner").classList.toggle("show",showDone);
   if(showDone){var n=state.records.filter(function(r){return r.chapter==="motion"}).length;$("#doneSub").textContent=n+" из "+n+" конспектов готовы · интерактивный тест в конце главы"}
-  grid.innerHTML=list.map(function(r){
+  var cards=list.map(function(r){
     var ch=CHAPTERS[r.chapter],st=STATUS[r.status],canOpen=r.status==="ready"&&LESSONS[r.id];
     return '<article class="card '+ch.cls+'" data-id="'+r.id+'"'+(ui.sort==="custom"&&!ui.selecting&&TEACHER?' draggable="true"':'')+' tabindex="0" aria-label="'+esc(r.title)+'">'
       +'<div class="c-top"><span class="c-chap">'+esc(ch.name)+'</span><span class="c-status '+st.cls+'">'+st.label+'</span><input type="checkbox" class="c-check" '+(ui.selected[r.id]?"checked":"")+' aria-label="Выбрать"></div>'
@@ -1923,7 +1932,19 @@ function renderGrid(){
       +'<div class="c-foot"><button class="c-open '+(canOpen?"ready":"other")+'">'
       +(canOpen?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5v13z"/></svg>Открыть конспект':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg>Паспорт урока')
       +'</button><button class="c-star'+(r.fav?" fav":"")+'" aria-label="В избранное">'+STAR+'</button><span class="c-drag" title="Перетащить">'+GRIP+"</span></div></article>";
-  }).join("");
+  });
+  if(ui.sort==="custom"){grid.innerHTML=cards.join("");}
+  else{
+    var html="",first=true;
+    Object.keys(CHAPTERS).forEach(function(ck){
+      var idxs=[];list.forEach(function(r,i){if(r.chapter===ck)idxs.push(i)});
+      if(!idxs.length)return;
+      html+='<div class="c-group '+CHAPTERS[ck].cls+(first?" first":"")+'"><span class="cg-dot"></span><h4>'+esc(CHAPTERS[ck].name)+'</h4><span class="cg-count">'+idxs.length+'</span><span class="cg-line"></span></div>';
+      first=false;
+      idxs.forEach(function(i){html+=cards[i]});
+    });
+    grid.innerHTML=html;
+  }
 }
 $("#grid").addEventListener("click",function(e){
   var card=e.target.closest(".card");if(!card)return;
