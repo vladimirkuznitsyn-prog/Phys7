@@ -122,7 +122,7 @@ h1,h2,h3.disp{font-family:'Russo One';font-weight:400}
 .sec-head h2{font-size:clamp(1.35rem,2.4vw,1.8rem);margin-top:8px}
 .sec-head .ubar{width:74px;height:4px;border-radius:2px;margin-top:12px;background:linear-gradient(90deg,var(--acc,var(--ind)),transparent)}
 .sec-head .kicker{color:var(--acc,var(--ind))}
-.chstrip{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.chstrip{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
 .chcard{--ch:var(--ind);border:1px solid var(--line);border-radius:16px;padding:16px 17px;background:linear-gradient(160deg,var(--surf2),var(--surf));cursor:pointer;transition:.25s;text-align:left;position:relative;overflow:hidden;color:var(--ink)}
 .chcard::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(180deg,var(--ch),transparent)}
 .chcard:hover{transform:translateY(-4px);border-color:var(--ch);box-shadow:0 14px 30px rgba(0,0,0,.35)}
@@ -705,6 +705,15 @@ body.ro #btnNew,body.ro #selMode,body.ro #bulkBar,body.ro #resetData,body.ro #dr
 .otask .tnum{flex:none;width:26px;height:26px;border-radius:8px;background:var(--bg2);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--cyan)}
 .otask p{margin:0;font-size:14px;line-height:1.55}
 .ohint{display:block;margin-top:6px;font-size:12px;color:var(--mut)}
+.ch-math{--ch:var(--red)}
+.card.ch-math{background:linear-gradient(165deg,rgba(255,97,102,.12),var(--surf) 60%,var(--bg2));border-color:rgba(255,97,102,.35)}
+.chcard.ch-math{background:linear-gradient(160deg,rgba(255,97,102,.14),var(--surf))}
+.c-group.ch-math .cg-dot{background:var(--red)}
+.c-sub{grid-column:1/-1;display:flex;align-items:center;gap:8px;margin:10px 0 2px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--red)}
+.c-sub::after{content:"";flex:1;height:1px;background:rgba(255,97,102,.3)}
+.btn-red{background:linear-gradient(90deg,var(--red),#ff8a8e);color:#2a0b0d;border-color:transparent}
+body[data-math="1"] .r-hero{background:linear-gradient(160deg,rgba(255,97,102,.12),transparent 70%)}
+body[data-math="1"] .r-hero h1 .tg{color:var(--red)}
 @media print{
   @page{margin:14mm}
   body{background:#fff;color:#111;font-size:11.5pt}
@@ -784,6 +793,7 @@ body.ro #btnNew,body.ro #selMode,body.ro #bulkBar,body.ro #resetData,body.ro #dr
         <div class="cta rv" style="--d:.18s">
           <button class="btn btn-primary" data-goto="library"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5v13zM4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>Открыть библиотеку</button>
           <button class="btn btn-green" id="heroReview">Обобщающий урок →</button>
+          <button class="btn btn-red" id="mathLink">Вся нужная математика →</button>
         </div>
         <div class="stats rv" style="--d:.22s">
           <div class="stat"><b id="stTotal">0</b><small>конспектов в плане</small></div>
@@ -938,7 +948,8 @@ var CHAPTERS={
   motion:{name:"Движение и взаимодействие",cls:"ch-motion"},
   forces:{name:"Силы в природе",cls:"ch-forces"},
   pressure:{name:"Давление твёрдых тел, жидкостей и газов",cls:"ch-pressure"},
-  work:{name:"Работа, мощность, энергия",cls:"ch-work"}
+  work:{name:"Работа, мощность, энергия",cls:"ch-work"},
+  math:{name:"Вся нужная математика",cls:"ch-math"}
 };
 var TYPES={new:"Новый материал",practice:"Решение задач",lab:"Лабораторная"};
 var STATUS={ready:{label:"Готов",cls:"cs-ready"},progress:{label:"В работе",cls:"cs-progress"},planned:{label:"В плане",cls:"cs-planned"}};
@@ -1759,6 +1770,56 @@ LESSONS.review={
 
 
 
+LESSONS.vec1={
+  grad:"вектор · модуль · направление",heroWidget:"vector",
+  goals:["<b>Знать:</b> определения вектора, модуля, равных и противоположных векторов; отличие вектора от скаляра.","<b>Уметь:</b> изображать вектор стрелкой, задавать координатами, находить модуль по теореме Пифагора.","<b>Понимать:</b> вектор имеет длину и направление; в физике это скорость, сила, перемещение."],
+  sections:[
+    {id:"s0",acc:"acc-red",kicker:"Актуализация",title:"Опора: скаляры и векторы",blocks:[
+      {k:"facts",items:["Скаляр — величина, у которой есть только числовое значение: масса, время, путь, температура, плотность.","Вектор — величина, у которой есть и значение, и направление: скорость, сила, перемещение.","В физике мы уже встречали векторы: скорость и сила имеют направление."]},
+      {k:"p",text:"Вопрос классу: «пройти 5 м» и «пройти 5 м на восток» — одинаковые ли это указания? Чем они отличаются?"}
+    ]},
+    {id:"s1",acc:"acc-red",kicker:"Основная теория · записать",title:"Что такое вектор",blocks:[
+      {k:"nb",term:"Вектор",text:" — величина, которая характеризуется <b>числовым значением (модулем) и направлением</b>. Обозначается буквой со стрелкой: a⃗, или отрезком со стрелкой на конце."},
+      {k:"nb",term:"Модуль вектора",text:" — длина вектора, его числовое значение; обозначается |a⃗| или просто a. Модуль — неотрицательное число (скаляр)."},
+      {k:"nb",term:"Равные векторы",text:" — векторы с <b>одинаковыми модулями и одинаковым направлением</b>. Противоположные — равные по модулю, но противоположные по направлению."},
+      {k:"f",items:[{t:"|a⃗| = √(aₓ² + aᵧ²)",note:"модуль по координатам (теорема Пифагора)"}]},
+      {k:"widget",w:"vector"},
+      {k:"co",tone:"red",title:"Направление — часть вектора",text:"Два вектора одинаковой длины, но разного направления — НЕ равны. Поэтому «скорость 5 м/с» без указания направления — неполное описание вектора скорости."}
+    ]},
+    {id:"s2",acc:"acc-brass",kicker:"Изображение",title:"Стрелка и координаты",blocks:[
+      {k:"nb",term:"Координаты вектора",text:" — пара чисел (aₓ; aᵧ), показывающая, на сколько вектор смещает по оси x и по оси y от начала к концу."},
+      {k:"steps",items:["Выбрать начало вектора (точку приложения).","Отложить по оси x величину aₓ, по оси y — aᵧ.","Соединить начало с концом стрелкой — это вектор.","Длина стрелки в выбранном масштабе = модуль."]},
+      {k:"table",head:["Величина","Скаляр или вектор","Почему"],rows:[
+        ['<span class="obj">Масса</span>','скаляр','только значение'],
+        ['<span class="obj">Время</span>','скаляр','только значение'],
+        ['<span class="obj">Путь</span>','скаляр','длина траектории, без направления'],
+        ['<span class="obj">Скорость</span>','вектор','значение + направление движения'],
+        ['<span class="obj">Сила</span>','вектор','значение + направление действия']],num:[]},
+      {k:"co",tone:"cyan",title:"Вектор ≠ просто отрезок",text:"Отрезок имеет только длину. Вектор — directed отрезок: у него есть начало, конец и направление (стрелка). Перенос вектора параллельно самому себе не меняет вектор (для свободных векторов)."}
+    ]},
+    {id:"s3",acc:"acc-green",kicker:"Закрепление",title:"Задачи и блиц",blocks:[
+      {k:"tasks",items:[
+        {n:"№1",diff:"база",dc:"d-base",q:"Вектор задан координатами (3; 4). Найди модуль.",sol:["|a| = √(3²+4²) = √25."],lines:["|a| = <b>5</b>"],ans:"5"},
+        {n:"№2",diff:"база",dc:"d-base",q:"Вектор (−3; 4). Найди модуль. Меняет ли знак координаты модуль?",sol:["|a| = √((−3)²+4²) = √25."],lines:["|a| = <b>5</b>; знак не влияет (квадрат)"],ans:"5"},
+        {n:"№3",diff:"база",dc:"d-base",q:"Вектор (6; 0). Каков модуль и направление?",sol:["Лежит на оси x."],lines:["|a| = <b>6</b>, вдоль +x"],ans:"6, вдоль оси x"},
+        {n:"№4",diff:"повышенная",dc:"d-hard",q:"Вектор a⃗ = (2; 3). Запиши противоположный вектор и его модуль.",sol:["Противоположный = (−2; −3); модуль тот же."],lines:["(−2; −3), |a| = √13 ≈ <b>3,61</b>"],ans:"(−2; −3), ≈3,61"},
+        {n:"№5",diff:"качественная",dc:"d-qual",q:"Скорость 5 м/с на восток и 5 м/с на запад — равные ли это векторы скорости?",sol:["Модули равны, направления противоположны → векторы противоположные, не равные."]}]},
+      {k:"blitz",items:[
+        {q:"Что такое вектор?",a:"величина со значением и направлением."},
+        {q:"Что такое модуль?",a:"длина (числовое значение) вектора."},
+        {q:"Скаляр — это?",a:"величина только со значением."},
+        {q:"Пример вектора в физике?",a:"скорость, сила, перемещение."},
+        {q:"Равные векторы — это?",a:"одинаковый модуль и направление."},
+        {q:"Как найти модуль по координатам?",a:"√(aₓ²+aᵧ²)."}]}
+    ]},
+    {id:"s4",acc:"acc-red",kicker:"Итоги",title:"Главные выводы урока",blocks:[
+      {k:"fin",check:["Вектор — значение + направление; скаляр — только значение.","Модуль |a⃗| — длина вектора, неотрицательный скаляр.","Равные векторы: одинаковые модуль и направление; противоположные: тот же модуль, обратное направление.","Координаты (aₓ; aᵧ) задают вектор на плоскости.","|a⃗| = √(aₓ²+aᵧ²) — теорема Пифагора."],
+       kw:["вектор","скаляр","модуль","направление","координаты","равные векторы"],
+       hw:[{text:"Выучить определения вектора, модуля, равных и противоположных векторов."},{text:"Найти модули векторов (3;4), (−3;4), (0;−5). <i>(ответы: 5; 5; 5)</i>"},{opt:true,text:"Привести 3 примера скаляров и 3 примеров векторов из физики и жизни."}]}
+    ]}
+  ]
+};
+
 /* ================= СИД ================= */
 var _mp=LESSONS.problems.sections.slice(1,3);
 for(var _i=0;_i<_mp.length;_i++){_mp[_i]=Object.assign({},_mp[_i],{id:"s"+(8+_i)});}
@@ -1775,6 +1836,7 @@ function seedRecords(){return [
   {id:"density",title:"Плотность вещества → Единицы плотности. Перевод единиц плотности",chapter:"motion",type:"new",status:"ready",date:"2026-12-12",minutes:45,fav:true,terms:["плотность", "кг/м³", "г/см³"],goals:["Определение плотности ρ = m/V", "Переводы г/см³ ↔ кг/м³"],formulas:["ρ = m/V"]},
   {id:"dcalc",title:"Плотность вещества → нахождение массы и объёма",chapter:"motion",type:"practice",status:"ready",date:"2026-12-19",minutes:45,fav:false,terms:["плотность", "расчёт", "таблица"],goals:["Задачи на ρ = m/V и m = ρV", "Нахождение массы и объёма"],formulas:["m = ρV", "V = m/ρ"]},
   {id:"review",title:"Обобщение по главе «Движение и взаимодействие»",chapter:"motion",type:"practice",status:"ready",date:"2026-12-26",minutes:45,fav:true,terms:["обобщение", "тест", "контрольная"],goals:["Повторение главы", "Итоговый тест 10 вопросов"],formulas:["все формулы главы"]},
+  {id:"vec1",title:"Что такое вектор",chapter:"math",block:"Векторы",type:"new",status:"ready",date:"",minutes:30,fav:false,terms:["вектор","скаляр","модуль","направление"],goals:["Определения вектора и модуля","Координаты и модуль по Пифагору"],formulas:["|a| = √(aₓ²+aᵧ²)"]},
   {id:"force",title:"Сила. Графическое изображение силы",chapter:"forces",type:"new",status:"planned",date:"2026-12-26",minutes:45,fav:false,terms:["сила","ньютон","вектор"],goals:["Сила — мера взаимодействия"],formulas:["[F] = Н"]},
   {id:"gravity",title:"Сила тяжести",chapter:"forces",type:"new",status:"planned",date:"2026-12-26",minutes:45,fav:false,terms:["сила тяжести","g"],goals:["Расчёт силы тяжести"],formulas:["F = mg"]},
   {id:"weight",title:"Вес тела. Единицы силы",chapter:"forces",type:"new",status:"planned",date:"2027-01-09",minutes:45,fav:false,terms:["вес","опора"],goals:["Вес — сила давления"],formulas:["P = mg"]},
@@ -1793,7 +1855,7 @@ function migrateSeed(s){
   seeds.forEach(function(sd){
     var r=null;for(var i=0;i<s.records.length;i++){if(s.records[i].id===sd.id){r=s.records[i];break}}
     if(!r){s.records.push(sd);if(s.order.indexOf(sd.id)<0)s.order.push(sd.id);return;}
-    ["title","chapter","type","status","date","minutes","terms","goals","formulas"].forEach(function(k){r[k]=sd[k]});
+    ["title","chapter","type","status","date","minutes","terms","goals","formulas","block"].forEach(function(k){r[k]=sd[k]});
   });
 }
 function load(){
@@ -1949,7 +2011,7 @@ function renderGrid(){
     return '<article class="card '+ch.cls+(r.id==="review"?" card-final":"")+'" data-id="'+r.id+'"'+(ui.sort==="custom"&&!ui.selecting&&TEACHER?' draggable="true"':'')+' tabindex="0" aria-label="'+esc(r.title)+'">'
       +'<div class="c-top"><span class="c-chap">'+esc(ch.name)+'</span>'+(r.id==="review"?'<span class="c-final">Итог главы</span>':"")+'<span class="c-status '+st.cls+'">'+st.label+'</span><input type="checkbox" class="c-check" '+(ui.selected[r.id]?"checked":"")+' aria-label="Выбрать"></div>'
       +"<h3>"+esc(r.title)+"</h3>"
-      +'<div class="c-meta">'+(r.id==="review"?"":'<span class="cm-date">'+fmtD(r.date)+"</span>")+'<span>'+esc(TYPES[r.type])+"</span><span>"+r.minutes+" мин</span></div>"
+      +'<div class="c-meta">'+(r.id==="review"||r.chapter==="math"?"":'<span class="cm-date">'+fmtD(r.date)+"</span>")+'<span>'+esc(TYPES[r.type])+"</span><span>"+r.minutes+" мин</span></div>"
       +'<div class="c-terms">'+r.terms.slice(0,4).map(function(t){return "<span>"+typeset(esc(t))+"</span>"}).join("")+"</div>"
       +(r.formulas.length?'<div class="c-form">'+typeset(esc(r.formulas[0]))+"</div>":"")
       +'<div class="c-foot"><button class="c-open '+(canOpen?"ready":"other")+'">'
@@ -1964,7 +2026,13 @@ function renderGrid(){
       if(!idxs.length)return;
       html+='<div class="c-group '+CHAPTERS[ck].cls+(first?" first":"")+'"><span class="cg-dot"></span><h4>'+esc(CHAPTERS[ck].name)+'</h4><span class="cg-count">'+idxs.length+'</span><span class="cg-line"></span></div>';
       first=false;
-      idxs.forEach(function(i){html+=cards[i]});
+      if(ck==="math"){
+        var blocks=[];idxs.forEach(function(i){var bn=list[i].block||"Общее";if(blocks.indexOf(bn)<0)blocks.push(bn)});
+        blocks.forEach(function(bn){
+          html+='<div class="c-sub">'+esc(bn)+'</div>';
+          idxs.forEach(function(i){if((list[i].block||"Общее")===bn)html+=cards[i]});
+        });
+      }else{idxs.forEach(function(i){html+=cards[i]});}
     });
     grid.innerHTML=html;
   }
@@ -2056,7 +2124,7 @@ function openDrawer(mode,id){
     var r=state.records.filter(function(x){return x.id===id})[0];if(!r)return;
     var ch=CHAPTERS[r.chapter],st=STATUS[r.status],canOpen=r.status==="ready"&&LESSONS[r.id];
     $("#drawerTitle").textContent="Паспорт урока";
-    body.innerHTML='<div class="dr-status"><span class="c-status '+st.cls+'">'+st.label+'</span><span class="mchip">'+esc(ch.name)+'</span><span class="mchip">'+esc(TYPES[r.type])+'</span><span class="mchip hot">'+(r.id==="review"?r.minutes+" мин":fmtD(r.date)+" · "+r.minutes+" мин")+'</span></div>'
+    body.innerHTML='<div class="dr-status"><span class="c-status '+st.cls+'">'+st.label+'</span><span class="mchip">'+esc(ch.name)+'</span><span class="mchip">'+esc(TYPES[r.type])+'</span><span class="mchip hot">'+(r.id==="review"||r.chapter==="math"?r.minutes+" мин":fmtD(r.date)+" · "+r.minutes+" мин")+'</span></div>'
       +'<div class="dr-title">'+esc(r.title)+"</div>"
       +(r.goals.length?'<div class="dr-sec"><div class="dl">Цели и содержание</div><ul>'+r.goals.map(function(g){return "<li>"+typeset(esc(g))+"</li>"}).join("")+"</ul></div>":"")
       +(r.terms.length?'<div class="dr-sec"><div class="dl">Ключевые термины</div><div class="kw">'+r.terms.map(function(t){return "<span>"+typeset(esc(t))+"</span>"}).join("")+"</div></div>":"")
@@ -2110,6 +2178,7 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape"){closeDrawer
 $("#btnNew").addEventListener("click",function(){openDrawer("edit",null)});
 $("#doneOpen").addEventListener("click",function(){location.hash="#/lesson/review"});
 $("#heroReview").addEventListener("click",function(){location.hash="#/lesson/review"});
+$("#mathLink").addEventListener("click",function(){ui.chapter="math";ui.preset=null;$("#chapSel").value="math";renderChapters();renderGrid();gotoSection("library");});
 
 /* ================= БЛОКИ ================= */
 function blockHTML(b){
@@ -2178,6 +2247,7 @@ function widgetHTML(t){
   if(t==="graphread")return graphreadHTML();
   if(t==="convcheck")return convcheckHTML();
   if(t==="negv")return negvHTML();
+  if(t==="vector")return vectorHTML();
   if(t==="cannon")return cannonHTML();
   if(t==="carts")return cartsHTML();
   if(t==="massrace")return massraceHTML();
@@ -2213,6 +2283,7 @@ function mountWidget(t,root){
   if(t==="graphread")return mountGraphRead(root);
   if(t==="convcheck")return mountConvCheck(root);
   if(t==="negv")return mountNegV(root);
+  if(t==="vector")return mountVector(root);
   if(t==="cannon")return mountCannon(root);
   if(t==="carts")return mountCarts(root);
   if(t==="massrace")return mountMassRace(root);
@@ -2323,6 +2394,50 @@ function speedHTML(){
 /* ---- визуализация задачи 10.7: выстрел и отдача ---- */
 /* ---- визуализация задачи 10.7: выстрел и отдача ---- */
 /* ---- визуализация задачи 10.7: выстрел и отдача ---- */
+/* ---- тренажёр: вектор на координатной сетке ---- */
+function vectorHTML(){
+  return '<div class="widget">'+wHead("ТРЕНАЖЁР · ВЕКТОР НА КООРДИНАТНОЙ СЕТКЕ")
+  +'<svg class="stage" viewBox="0 0 460 260" role="img" aria-label="Вектор на координатной сетке с проекциями на оси">'
+  +'<defs><marker id="vcArr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#FF6166"/></marker>'
+  +'<marker id="vcAx" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#8B96AD"/></marker></defs>'
+  +(function(){var g="";for(var x=30;x<=430;x+=20){g+='<line x1="'+x+'" y1="30" x2="'+x+'" y2="230" stroke="#8B96AD" stroke-width="0.5" opacity=".14"/>';}for(var y=30;y<=230;y+=20){g+='<line x1="30" y1="'+y+'" x2="430" y2="'+y+'" stroke="#8B96AD" stroke-width="0.5" opacity=".14"/>';}return g;})()
+  +'<line x1="30" y1="130" x2="430" y2="130" stroke="#8B96AD" stroke-width="1.4" marker-end="url(#vcAx)"/>'
+  +'<line x1="230" y1="230" x2="230" y2="30" stroke="#8B96AD" stroke-width="1.4" marker-end="url(#vcAx)"/>'
+  +'<text x="436" y="134" font-size="10" fill="#8B96AD">x</text><text x="236" y="28" font-size="10" fill="#8B96AD">y</text>'
+  +'<text x="222" y="142" font-size="9" fill="#8B96AD">O</text>'
+  +'<g id="vcProj"><line id="vcPx" x1="0" y1="0" x2="0" y2="0" stroke="#F5B841" stroke-width="1.2" stroke-dasharray="4 4"/><line id="vcPy" x1="0" y1="0" x2="0" y2="0" stroke="#F5B841" stroke-width="1.2" stroke-dasharray="4 4"/>'
+  +'<text id="vcTx" x="0" y="0" font-size="10" fill="#F5B841" text-anchor="middle"></text><text id="vcTy" x="0" y="0" font-size="10" fill="#F5B841" text-anchor="end"></text></g>'
+  +'<line id="vcVec" x1="230" y1="130" x2="290" y2="90" stroke="#FF6166" stroke-width="2.6" marker-end="url(#vcArr)"/>'
+  +'<circle cx="230" cy="130" r="3" fill="#FF6166"/>'
+  +'<text id="vcLbl" x="0" y="0" font-size="11" font-weight="700" fill="#FF6166">a</text></svg>'
+  +'<div class="sliders"><div class="sl"><label>aₓ</label><input type="range" id="vcSx" min="-5" max="5" step="1" value="3"><output id="vcOx">3</output></div>'
+  +'<div class="sl"><label>aᵧ</label><input type="range" id="vcSy" min="-5" max="5" step="1" value="2"><output id="vcOy">2</output></div></div>'
+  +'<div class="readouts" style="padding-top:10px"><div class="ro"><small>aₓ</small><b id="vcRx">3</b></div><div class="ro"><small>aᵧ</small><b id="vcRy">2</b></div><div class="ro br"><small>Модуль |a|</small><b id="vcRm">3,61</b></div></div>'
+  +'<div class="w-ctrl"><button class="sbtn" id="vcProjT" aria-pressed="true">Проекции</button></div>'
+  +'<p class="w-note">Вектор задан координатами (aₓ; aᵧ). Пунктир — проекции на оси. Модуль (длина) считается по теореме Пифагора: |a| = √(aₓ² + aᵧ²).</p></div>';
+}
+function mountVector(root){
+  var q=function(s){return root.querySelector(s)};
+  var sx=q("#vcSx"),sy=q("#vcSy"),vec=q("#vcVec"),lbl=q("#vcLbl");
+  var px=q("#vcPx"),py=q("#vcPy"),tx=q("#vcTx"),ty=q("#vcTy"),proj=q("#vcProj");
+  function draw(){
+    var ax=+sx.value,ay=+sy.value;
+    var X=230+ax*20,Y=130-ay*20;
+    vec.setAttribute("x2",X);vec.setAttribute("y2",Y);
+    lbl.setAttribute("x",X+8);lbl.setAttribute("y",Y-6);
+    px.setAttribute("x1",X);px.setAttribute("y1",Y);px.setAttribute("x2",X);px.setAttribute("y2",130);
+    py.setAttribute("x1",X);py.setAttribute("y1",Y);py.setAttribute("x2",230);py.setAttribute("y2",Y);
+    tx.setAttribute("x",X);tx.setAttribute("y",142);tx.textContent=ax;
+    ty.setAttribute("x",224);ty.setAttribute("y",Y+4);ty.textContent=ay;
+    q("#vcOx").textContent=ax;q("#vcOy").textContent=ay;
+    q("#vcRx").textContent=ax;q("#vcRy").textContent=ay;
+    q("#vcRm").textContent=String(Math.round(Math.sqrt(ax*ax+ay*ay)*100)/100).replace(".",",");
+  }
+  sx.addEventListener("input",draw);sy.addEventListener("input",draw);
+  q("#vcProjT").addEventListener("click",function(){var on=this.getAttribute("aria-pressed")==="true";this.setAttribute("aria-pressed",on?"false":"true");proj.style.display=on?"none":"";});
+  draw();
+  return {destroy:function(){}};
+}
 function cannonHTML(){
   var spokes="",tyre="",spokesFar="";
   for(var i=0;i<12;i++){var a=i*30;
@@ -3854,7 +3969,7 @@ function mountReader(id){
   var rec=state.records.filter(function(r){return r.id===id})[0],L=LESSONS[id];
   if(!rec||!L){location.hash="#/";return}
   destroyWidgets();stopHero();currentLesson={rec:rec,L:L};
-  document.body.dataset.view="reader";$("#rTitle").textContent=rec.title;
+  document.body.dataset.view="reader";document.body.dataset.math=rec.chapter==="math"?"1":"0";$("#rTitle").textContent=rec.title;
   var chips=$("#readerChips");
   chips.innerHTML=L.sections.map(function(s,i){return '<button class="rchip" data-target="'+s.id+'">'+String(i).padStart(2,"0")+" · "+esc(s.title.split(":")[0])+"</button>"}).join("");
   chips.querySelectorAll(".rchip").forEach(function(b){b.addEventListener("click",function(){var t=document.getElementById(b.dataset.target);if(t)t.scrollIntoView({behavior:reduced?"auto":"smooth",block:"start"})})});
@@ -3862,7 +3977,7 @@ function mountReader(id){
   var parts=rec.title.split(". ");
   var h1=parts.length>1?esc(parts[0])+'<span class="tg">'+esc(parts.slice(1).join(". "))+"</span>":esc(rec.title)+(L.grad?'<span class="tg">'+esc(L.grad)+"</span>":"");
   var html='<div class="r-hero'+(L.heroWidget?"":" single")+'"><div><span class="kicker">'+esc(CHAPTERS[rec.chapter].name)+" · "+esc(TYPES[rec.type])+"</span><h1>"+h1+'</h1><div class="h1bar"></div>'
-    +'<div class="meta">'+(rec.id==="review"?"":'<span class="mchip hot">'+fmtD(rec.date)+'</span>')+'<span class="mchip">'+rec.minutes+' минут</span><span class="mchip">Физика · 7 класс</span></div>'
+    +'<div class="meta">'+(rec.id==="review"||rec.chapter==="math"?"":'<span class="mchip hot">'+fmtD(rec.date)+'</span>')+'<span class="mchip">'+rec.minutes+' минут</span><span class="mchip">Физика · 7 класс</span></div>'
     +'<div class="goals"><h3>Цели урока</h3><ul>'+L.goals.map(function(g){return "<li><span>"+g+"</span></li>"}).join("")+"</ul></div></div>"
     +(L.heroWidget?widgetHTML(L.heroWidget):"")+"</div>";
   L.sections.forEach(function(s,i){
