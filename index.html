@@ -411,7 +411,7 @@ td .obj{font-weight:600;color:var(--ink)}
 .flip.open .flip-q svg{transform:rotate(180deg)}
 .flip .sol-pad{margin:0 15px 12px;border-top:1px dashed rgba(167,139,250,.35);padding-top:9px}
 .flip .sol-pad p{font-size:.85em;color:var(--vio)}
-.fin{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+.fin{display:grid;grid-template-columns:1fr;gap:16px;align-items:start}
 .panel{border:1px solid var(--line);border-radius:16px;padding:19px 21px;background:linear-gradient(160deg,var(--surf2),var(--surf))}
 .panel h3{font-family:'Russo One';font-weight:400;font-size:13px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:13px}
 .check li{list-style:none;display:flex;gap:11px;padding:6px 0;font-size:.91em;color:var(--warm);border-bottom:1px dashed rgba(36,48,80,.7)}
@@ -2285,8 +2285,7 @@ function blockHTML(b){
     case "open":return '<div class="open-tasks">'+b.items.map(function(t,i){return '<div class="otask"><span class="tnum">'+(i+1)+'</span><div><p>'+t.q+'</p>'+(t.hint?'<span class="ohint">Подсказка: '+t.hint+'</span>':"")+'</div></div>'}).join("")+'</div>';
     case "blitz":return '<div class="blitz">'+b.items.map(function(i){return '<div class="flip"><button class="flip-q" aria-expanded="false"><i>?</i>'+esc(i.q)+CHEV+'</button><div class="sol"><div class="sol-in"><div class="sol-pad"><p>'+esc(i.a)+"</p></div></div></div></div>"}).join("")+"</div>";
     case "fin":
-      return '<div class="fin"><div class="panel"><h3 style="color:var(--green)">Выводы — проговорить с классом</h3><ul class="check">'+b.check.map(function(c){return "<li><span>"+esc(c)+"</span></li>"}).join("")+'</ul><div class="kw">'+b.kw.map(function(k){return "<span>"+esc(k)+"</span>"}).join("")+"</div></div>"
-        +'<div class="panel"><h3 style="color:var(--ind)">Домашнее задание</h3><ul class="hw">'+b.hw.map(function(h){return '<li><span class="htag '+(h.opt?"ht-opt":"ht-must")+'">'+(h.opt?"по жел.":"обяз.")+"</span><span>"+h.text+"</span></li>"}).join("")+"</ul></div></div>";
+      return '<div class="fin"><div class="panel"><h3 style="color:var(--green)">Выводы — проговорить с классом</h3><ul class="check">'+b.check.map(function(c){return "<li><span>"+esc(c)+"</span></li>"}).join("")+'</ul><div class="kw">'+b.kw.map(function(k){return "<span>"+esc(k)+"</span>"}).join("")+"</div></div></div>";
     case "widget":return widgetHTML(b.w);
     case "p":return "<p>"+b.text+"</p>";
   }
@@ -4136,7 +4135,7 @@ function lessonText(rec,L){
       else if(b.k==="steps"){b.items.forEach(function(i,n){out.push((n+1)+") "+strip(i))});if(b.dont){out.push("НЕЛЬЗЯ:");b.dont.items.forEach(function(i){out.push("✕ "+i)})}}
       else if(b.k==="tasks")b.items.forEach(function(t){out.push(t.n+" ("+t.diff+"). "+strip(t.q));(t.sol||[]).forEach(function(p){out.push("   "+strip(p))});(t.lines||[]).forEach(function(l){out.push("   "+strip(l))});if(t.ans)out.push("   Ответ: "+t.ans)});
       else if(b.k==="blitz")b.items.forEach(function(i){out.push("? "+i.q+" → "+i.a)});
-      else if(b.k==="fin"){out.push("Выводы:");b.check.forEach(function(c){out.push("✓ "+c)});out.push("Ключевые слова: "+b.kw.join(", "));out.push("ДОМАШНЕЕ ЗАДАНИЕ:");b.hw.forEach(function(h,n){out.push((n+1)+") "+(h.opt?"(по желанию) ":"")+strip(h.text))})}
+      else if(b.k==="fin"){out.push("Выводы:");b.check.forEach(function(c){out.push("✓ "+c)});out.push("Ключевые слова: "+b.kw.join(", "))}
       else if(b.k==="p")out.push(strip(b.text));
     });
   });
