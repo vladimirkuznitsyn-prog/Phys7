@@ -708,6 +708,13 @@ body.ro #btnNew,body.ro #selMode,body.ro #bulkBar,body.ro #resetData,body.ro #dr
 .btn-red{background:linear-gradient(90deg,var(--red),#ff8a8e);color:#2a0b0d;border-color:transparent}
 body[data-math="1"] .r-hero{background:linear-gradient(160deg,rgba(255,97,102,.12),transparent 70%)}
 body[data-math="1"] .r-hero h1 .tg{color:var(--red)}
+.ch-ref{--ch:var(--brass)}
+.card.ch-ref{background:linear-gradient(165deg,rgba(245,184,65,.12),var(--surf) 60%,var(--bg2));border-color:rgba(245,184,65,.35)}
+.chcard.ch-ref{background:linear-gradient(160deg,rgba(245,184,65,.14),var(--surf))}
+.c-group.ch-ref .cg-dot{background:var(--brass)}
+.btn-brass{background:linear-gradient(90deg,var(--brass),#ffd479);color:#2a1c05;border-color:transparent}
+body[data-ref="1"] .r-hero{background:linear-gradient(160deg,rgba(245,184,65,.12),transparent 70%)}
+body[data-ref="1"] .r-hero h1 .tg{color:var(--brass)}
 .vec{position:relative;display:inline-block;font-style:italic;font-weight:700;line-height:1}
 .vec::after{content:"\2192";position:absolute;left:0;right:0;top:-.34em;text-align:center;font-size:.66em;line-height:1;font-style:normal;font-weight:400;color:inherit}
 .sqrt{white-space:nowrap}
@@ -792,6 +799,7 @@ body[data-math="1"] .r-hero h1 .tg{color:var(--red)}
           <button class="btn btn-primary" data-goto="library"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5v13zM4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>Открыть библиотеку</button>
           <button class="btn btn-green" id="heroReview">Обобщающий урок →</button>
           <button class="btn btn-red" id="mathLink">Вся нужная математика →</button>
+          <button class="btn btn-brass" id="refLink">Справочные материалы →</button>
         </div>
         <div class="stats rv" style="--d:.22s">
           <div class="stat"><b id="stTotal">0</b><small>конспектов в плане</small></div>
@@ -947,9 +955,10 @@ var CHAPTERS={
   forces:{name:"Силы в природе",cls:"ch-forces"},
   pressure:{name:"Давление твёрдых тел, жидкостей и газов",cls:"ch-pressure"},
   work:{name:"Работа, мощность, энергия",cls:"ch-work"},
-  math:{name:"Вся нужная математика",cls:"ch-math"}
+  math:{name:"Вся нужная математика",cls:"ch-math"},
+  ref:{name:"Справочные материалы",cls:"ch-ref"}
 };
-var TYPES={new:"Новый материал",practice:"Решение задач",lab:"Лабораторная"};
+var TYPES={new:"Новый материал",practice:"Решение задач",lab:"Лабораторная",ref:"Справочник"};
 var STATUS={ready:{label:"Готов",cls:"cs-ready"},progress:{label:"В работе",cls:"cs-progress"},planned:{label:"В плане",cls:"cs-planned"}};
 var ICONS={
   lever:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M24 8v30M14 40h20M10 12h28"/><path d="M10 12l-5 10a5.5 5.5 0 0 0 10 0l-5-10zM38 12l-5 10a5.5 5.5 0 0 0 10 0l-5-10z"/><circle cx="24" cy="10" r="2"/></svg>',
@@ -1866,6 +1875,64 @@ LESSONS.vec1={
   ]
 };
 
+LESSONS.ref1={
+  grad:"плотности · скорости · единицы",
+  goals:["<b>Знать:</b> что такое постоянные (табличные) величины и где их брать.","<b>Уметь:</b> находить плотность вещества в таблице, переводить её в кг/м³ и г/см³; пользоваться таблицами скоростей и переводов единиц.","<b>Понимать:</b> постоянные величины не измеряют в задаче — их берут из справочника; они одинаковы для любого куска вещества."],
+  sections:[
+    {id:"s0",acc:"acc-brass",kicker:"Введение",title:"Что такое справочные величины",blocks:[
+      {k:"facts",items:["Некоторые величины не измеряют и не вычисляют в задаче — их берут из справочных таблиц: плотность вещества, скорость звука, скорость света.","Такие величины постоянны для данного вещества или условий: плотность железа одинакова у гвоздя и у рельса.","В задачах их подставляют в формулы как известные числа."]},
+      {k:"nb",term:"Постоянная (табличная) величина",text:" — величина, значение которой одинаково для данного вещества или условий и берётся из справочной таблицы, а не измеряется в задаче."},
+      {k:"nb",term:"Справочные материалы",text:" — таблицы постоянных величин и переводов единиц, к которым обращаются при решении задач."},
+      {k:"co",tone:"brass",title:"Откуда берутся числа в задачах",text:"Если в условии не дана плотность — её находят в таблице плотностей. Если не дана скорость звука — в таблице скоростей. Это нормальная часть решения, а не «подглядывание»."}
+    ]},
+    {id:"s1",acc:"acc-brass",kicker:"Таблица",title:"Плотность веществ",blocks:[
+      {k:"nb",term:"Плотность",text:" — масса единицы объёма вещества: ρ = m/V. Для каждого вещества она своя и постоянна при данных условиях."},
+      {k:"table",head:["Вещество","ρ, кг/м³","ρ, г/см³"],rows:[
+        ['<span class="obj">Воздух</span>','1,29','0,00129'],
+        ['<span class="obj">Пробка</span>','240','0,24'],
+        ['<span class="obj">Дуб (дерево)</span>','700','0,7'],
+        ['<span class="obj">Керосин</span>','800','0,8'],
+        ['<span class="obj">Спирт</span>','800','0,8'],
+        ['<span class="obj">Лёд</span>','900','0,9'],
+        ['<span class="obj">Вода</span>','1000','1'],
+        ['<span class="obj">Алюминий</span>','2700','2,7'],
+        ['<span class="obj">Сталь / железо</span>','7800','7,8'],
+        ['<span class="obj">Медь</span>','8900','8,9'],
+        ['<span class="obj">Свинец</span>','11300','11,3'],
+        ['<span class="obj">Ртуть</span>','13600','13,6']],num:[]},
+      {k:"steps",items:["Найти вещество в первом столбце.","Взять плотность в нужных единицах: кг/м³ или г/см³.","Следить за согласованностью: кг ↔ м³, г ↔ см³.","Подставить в формулу ρ = m/V, m = ρV или V = m/ρ."]},
+      {k:"co",tone:"cyan",title:"Две записи одного числа",text:"1000 кг/м³ и 1 г/см³ — одна и та же плотность воды. Чтобы перевести г/см³ в кг/м³, умножь на 1000; обратно — раздели на 1000."}
+    ]},
+    {id:"s2",acc:"acc-brass",kicker:"Таблицы",title:"Скорости и переводы единиц",blocks:[
+      {k:"table",head:["Величина","Значение"],rows:[
+        ['<span class="obj">Скорость света в вакууме</span>','300 000 000 м/с = 3·10⁸ м/с'],
+        ['<span class="obj">Скорость звука в воздухе</span>','340 м/с'],
+        ['<span class="obj">Скорость звука в воде</span>','1500 м/с'],
+        ['<span class="obj">Скорость звука в стали</span>','5000 м/с']],num:[]},
+      {k:"table",head:["Перевод","Действие"],rows:[
+        ['<span class="obj">1 м/с → км/ч</span>','умножить на 3,6'],
+        ['<span class="obj">1 км/ч → м/с</span>','разделить на 3,6'],
+        ['<span class="obj">1 мин → с</span>','умножить на 60'],
+        ['<span class="obj">1 ч → с</span>','умножить на 3600'],
+        ['<span class="obj">1 т → кг</span>','умножить на 1000'],
+        ['<span class="obj">1 кг → г</span>','умножить на 1000'],
+        ['<span class="obj">1 г/см³ → кг/м³</span>','умножить на 1000'],
+        ['<span class="obj">1 л → см³</span>','умножить на 1000'],
+        ['<span class="obj">1 м³ → л</span>','умножить на 1000']],num:[]},
+      {k:"blitz",items:[
+        {q:"Где взять плотность вещества, если она не дана в условии?",a:"В справочной таблице плотностей."},
+        {q:"Чему равна плотность воды в кг/м³?",a:"1000 кг/м³ (это 1 г/см³)."},
+        {q:"Как перевести г/см³ в кг/м³?",a:"Умножить на 1000."},
+        {q:"Чему равна скорость звука в воздухе?",a:"Около 340 м/с."},
+        {q:"Зависит ли плотность железа от размера куска?",a:"Нет: это свойство вещества."}]},
+      {k:"co",tone:"brass",title:"Справочник — не шпаргалка",text:"Таблицы дают только постоянные величины. Всё, что меняется в задаче (путь, время, масса куска), берут из условия или измеряют."}
+    ]},
+    {id:"s3",acc:"acc-green",kicker:"Итоги",title:"Главные выводы",blocks:[
+      {k:"fin",check:["Постоянные величины берут из справочных таблиц, а не измеряют в задаче.","Плотность — свойство вещества: одинакова у любого куска.","Таблица плотностей даёт ρ в кг/м³ и г/см³; перевод между ними — ×1000.","Скорости звука и света — табличные постоянные.","Перед расчётом единицы приводят к согласованным (СИ)."],
+       kw:["постоянная величина","справочник","плотность","таблица","скорость звука","скорость света","перевод единиц"]}
+    ]}
+  ]
+};
 /* ================= СИД ================= */
 var _mp=LESSONS.problems.sections.slice(1,3);
 for(var _i=0;_i<_mp.length;_i++){_mp[_i]=Object.assign({},_mp[_i],{id:"s"+(8+_i)});}
@@ -1884,6 +1951,7 @@ function seedRecords(){return [
   {id:"review",title:"Обобщение по главе «Движение и взаимодействие»",chapter:"motion",type:"practice",status:"ready",date:"2026-12-26",minutes:45,fav:true,terms:["обобщение", "тест", "контрольная"],goals:["Повторение главы", "Итоговый тест 10 вопросов"],formulas:["все формулы главы"]},
   {id:"vec0",title:"Вектор: основы и операции",chapter:"math",block:"Векторы",type:"new",status:"ready",date:"",minutes:30,fav:false,terms:["вектор","скаляр","модуль","перенос","проекция","умножение на число"],goals:["Знать определения вектора и операций над ним.","Уметь строить, переносить, проецировать и умножать вектор на число."],formulas:["aₓ = |a|·cos α","|k·a| = |k|·|a|"]},
   {id:"vec1",title:"Вектор на координатной плоскости",chapter:"math",block:"Векторы",type:"new",status:"ready",date:"",minutes:30,fav:false,terms:["вектор","скаляр","модуль","направление"],goals:["Определения вектора и модуля","Координаты и модуль по Пифагору"],formulas:["|a| = √(aₓ²+aᵧ²)"]},
+  {id:"ref1",title:"Справочные материалы",chapter:"ref",block:"Постоянные величины",type:"ref",status:"ready",date:"",minutes:20,fav:false,terms:["постоянная величина","плотность","таблица","скорость звука","перевод единиц"],goals:["Знать табличные плотности и скорости.","Уметь пользоваться справочными таблицами и переводить единицы."],formulas:["ρ = m/V","1 г/см³ = 1000 кг/м³","1 м/с = 3,6 км/ч"]},
   {id:"force",title:"Сила. Графическое изображение силы",chapter:"forces",type:"new",status:"planned",date:"2026-12-26",minutes:45,fav:false,terms:["сила","ньютон","вектор"],goals:["Сила — мера взаимодействия"],formulas:["[F] = Н"]},
   {id:"gravity",title:"Сила тяжести",chapter:"forces",type:"new",status:"planned",date:"2026-12-26",minutes:45,fav:false,terms:["сила тяжести","g"],goals:["Расчёт силы тяжести"],formulas:["F = mg"]},
   {id:"weight",title:"Вес тела. Единицы силы",chapter:"forces",type:"new",status:"planned",date:"2027-01-09",minutes:45,fav:false,terms:["вес","опора"],goals:["Вес — сила давления"],formulas:["P = mg"]},
@@ -2058,7 +2126,7 @@ function renderGrid(){
     return '<article class="card '+ch.cls+(r.id==="review"?" card-final":"")+'" data-id="'+r.id+'"'+(ui.sort==="custom"&&!ui.selecting&&TEACHER?' draggable="true"':'')+' tabindex="0" aria-label="'+esc(r.title)+'">'
       +'<div class="c-top"><span class="c-chap">'+esc(ch.name)+'</span>'+(r.id==="review"?'<span class="c-final">Итог главы</span>':"")+'<span class="c-status '+st.cls+'">'+st.label+'</span><input type="checkbox" class="c-check" '+(ui.selected[r.id]?"checked":"")+' aria-label="Выбрать"></div>'
       +"<h3>"+esc(r.title)+"</h3>"
-      +'<div class="c-meta">'+(r.id==="review"||r.chapter==="math"?"":'<span class="cm-date">'+fmtD(r.date)+"</span>")+'<span>'+esc(TYPES[r.type])+"</span><span>"+r.minutes+" мин</span></div>"
+      +'<div class="c-meta">'+(r.id==="review"||r.chapter==="math"||r.chapter==="ref"?"":'<span class="cm-date">'+fmtD(r.date)+"</span>")+'<span>'+esc(TYPES[r.type])+"</span><span>"+r.minutes+" мин</span></div>"
       +'<div class="c-terms">'+r.terms.slice(0,4).map(function(t){return "<span>"+typeset(esc(t))+"</span>"}).join("")+"</div>"
       +(r.formulas.length?'<div class="c-form">'+typeset(esc(r.formulas[0]))+"</div>":"")
       +'<div class="c-foot"><button class="c-open '+(canOpen?"ready":"other")+'">'
@@ -2073,7 +2141,7 @@ function renderGrid(){
       if(!idxs.length)return;
       html+='<div class="c-group '+CHAPTERS[ck].cls+(first?" first":"")+'"><span class="cg-dot"></span><h4>'+esc(CHAPTERS[ck].name)+'</h4><span class="cg-count">'+idxs.length+'</span><span class="cg-line"></span></div>';
       first=false;
-      if(ck==="math"){
+      if(ck==="math"||ck==="ref"){
         var blocks=[];idxs.forEach(function(i){var bn=list[i].block||"Общее";if(blocks.indexOf(bn)<0)blocks.push(bn)});
         blocks.forEach(function(bn){
           html+='<div class="c-sub">'+esc(bn)+'</div>';
@@ -2171,7 +2239,7 @@ function openDrawer(mode,id){
     var r=state.records.filter(function(x){return x.id===id})[0];if(!r)return;
     var ch=CHAPTERS[r.chapter],st=STATUS[r.status],canOpen=r.status==="ready"&&LESSONS[r.id];
     $("#drawerTitle").textContent="Паспорт урока";
-    body.innerHTML='<div class="dr-status"><span class="c-status '+st.cls+'">'+st.label+'</span><span class="mchip">'+esc(ch.name)+'</span><span class="mchip">'+esc(TYPES[r.type])+'</span><span class="mchip hot">'+(r.id==="review"||r.chapter==="math"?r.minutes+" мин":fmtD(r.date)+" · "+r.minutes+" мин")+'</span></div>'
+    body.innerHTML='<div class="dr-status"><span class="c-status '+st.cls+'">'+st.label+'</span><span class="mchip">'+esc(ch.name)+'</span><span class="mchip">'+esc(TYPES[r.type])+'</span><span class="mchip hot">'+(r.id==="review"||r.chapter==="math"||r.chapter==="ref"?r.minutes+" мин":fmtD(r.date)+" · "+r.minutes+" мин")+'</span></div>'
       +'<div class="dr-title">'+esc(r.title)+"</div>"
       +(r.goals.length?'<div class="dr-sec"><div class="dl">Цели и содержание</div><ul>'+r.goals.map(function(g){return "<li>"+typeset(esc(g))+"</li>"}).join("")+"</ul></div>":"")
       +(r.terms.length?'<div class="dr-sec"><div class="dl">Ключевые термины</div><div class="kw">'+r.terms.map(function(t){return "<span>"+typeset(esc(t))+"</span>"}).join("")+"</div></div>":"")
@@ -2226,6 +2294,7 @@ $("#btnNew").addEventListener("click",function(){openDrawer("edit",null)});
 $("#doneOpen").addEventListener("click",function(){location.hash="#/lesson/review"});
 $("#heroReview").addEventListener("click",function(){location.hash="#/lesson/review"});
 $("#mathLink").addEventListener("click",function(){ui.chapter="math";ui.preset=null;$("#chapSel").value="math";renderChapters();renderGrid();gotoSection("library");});
+$("#refLink").addEventListener("click",function(){ui.chapter="ref";ui.preset=null;$("#chapSel").value="ref";renderChapters();renderGrid();gotoSection("library");});
 
 /* ================= БЛОКИ ================= */
 function blockHTML(b){
@@ -4139,7 +4208,7 @@ function mountReader(id){
   var rec=state.records.filter(function(r){return r.id===id})[0],L=LESSONS[id];
   if(!rec||!L){location.hash="#/";return}
   destroyWidgets();stopHero();currentLesson={rec:rec,L:L};
-  document.body.dataset.view="reader";document.body.dataset.math=rec.chapter==="math"?"1":"0";$("#rTitle").textContent=rec.title;
+  document.body.dataset.view="reader";document.body.dataset.math=rec.chapter==="math"?"1":"0";document.body.dataset.ref=rec.chapter==="ref"?"1":"0";$("#rTitle").textContent=rec.title;
   var chips=$("#readerChips");
   chips.innerHTML=L.sections.map(function(s,i){return '<button class="rchip" data-target="'+s.id+'">'+String(i).padStart(2,"0")+" · "+esc(s.title.split(":")[0])+"</button>"}).join("");
   chips.querySelectorAll(".rchip").forEach(function(b){b.addEventListener("click",function(){var t=document.getElementById(b.dataset.target);if(t)t.scrollIntoView({behavior:reduced?"auto":"smooth",block:"start"})})});
@@ -4147,7 +4216,7 @@ function mountReader(id){
   var parts=rec.title.split(". ");
   var h1=parts.length>1?esc(parts[0])+'<span class="tg">'+esc(parts.slice(1).join(". "))+"</span>":esc(rec.title)+(L.grad?'<span class="tg">'+esc(L.grad)+"</span>":"");
   var html='<div class="r-hero'+(L.heroWidget?"":" single")+'"><div><span class="kicker">'+esc(CHAPTERS[rec.chapter].name)+" · "+esc(TYPES[rec.type])+"</span><h1>"+h1+'</h1><div class="h1bar"></div>'
-    +'<div class="meta">'+(rec.id==="review"||rec.chapter==="math"?"":'<span class="mchip hot">'+fmtD(rec.date)+'</span>')+'<span class="mchip">'+rec.minutes+' минут</span><span class="mchip">Физика · 7 класс</span></div>'
+    +'<div class="meta">'+(rec.id==="review"||rec.chapter==="math"||rec.chapter==="ref"?"":'<span class="mchip hot">'+fmtD(rec.date)+'</span>')+'<span class="mchip">'+rec.minutes+' минут</span><span class="mchip">Физика · 7 класс</span></div>'
     +'<div class="goals"><h3>Цели урока</h3><ul>'+L.goals.map(function(g){return "<li><span>"+g+"</span></li>"}).join("")+"</ul></div></div>"
     +(L.heroWidget?widgetHTML(L.heroWidget):"")+"</div>";
   L.sections.forEach(function(s,i){
